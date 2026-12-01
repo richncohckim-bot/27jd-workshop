@@ -1279,7 +1279,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1201-1800</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-0835</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1563,7 +1563,7 @@ function buildExtras() {
     { title: "어제 이어 보기", section: "2일차 ① 마음챙김", time: "2일차 09:00 · 1분", notes: "2일차 아침 인사와 함께 1분. 어제 한 두 가지(연결, 찾고 바꿈)를 짚고, 오늘 오전은 마지막 하나인 '반복 업무 덜어내기'라고 예고한 뒤 마음챙김 영상으로 넘어갑니다." });
   /* 2일차 대기화면 (08:30~09:00 입장) · 입장곡 · 09:00 카운트다운 · 어제 조별 결과물 4초마다 한 칸씩 */
   const WSCHED = [["09:00", "마음챙김 · 주임단 우수 사례"], ["10:20", "디지털 · AI 활용"], ["11:20", "어제 우리가 찾은 것 · 한줄다짐"], ["12:00", "간편 중식 후 귀가"]];
-  document.head.insertAdjacentHTML("beforeend", '<style>#day2wait .wtr{display:flex;gap:18px;transition:transform .9s ease}#day2wait .wc{position:relative;flex:0 0 calc((100% - 54px)/4);height:190px;border-radius:10px;overflow:hidden;background:#E3DED4}#day2wait .wc img{width:100%;height:100%;object-fit:cover;display:block}#day2wait .wc span{position:absolute;left:10px;bottom:8px;background:rgba(30,30,28,.75);color:#fff;font-size:17px;padding:3px 9px;border-radius:5px}#day2wait .wc.no{display:flex;align-items:center;justify-content:center;color:#A39E94;font-size:22px}</style>');
+  document.head.insertAdjacentHTML("beforeend", '<style>#day2wait .wtr{display:flex;gap:18px;transition:transform .9s ease}#day2wait .wc{position:relative;flex:0 0 calc((100% - 54px)/4);height:190px;border-radius:10px;overflow:hidden;background:#E3DED4}#day2wait .wc img{width:100%;height:100%;object-fit:contain;display:block}#day2wait .wc span{position:absolute;left:10px;bottom:8px;background:rgba(30,30,28,.75);color:#fff;font-size:17px;padding:3px 9px;border-radius:5px}#day2wait .wc.no{display:flex;align-items:center;justify-content:center;color:#A39E94;font-size:22px}</style>');
   (function () {
     const anchor = document.querySelector('.sl[data-id="day2open"]'), at = DECK.findIndex(d => d.id === "day2open");
     if (!anchor || at < 0) return;
