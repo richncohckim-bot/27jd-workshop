@@ -1279,7 +1279,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1201-1725</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1201-1745</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1560,7 +1560,51 @@ function buildExtras() {
     '<div class="foot"><p>영상 약 20분 + 호흡·소감 5분</p><p>세바시 영상은 내려받지 않고 유튜브로 바로 재생합니다</p></div>',
     { title: "마음챙김 영상", section: "2일차 ① 마음챙김", time: "2일차 09:00 ~ 09:25", notes: "아침 인사 후 바로 재생합니다. ▶를 누르면 화면 안에서 재생되고, 영상이 열리지 않으면 '유튜브에서 열기'로 새 창에서 틀어 주세요. 영상을 클릭한 뒤에는 클리커가 영상 쪽으로 가니, 끝나면 화면 아래 메뉴의 ▶ 버튼이나 화면 빈 곳을 한 번 누른 뒤 넘깁니다. 끝나고 1분 눈 감고 호흡, 옆 사람과 한 문장 소감 나누기(5분)." });
   addSlide("mind", "day2open", "dark", '<div class="vbar"></div><div style="display:flex;flex-direction:column;justify-content:center;height:100%"><p style="font-size:28px;font-weight:700;color:#FFA500;display:flex;align-items:center;gap:18px"><span style="width:56px;height:4px;background:#FFA500;display:inline-block"></span>2일차 · 어제 이어 보기</p><h1 style="font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1.15;margin-top:16px">어제 두 가지를 했고,<br><span style="color:#FFA500">오늘은 마지막 하나</span>입니다</h1><div style="display:flex;gap:24px;margin-top:56px"><div style="flex:1;background:transparent;border:2px solid #3A3A36;border-radius:18px;padding:34px 32px;display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:700;color:#8F8B83">어제</p><b style="font-size:30px;color:#8F8B83">01</b><h3 style="font-size:38px;font-weight:800;line-height:1.3;color:#C9C5BC">✓ 지역을 넘어 연결됐습니다</h3><p style="font-size:25px;color:#8F8B83">빙고 · 조별 토의 · 소통의 시간</p></div><div style="flex:1;background:transparent;border:2px solid #3A3A36;border-radius:18px;padding:34px 32px;display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:700;color:#8F8B83">어제</p><b style="font-size:30px;color:#8F8B83">02</b><h3 style="font-size:38px;font-weight:800;line-height:1.3;color:#C9C5BC">✓ 함께 찾고, 바꿀 방법을 만들었습니다</h3><p style="font-size:25px;color:#8F8B83">10개 조의 개선안 · 상위 5개 조 발표</p></div><div style="flex:1;background:#2A2A27;border:2px solid #FFA500;border-radius:18px;padding:34px 32px;display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:700;color:#FFA500">오늘 오전</p><b style="font-size:30px;color:#FFA500">03</b><h3 style="font-size:38px;font-weight:800;line-height:1.3;color:#F7F6F3">반복 업무를 덜어냅니다</h3><p style="font-size:25px;color:#C9C5BC">우수 사례 3편 · 디지털 · AI 활용</p></div></div></div>',
-    { title: "어제 이어 보기", section: "2일차 ① 마음챙김", time: "2일차 09:00 · 1분", notes: "08:30 입장부터 이 장을 띄워 두면 입장곡이 낮게 흐릅니다(화면 한 번 클릭 필요). 마음챙김 장으로 넘기면 천천히 꺼집니다. 2일차 아침 인사와 함께 1분. 어제 한 두 가지(연결, 찾고 바꿈)를 짚고, 오늘 오전은 마지막 하나인 '반복 업무 덜어내기'라고 예고한 뒤 마음챙김 영상으로 넘어갑니다." });
+    { title: "어제 이어 보기", section: "2일차 ① 마음챙김", time: "2일차 09:00 · 1분", notes: "2일차 아침 인사와 함께 1분. 어제 한 두 가지(연결, 찾고 바꿈)를 짚고, 오늘 오전은 마지막 하나인 '반복 업무 덜어내기'라고 예고한 뒤 마음챙김 영상으로 넘어갑니다." });
+  /* 2일차 대기화면 (08:30~09:00 입장) · 입장곡 · 09:00 카운트다운 · 어제 조별 결과물 4초마다 한 칸씩 */
+  const WSCHED = [["09:00", "마음챙김 · 주임단 우수 사례"], ["10:20", "디지털 · AI 활용"], ["11:20", "어제 우리가 찾은 것 · 한줄다짐"], ["12:00", "간편 중식 후 귀가"]];
+  document.head.insertAdjacentHTML("beforeend", '<style>#day2wait .wtr{display:flex;gap:18px;transition:transform .9s ease}#day2wait .wc{position:relative;flex:0 0 calc((100% - 54px)/4);height:190px;border-radius:10px;overflow:hidden;background:#E3DED4}#day2wait .wc img{width:100%;height:100%;object-fit:cover;display:block}#day2wait .wc span{position:absolute;left:10px;bottom:8px;background:rgba(30,30,28,.75);color:#fff;font-size:17px;padding:3px 9px;border-radius:5px}#day2wait .wc.no{display:flex;align-items:center;justify-content:center;color:#A39E94;font-size:22px}</style>');
+  (function () {
+    const anchor = document.querySelector('.sl[data-id="day2open"]'), at = DECK.findIndex(d => d.id === "day2open");
+    if (!anchor || at < 0) return;
+    const d = document.createElement("div"); d.className = "sl"; d.dataset.id = "day2wait";
+    d.innerHTML = '<section id="day2wait" style="background:#F7F6F3;color:#1E1E1C">'
+      + '<div style="position:absolute;left:110px;right:110px;top:70px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #FFA500;padding-bottom:18px"><div style="display:flex;align-items:baseline;gap:22px"><img src="logo.svg" alt="GoodRich" style="height:46px"><span style="font-size:30px;font-weight:700;color:#C77700">2027 RP 주임단 워크숍 · 2일차</span></div><span style="font-size:26px;color:#6B6862">1/9(토) · 본사 3층 교육장</span></div>'
+      + '<div style="position:absolute;left:110px;top:215px;width:900px"><div style="font-size:150px;font-weight:900;letter-spacing:-4px;line-height:1.05">좋은 아침<br>입니다</div><div id="wLbl" style="margin-top:44px;font-size:30px;color:#6B6862">09:00 시작까지</div><div id="wCd" style="font-size:120px;font-weight:900;color:#FFA500;font-variant-numeric:tabular-nums;line-height:1.05">--:--</div></div>'
+      + '<div style="position:absolute;left:1080px;right:110px;top:235px"><div style="font-size:26px;font-weight:700;color:#8A867E;margin-bottom:10px">오늘 오전</div>'
+      + WSCHED.map(r => '<div style="display:flex;gap:28px;align-items:baseline;padding:14px 0;border-top:1px solid #E2DED6"><b style="font-size:30px;color:#C77700;width:110px">' + r[0] + '</b><span style="font-size:30px;font-weight:600">' + r[1] + '</span></div>').join("")
+      + '<div style="margin-top:36px;background:#FFF1D6;border-left:6px solid #FFA500;padding:22px 26px;font-size:28px">편한 자리에 앉아 주세요</div></div>'
+      + '<div style="position:absolute;left:110px;right:110px;bottom:70px"><div style="font-size:20px;color:#8A867E;margin-bottom:10px">어제 우리 · 조별 결과물</div><div style="overflow:hidden"><div class="wtr" id="wTr"></div></div></div>'
+      + '</section>';
+    anchor.before(d);
+    DECK.splice(at, 0, { id: "day2wait", title: "2일차 대기화면", section: "2일차 입장", time: "2일차 08:30 ~ 09:00 · 입장", notes: "본사 교육장 입장(08:30~) 동안 띄워 두는 장. 입장곡이 낮게 흐르고(화면 한 번 클릭 필요), 09:00까지 남은 시간이 줄어들며, 아래에는 어제 조별 결과물 사진(조마다 첫 장)이 4초마다 한 칸씩 넘어갑니다. 09:00에 다음 장(어제 이어 보기)으로 넘기면 음악이 천천히 꺼집니다." });
+  })();
+  let wBuilt = false;
+  window.renderWait = async function (force) {
+    const tr = $("#wTr"); if (!tr) return;
+    if (wBuilt && !force) return;
+    const card = t => { const it = (photoCache[t] || [])[0]; return it ? '<div class="wc"><img src="' + it.data + '" alt="' + t + '조 결과물"><span>' + t + '조</span></div>' : '<div class="wc no">' + t + '조</div>'; };
+    tr.innerHTML = Array.from({ length: TEAMS }, (_, k) => card(k + 1)).join("");
+    await Promise.all(Array.from({ length: TEAMS }, (_, k) => k + 1).map(async t => {
+      if (photoCache[t] && photoCache[t].length && !force) return;
+      try { const r = await API_GET({ type: "photos", team: t }); photoCache[t] = r.items || []; photoCount[t] = photoCache[t].length; } catch (e) {}
+    }));
+    const order = Array.from(tr.children).map(el => +((el.textContent.match(/(\d+)조/) || [])[1] || 0));
+    tr.innerHTML = order.map(card).join(""); wBuilt = true;
+  };
+  setInterval(() => {
+    if (curId() !== "day2wait") return;
+    const now = new Date(), t9 = new Date(now); t9.setHours(9, 0, 0, 0);
+    const sec = Math.ceil((t9 - now) / 1000), cd = $("#wCd"), lb = $("#wLbl");
+    if (sec > 0 && sec < 3 * 3600) { lb.textContent = "09:00 시작까지"; cd.textContent = pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60); }
+    else { lb.textContent = "잠시 후"; cd.textContent = "곧 시작합니다"; }
+  }, 500);
+  setInterval(() => {
+    const tr = $("#wTr"); if (curId() !== "day2wait" || !tr || tr.children.length < 5) return;
+    const w = tr.children[0].offsetWidth + 18;
+    tr.style.transform = "translateX(-" + w + "px)";
+    setTimeout(() => { tr.style.transition = "none"; tr.appendChild(tr.children[0]); tr.style.transform = "none"; tr.offsetHeight; tr.style.transition = ""; }, 950);
+  }, 4000);
   const vp = document.getElementById("vplay");
   if (vp) vp.onclick = () => {
     $("#vframe").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MIND.id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(MIND.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
@@ -1616,7 +1660,7 @@ addEventListener("pointerdown", sndCtx, { once: true }); addEventListener("keydo
 /* ---- 배경 음악 (피아노 연주 녹음 · 파일 안에 포함되어 인터넷 없이도 재생) ----
    rest: 쉬는 시간 · 3/4 잔잔한 미뉴에트풍 피아노, ♩=66 · 약 44초 구간을 끊김 없이 반복
    work: 활동 시간 · 4/4 차분한 피아노 아르페지오, ♩=72 · 약 27초 구간을 끊김 없이 반복
-   entry: 입장 · 자리배치도(1일차 09:30~)와 어제 이어 보기(2일차 08:30~) 장이 떠 있는 동안, F장조 ♩=90 · 약 43초 구간 반복, 낮은 음량
+   entry: 입장 · 자리배치도(1일차 09:30~)와 2일차 대기화면(08:30~) 장이 떠 있는 동안, F장조 ♩=90 · 약 43초 구간 반복, 낮은 음량
    gav : 활동 끝 알림 · 가보트풍 피아노 약 3초
    타이머 길이(예: 18분)에 맞춰 그 시간 동안 반복되고, 끝에서 페이드아웃(쉬는 시간 2초) 또는 가보트로 끝납니다. */
 const PIANO = {
@@ -1680,7 +1724,7 @@ function brkSet(id, until, quiet) {
   brkTick();
   if (!quiet && chan) chan.postMessage({ brk: { id, until } });
 }
-const AMB = { seat: "entry", day2open: "entry" };   // 장 id → 깔아 둘 음악
+const AMB = { seat: "entry", day2wait: "entry" };   // 장 id → 깔아 둘 음악
 function brkTick() {
   document.querySelectorAll("[data-now]").forEach(el => { const t = new Date(), v = pad2(t.getHours()) + ":" + pad2(t.getMinutes()); if (el.textContent !== v) el.textContent = v; });
   document.querySelectorAll(".sl.brkslide").forEach(sl => {
@@ -1767,6 +1811,7 @@ function show(i, quiet) {
   const id = curId();
   if (id === "board-photos") { if (!seq().includes(S.team)) S.team = seq()[0]; renderTeam(); }
   if (id === "vote") renderVote();
+  if (id === "day2wait") renderWait();
   if (id === "changer") { if (!quiet && prevI !== i) S.step = prevI > i ? 3 : 0; renderChg(); }
   if (id === "board-wall") { wallKey = ""; refreshPledges(); }
   if (id === "board-summary") { refreshPledges(); }
