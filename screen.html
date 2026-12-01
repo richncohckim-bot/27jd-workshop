@@ -1279,7 +1279,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1201-1745</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1201-1800</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1577,7 +1577,7 @@ function buildExtras() {
       + '<div style="position:absolute;left:110px;right:110px;bottom:70px"><div style="font-size:20px;color:#8A867E;margin-bottom:10px">어제 우리 · 조별 결과물</div><div style="overflow:hidden"><div class="wtr" id="wTr"></div></div></div>'
       + '</section>';
     anchor.before(d);
-    DECK.splice(at, 0, { id: "day2wait", title: "2일차 대기화면", section: "2일차 입장", time: "2일차 08:30 ~ 09:00 · 입장", notes: "본사 교육장 입장(08:30~) 동안 띄워 두는 장. 입장곡이 낮게 흐르고(화면 한 번 클릭 필요), 09:00까지 남은 시간이 줄어들며, 아래에는 어제 조별 결과물 사진(조마다 첫 장)이 4초마다 한 칸씩 넘어갑니다. 09:00에 다음 장(어제 이어 보기)으로 넘기면 음악이 천천히 꺼집니다." });
+    DECK.splice(at, 0, { id: "day2wait", title: "2일차 대기화면", section: "2일차 입장", time: "2일차 08:30 ~ 09:00 · 입장", notes: "본사 교육장 입장(08:30~) 동안 띄워 두는 장. 입장곡이 낮게 흐르고(화면 한 번 클릭 필요), 09:00까지 남은 시간이 줄어들며(숫자를 누르면 시작 시각 변경: 09:10처럼 시각, 또는 5처럼 지금부터 몇 분 뒤), 아래에는 어제 조별 결과물 사진(조마다 첫 장)이 4초마다 한 칸씩 넘어갑니다. 09:00에 다음 장(어제 이어 보기)으로 넘기면 음악이 천천히 꺼집니다." });
   })();
   let wBuilt = false;
   window.renderWait = async function (force) {
@@ -1592,13 +1592,38 @@ function buildExtras() {
     const order = Array.from(tr.children).map(el => +((el.textContent.match(/(\d+)조/) || [])[1] || 0));
     tr.innerHTML = order.map(card).join(""); wBuilt = true;
   };
-  setInterval(() => {
-    if (curId() !== "day2wait") return;
-    const now = new Date(), t9 = new Date(now); t9.setHours(9, 0, 0, 0);
-    const sec = Math.ceil((t9 - now) / 1000), cd = $("#wCd"), lb = $("#wLbl");
-    if (sec > 0 && sec < 3 * 3600) { lb.textContent = "09:00 시작까지"; cd.textContent = pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60); }
+  /* 시작 시각: 기본 09:00 · 숫자를 눌러 바꿈(예: 09:00, 905, 또는 5 = 지금부터 5분 뒤) */
+  let wStart = store("rpws-wstart") || "09:00", wEditing = false;
+  const wTarget = () => { const m = wStart.match(/^(\d{1,2}):(\d{2})$/), t = new Date(); if (m) t.setHours(+m[1], +m[2], 0, 0); return t; };
+  function wTick() {
+    if (curId() !== "day2wait" || wEditing) return;
+    const sec = Math.ceil((wTarget() - new Date()) / 1000), cd = $("#wCd"), lb = $("#wLbl");
+    if (sec > 0 && sec < 3 * 3600) { lb.textContent = wStart + " 시작까지"; cd.textContent = pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60); }
     else { lb.textContent = "잠시 후"; cd.textContent = "곧 시작합니다"; }
-  }, 500);
+  }
+  setInterval(wTick, 500);
+  document.addEventListener("click", e => {
+    const cd = e.target.closest && e.target.closest("#wCd, #wLbl"); if (!cd || wEditing) return;
+    wEditing = true; const box = $("#wCd"), inp = document.createElement("input");
+    inp.className = "brkin"; inp.value = wStart; inp.title = "시작 시각(예: 09:00) 또는 지금부터 몇 분 뒤(예: 5)";
+    inp.style.cssText = "font:inherit;color:inherit;width:5.2em;background:#fff;border:3px solid #FFA500;border-radius:10px;padding:0 10px";
+    box.textContent = ""; box.appendChild(inp); inp.focus(); inp.select();
+    let done = false;
+    const close = ok => {
+      if (done) return; done = true;
+      const v = inp.value.trim().replace(/[^0-9:]/g, "");
+      if (ok && v) {
+        let hm = null;
+        if (/^\d{1,2}:\d{2}$/.test(v)) hm = v;
+        else if (/^\d{3,4}$/.test(v)) hm = v.slice(0, -2) + ":" + v.slice(-2);
+        else if (/^\d{1,3}$/.test(v)) { const t = new Date(Date.now() + (+v) * 60000); hm = t.getHours() + ":" + pad2(t.getMinutes()); }
+        if (hm) { const [h, m] = hm.split(":"); if (+h < 24 && +m < 60) { wStart = pad2(+h) + ":" + m; store("rpws-wstart", wStart); } }
+      }
+      wEditing = false; wTick();
+    };
+    inp.onkeydown = ev => { ev.stopPropagation(); if (ev.key === "Enter") close(true); if (ev.key === "Escape") close(false); };
+    inp.onblur = () => close(true);
+  });
   setInterval(() => {
     const tr = $("#wTr"); if (curId() !== "day2wait" || !tr || tr.children.length < 5) return;
     const w = tr.children[0].offsetWidth + 18;
