@@ -1307,7 +1307,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1125</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1140</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1843,7 +1843,11 @@ function buildExtras() {
     return pool.map((s, k) => ({ s, t: slots[k] })).filter(x => x.t);
   }
   window.renderDraft = function () {
-    if (!$("#nCards")) return; const d = nDraft(), ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
+    if (!$("#nCards")) return; const d = nDraft();
+    // 예전 방식(여러 라운드 지명)으로 저장된 기록이 남아 있으면 앞의 5명만 남기고, 자동 배치가 빈자리 수와 안 맞으면 다시 배치
+    const seats = Array.from({ length: TEAMS }, (_, k) => NCAP(k + 1)).reduce((a, b) => a + b, 0);
+    if (d.picks.length > 5 || (d.picks.length === 5 && d.picks.length + d.auto.length !== Math.min(seats, NSTAFF.length))) { d.picks = d.picks.slice(0, 5); d.auto = d.picks.length === 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
+    const ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
     $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁 " : "") + (VOTES[t] != null && VOTES[t] !== "" ? "스티커 " + VOTES[t] : "") + '</i></div>').join("");
     $("#nTurn").innerHTML = done ? "<b>선물 지명 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 지명 " + (d.picks.length + 1) + "/5";
     $("#nGift").innerHTML = top.map((t, k) => { const p = d.picks[k]; return p
