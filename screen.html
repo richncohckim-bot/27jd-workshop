@@ -1307,7 +1307,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1035</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1125</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1744,8 +1744,10 @@ function buildExtras() {
     ["n-draft", '<section class="nsec">' + NHD("조별 지명", "갤러리 워크 스티커 많은 순 · 1~5순위 지명 = 선물")
       + '<div style="position:absolute;left:110px;top:170px;width:330px"><div id="nOrdEd" style="font-size:24px;font-weight:800;color:#6B6862;margin-bottom:8px;cursor:pointer" title="갤러리 워크 스티커가 많은 순서로 자동 설정 · 눌러서 직접 바꿀 수도 있음">지명 순서 · 스티커 순 ✎</div><div class="nord" id="nOrd"></div>'
       + '<div id="nTurn" style="margin-top:14px;font-size:22px;color:#6B6862;line-height:1.5"></div><div id="nReset" style="margin-top:10px;font-size:18px;color:#A39E94;cursor:pointer" title="두 번 눌러 처음부터">↺ 처음부터(두 번 클릭)</div></div>'
-      + '<div id="nCards" style="position:absolute;left:480px;right:110px;top:180px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px"></div></section>',
-      { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:25 ~ 18:35", notes: "지명 순서는 오후 갤러리 워크 스티커 수(투표 입력값)를 그대로 불러와 많은 순으로 자동 설정(동점은 조 번호 순). 필요하면 ‘✎’로 직접 바꿀 수 있음. 지명된 임직원 카드를 누르면 지금 차례 조로 배정됩니다. 1라운드 순서대로 가다가 다음 라운드는 거꾸로, 빈자리가 찬 조는 건너뜁니다. 처음 5명이 선물(교환권). 마지막으로 배정한 카드를 다시 누르면 되돌립니다." }],
+      + '<div style="position:absolute;left:440px;top:170px;width:360px"><div style="font-size:24px;font-weight:800;color:#C77700;margin-bottom:8px">선물 지명 5명</div><div id="nGift" style="display:flex;flex-direction:column;gap:12px"></div></div>'
+      + '<div id="nHead" style="position:absolute;left:840px;right:110px;top:170px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;color:#6B6862"></div>'
+      + '<div id="nCards" style="position:absolute;left:840px;right:110px;top:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div></section>',
+      { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:25 ~ 18:35", notes: "지명 순서는 오후 갤러리 워크 스티커 수를 그대로 불러와 많은 순(동점은 조 번호 순, ✎로 직접 변경 가능). 스티커 1~5위 조가 차례로 임직원 카드를 눌러 1명씩 지명 → 가운데 ‘선물 지명 5명’에 쌓입니다(마지막 지명을 다시 누르면 되돌림). 5명이 차면 나머지 18명은 남은 빈자리에 자동 배치(부서가 고르게 섞이게). 어색하면 ‘다시 섞기’." }],
     ["n-bg", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
       + '<div style="position:absolute;left:150px;top:330px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:110px;font-weight:900;margin-top:30px;line-height:1.25;letter-spacing:-2px">오늘 함께한 사람과,<br>한 테이블에서 <span style="font-size:84px;color:#FFA500">: ' + NNAME + '</span></div></div>'
       + '<div style="position:absolute;left:150px;bottom:80px;font-size:26px;color:#8A867E">♪ 겨울·새해 연주곡 · 20:00까지</div>'
@@ -1823,35 +1825,64 @@ function buildExtras() {
   window.renderOX = function () { const sl = $(".sl.on"); if (!sl || !/^n-ox\d/.test(sl.dataset.id)) return; const k = +sl.dataset.id.slice(4) - 1, rev = S.step > 0, a = OXQ[k].ans;
     sl.querySelector(".noxw").classList.toggle("rev", rev); sl.querySelector(".nans").style.display = rev ? "" : "none"; sl.querySelector(".nhint").style.display = rev ? "none" : "";
     sl.querySelectorAll(".nox").forEach(b => { const me = b.classList.contains("o") ? "O" : "X"; b.classList.toggle("on", rev && a === me); b.classList.toggle("off", rev && !!a && a !== me); }); };
-  /* 조별 지명: 빙고 달성 순서 → 라운드마다 순서를 뒤집어 한 명씩, 빈자리가 찬 조는 건너뜀 · 처음 5명 선물 */
-  const nDraft = () => { try { return JSON.parse(store("rpws-draft") || "null") || { order: [], picks: [] }; } catch (e) { return { order: [], picks: [] }; } };
-  const nSave = d => { store("rpws-draft", JSON.stringify(d)); renderDraft(); };
+  /* 조별 지명: 갤러리 스티커 1~5위 조가 차례로 1명씩 지명(선물) → 나머지 임직원은 남은 빈자리에 자동 배치(부서가 고르게 섞이게) */
+  const nDraft = () => { try { const d = JSON.parse(store("rpws-draft") || "null") || {}; return { order: d.order || [], picks: d.picks || [], auto: d.auto || [] }; } catch (e) { return { order: [], picks: [], auto: [] }; } };
+  const nSave = d => { store("rpws-draft", JSON.stringify(d)); renderDraft(); if ($("#oxsCheer")) renderOxs(); };
   const nVoteOrd = () => Array.from({ length: TEAMS }, (_, k) => k + 1).sort((a, b) => (+VOTES[b] || 0) - (+VOTES[a] || 0) || a - b);
-  function nSeq(order) { const ord = order.length ? order : nVoteOrd(), cap = {}, out = []; ord.forEach(t => cap[t] = NCAP(t));
-    for (let r = 0; out.length < NSTAFF.length && r < 20; r++) { (r % 2 ? ord.slice().reverse() : ord).forEach(t => { if (cap[t] > 0 && out.length < NSTAFF.length) { out.push(t); cap[t]--; } }); } return out; }
+  const nOrd = d => d.order.length ? d.order : nVoteOrd();
+  const nShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function nAuto(d) {
+    const used = new Set(d.picks.map(p => p.s)), cap = {};
+    for (let t = 1; t <= TEAMS; t++) cap[t] = NCAP(t) - d.picks.filter(p => p.t === t).length;
+    const by = {}; NSTAFF.forEach((p, i) => { if (!used.has(i)) (by[p.dept] = by[p.dept] || []).push(i); });
+    const groups = nShuf(Object.values(by).map(nShuf)), pool = [];   // 부서별로 번갈아 뽑아 한 줄로
+    while (groups.some(g => g.length)) groups.forEach(g => { if (g.length) pool.push(g.shift()); });
+    const slots = []; let more = true;                                 // 조를 돌아가며 한 자리씩
+    const ts = nShuf(Array.from({ length: TEAMS }, (_, k) => k + 1));
+    while (more) { more = false; ts.forEach(t => { if (cap[t] > 0) { slots.push(t); cap[t]--; more = true; } }); }
+    return pool.map((s, k) => ({ s, t: slots[k] })).filter(x => x.t);
+  }
   window.renderDraft = function () {
-    if (!$("#nCards")) return; const d = nDraft(), sq = nSeq(d.order), turn = sq[d.picks.length], ord = d.order.length ? d.order : nVoteOrd();
-    $("#nOrd").innerHTML = ord.map((t, k) => { const got = d.picks.filter(p => p.t === t).length, full = got >= NCAP(t); return '<div class="' + (t === turn ? "cur" : full ? "full" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (d.picks.findIndex(p => p.t === t) > -1 && d.picks.findIndex(p => p.t === t) < 5 ? "🎁 " : "") + got + '/' + NCAP(t) + '</i></div>'; }).join("");
-    $("#nTurn").innerHTML = turn ? "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b>" + (d.picks.length < 5 ? " · 선물 지명 " + (d.picks.length + 1) + "/5" : "") : "<b>지명 끝</b> · 모든 빈자리가 찼습니다";
-    $("#nCards").innerHTML = NSTAFF.map((p, i) => { const k = d.picks.findIndex(x => x.s === i), pk = k > -1 ? d.picks[k] : null;
-      return '<div class="ncard' + (pk ? (k < 5 ? " gf" : " pk") : "") + '" data-ns="' + i + '"><div class="d">' + esc(p.dept) + '</div><div class="n">' + esc(p.name) + '</div>' + (pk ? '<span class="tg">' + pk.t + '조' + (k < 5 ? ' · 🎁' : '') + '</span>' : '') + '</div>'; }).join("");
+    if (!$("#nCards")) return; const d = nDraft(), ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
+    $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁 " : "") + (VOTES[t] != null && VOTES[t] !== "" ? "스티커 " + VOTES[t] : "") + '</i></div>').join("");
+    $("#nTurn").innerHTML = done ? "<b>선물 지명 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 지명 " + (d.picks.length + 1) + "/5";
+    $("#nGift").innerHTML = top.map((t, k) => { const p = d.picks[k]; return p
+      ? '<div class="ngf" data-undo="' + k + '" style="background:#FFA500;color:#fff;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;cursor:pointer"><b style="font-size:26px;background:#fff;color:#C77700;border-radius:30px;padding:2px 14px">' + p.t + '조</b><div><div style="font-size:17px;opacity:.85">' + esc(NSTAFF[p.s].dept) + '</div><div style="font-size:32px;font-weight:900">' + esc(NSTAFF[p.s].name) + ' 🎁</div></div></div>'
+      : '<div style="border:2px dashed #D8D3C9;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;color:#A39E94;height:92px"><b style="font-size:26px;border:2px solid #D8D3C9;border-radius:30px;padding:0 14px">' + t + '조</b><span style="font-size:26px">' + (t === turn ? "지명 중…" : "") + '</span></div>'; }).join("");
+    if (!done) {
+      $("#nHead").innerHTML = '<span>임직원 ' + NSTAFF.length + '명 · 카드를 눌러 지명</span>';
+      $("#nCards").style.gridTemplateColumns = "repeat(4,1fr)";
+      $("#nCards").innerHTML = NSTAFF.map((p, i) => { const k = d.picks.findIndex(x => x.s === i), pk = k > -1 ? d.picks[k] : null;
+        return '<div class="ncard' + (pk ? " gf" : "") + '" data-ns="' + i + '"><div class="d">' + esc(p.dept) + '</div><div class="n">' + esc(p.name) + '</div>' + (pk ? '<span class="tg">' + pk.t + '조 · 🎁</span>' : '') + '</div>'; }).join("");
+    } else {
+      const auto = d.auto.length ? d.auto : [];
+      $("#nHead").innerHTML = '<span>나머지 ' + (NSTAFF.length - 5) + '명 · 자동 배치</span><span style="display:flex;gap:10px"><button class="nbtn" id="nShuffle" style="font-size:20px;padding:6px 16px">' + (auto.length ? "다시 섞기" : "자동 배치") + '</button></span>';
+      $("#nCards").style.gridTemplateColumns = "repeat(5,1fr)";
+      $("#nCards").innerHTML = Array.from({ length: TEAMS }, (_, k) => k + 1).map(t => {
+        const g = d.picks.slice(0, 5).filter(p => p.t === t).map(p => '<span style="color:#C77700;font-weight:800">' + esc(NSTAFF[p.s].name) + ' 🎁</span>');
+        const r = auto.filter(x => x.t === t).map(x => esc(NSTAFF[x.s].name) + ' <small style="color:#6B6862">' + esc(NSTAFF[x.s].dept) + '</small>');
+        return '<div style="background:#fff;border:2px solid #E2DED6;border-radius:12px;padding:10px 14px;min-height:150px"><b style="font-size:24px">' + t + '조</b> <small style="color:#A39E94">' + (g.length + r.length) + '/' + NCAP(t) + '</small><div style="font-size:21px;line-height:1.5;margin-top:4px">' + g.concat(r).join("<br>") + '</div></div>'; }).join("");
+    }
   };
   document.addEventListener("click", e => {
-    const c = e.target.closest && e.target.closest("#nCards .ncard"); if (!c) return; e.stopPropagation();
-    const d = nDraft(), i = +c.dataset.ns, k = d.picks.findIndex(p => p.s === i);
-    if (k > -1) { if (k === d.picks.length - 1) { d.picks.pop(); nSave(d); } return; }
-    const t = nSeq(d.order)[d.picks.length]; if (!t) return; d.picks.push({ s: i, t }); nSave(d);
+    const t = e.target.closest && e.target; if (!t) return;
+    const c = t.closest("#nCards .ncard"), u = t.closest("#nGift [data-undo]"), sh = t.closest("#nShuffle");
+    if (!c && !u && !sh) return; e.stopPropagation(); const d = nDraft();
+    if (sh) { d.auto = nAuto(d); nSave(d); return; }
+    if (u) { if (+u.dataset.undo === d.picks.length - 1) { d.picks.pop(); d.auto = []; nSave(d); } return; }
+    const i = +c.dataset.ns; if (d.picks.length >= 5 || d.picks.some(p => p.s === i)) return;
+    const turn = nOrd(d).slice(0, 5)[d.picks.length]; d.picks.push({ s: i, t: turn }); if (d.picks.length === 5) d.auto = nAuto(d); nSave(d);
   }, true);
   let nResetT = 0;
   document.addEventListener("click", e => {
-    if (e.target.id === "nReset") { e.stopPropagation(); if (Date.now() - nResetT < 600) { nSave({ order: nDraft().order, picks: [] }); } nResetT = Date.now(); }
+    if (e.target.id === "nReset") { e.stopPropagation(); if (Date.now() - nResetT < 600) { nSave({ order: nDraft().order, picks: [], auto: [] }); } nResetT = Date.now(); }
     if (e.target.id === "nOrdEd") { e.stopPropagation(); const box = e.target, inp = document.createElement("input"); inp.className = "brkin"; inp.value = nDraft().order.join(" ");
-      inp.placeholder = "3 7 1 9 5 2 10 4 8 6"; inp.style.cssText = "font:inherit;font-size:22px;width:320px;padding:6px 10px;border:3px solid #FFA500;border-radius:8px";
+      inp.placeholder = "비우면 스티커 순"; inp.style.cssText = "font:inherit;font-size:22px;width:300px;padding:6px 10px;border:3px solid #FFA500;border-radius:8px";
       box.replaceWith(inp); inp.focus(); let done = false;
-      const fin = ok => { if (done) return; done = true; if (ok) { const a = (inp.value.match(/\d+/g) || []).map(Number).filter(t => t >= 1 && t <= TEAMS); const u = [...new Set(a)]; Array.from({ length: TEAMS }, (_, k) => k + 1).forEach(t => { if (!u.includes(t)) u.push(t); }); const d = nDraft(); d.order = u; d.picks = []; store("rpws-draft", JSON.stringify(d)); } inp.replaceWith(box); renderDraft(); };
+      const fin = ok => { if (done) return; done = true; if (ok) { const a = (inp.value.match(/\d+/g) || []).map(Number).filter(t => t >= 1 && t <= TEAMS); const u = [...new Set(a)]; if (u.length) Array.from({ length: TEAMS }, (_, k) => k + 1).forEach(t => { if (!u.includes(t)) u.push(t); }); store("rpws-draft", JSON.stringify({ order: u, picks: [], auto: [] })); } inp.replaceWith(box); renderDraft(); };
       inp.onkeydown = ev => { ev.stopPropagation(); if (ev.key === "Enter") fin(true); if (ev.key === "Escape") fin(false); }; inp.onblur = () => fin(true); }
   }, true);
-  addEventListener("storage", e => { if (e.key && e.key.endsWith("rpws-draft")) renderDraft(); });
+  addEventListener("storage", e => { if (e.key && e.key.endsWith("rpws-draft")) { renderDraft(); if ($("#oxsCheer")) renderOxs(); } });
 
   const vp = document.getElementById("vplay");
   if (vp) vp.onclick = () => {
