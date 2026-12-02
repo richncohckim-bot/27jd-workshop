@@ -1279,7 +1279,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-0835</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-0930</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1630,6 +1630,162 @@ function buildExtras() {
     tr.style.transform = "translateX(-" + w + "px)";
     setTimeout(() => { tr.style.transition = "none"; tr.appendChild(tr.children[0]); tr.style.transform = "none"; tr.offsetHeight; tr.style.transition = ""; }, 950);
   }, 4000);
+  /* ============================================================
+     1일차 저녁 · 소통의 시간 (18:00~20:00, 보코 연회장)
+     자리배치도(10석) → 오늘 저녁, 저와 함께해요(설문 22번) → 임직원 자기소개(게임) → 조별 지명
+     → 식사 배경화면 → 본사 OX 퀴즈 9문제 → 게임 끝 → Good Night
+     ▼ 당일 전까지 채울 것: NSTAFF(임직원 23명 부서·이름·한마디), NTOP(설문 22번 많이 꼽힌 팀), OXQ 정답(ans·fact)
+     ============================================================ */
+  const NSTAFF = Array.from({ length: 23 }, (_, k) => ({ dept: "[부서]", name: "[이름 " + (k + 1) + "]", say: "[한마디: 지명받을 수 있는 한 줄]" }));
+  const NTOP = [["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0]];
+  const OXQ = [
+    { q: "오늘 함께한 주임단은<br>전국 14개 지역에서 왔다", ans: "O", fact: "참석 명단 기준 14개 지역" },
+    { q: "주임단의 평균 근속연수는<br>00년이다", ans: null, fact: "인사 데이터 기준 평균 [00]년" },
+    { q: "주임단 절반 이상은<br>“내 역할과 업무 범위가 분명하다”고 느낀다", ans: null, fact: "사전 설문 10번 · [00]%" },
+    { q: "주임단이 꼽은 ‘함께 일할 때 어려운 점’<br>1위는 ‘촉박한 요청’이다", ans: null, fact: "사전 설문 7번 · 1위 [항목]" },
+    { q: "주임단 절반 이상은<br>초과근무 없이 정시에 퇴근한다", ans: null, fact: "사전 설문 5번 · ‘없음’ [00]%" },
+    { q: "주임단이 가장 필요하다고 꼽은 지원<br>1위는 ‘자기계발·교육비’다", ans: null, fact: "사전 설문 12번 · 1위 [항목]" },
+    { q: "생성형 AI를 “써본 적 없다”고 답한<br>주임단이 가장 많다", ans: null, fact: "사전 설문 16번 · [00]%" },
+    { q: "주임단이 시간을 가장 많이 쓰는 업무<br>1위는 ‘신계약’이다", ans: null, fact: "사전 설문 3번 · 1위 [업무]" },
+    { q: "주임단 절반 이상은 설계사 30명이 넘는<br>사무실에서 일한다", ans: null, fact: "사전 설문 2번 · [00]%" }
+  ];
+  const NNAME = "소통의 시간";
+  document.head.insertAdjacentHTML("beforeend", `<style>
+.nsec{background:#F7F6F3;color:#1E1E1C;font-family:'Noto Sans CJK KR','IBM Plex Sans KR',sans-serif}
+.nsec .nhd{position:absolute;left:110px;right:110px;top:64px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #FFA500;padding-bottom:16px}
+.nsec .nhd .l{display:flex;align-items:baseline;gap:22px}.nsec .nhd img{height:42px}.nsec .nhd b{font-size:28px;color:#C77700}.nsec .nhd span{font-size:26px;color:#6B6862}
+.nbtn{font:inherit;font-size:26px;font-weight:800;padding:16px 30px;border-radius:14px;border:3px solid #1E1E1C;background:#fff;color:#1E1E1C;cursor:pointer}
+.nbtn.p{background:#1E1E1C;color:#fff}
+.nx{position:absolute;right:110px;top:150px;width:64px;height:64px;border-radius:50%;border:3px solid #1E1E1C;background:#fff;font-size:34px;font-weight:800;line-height:56px;text-align:center;cursor:pointer}
+.nox{width:300px;height:270px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:200px;font-weight:900;background:#fff}
+.nox.o{color:#FFA500;border:6px solid #FFA500}.nox.x{color:#1E1E1C;border:6px solid #1E1E1C}
+.rev .nox.on{background:#FFA500;color:#fff;border-color:#FFA500}.rev .nox.off{color:#D8D3C9;border:3px solid #E2DED6}
+.ncard{position:relative;background:#fff;border:2px solid #E2DED6;border-radius:12px;padding:12px 16px;height:104px;cursor:pointer}
+.ncard .d{font-size:18px;opacity:.75}.ncard .n{font-size:30px;font-weight:800}
+.ncard.pk{background:#F1EFEA;color:#8A867E}.ncard.gf{background:#FFA500;color:#fff;border-color:#FFA500}
+.ncard .tg{position:absolute;right:12px;top:10px;font-size:20px;font-weight:800;background:#fff;color:#C77700;border-radius:20px;padding:2px 12px}
+.nord div{display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:10px}.nord b{font-size:24px;width:40px}.nord span{font-size:28px;font-weight:700}.nord i{margin-left:auto;font-style:normal;font-size:20px}
+.nord .cur{background:#FFA500;color:#fff}.nord .full{opacity:.35}
+</style>`);
+  const NHD = (t, r) => '<div class="nhd"><div class="l"><img src="logo.svg" alt="GoodRich"><b>' + t + '</b></div><span>' + (r || "1/8(금) · 보코 서울 명동 연회장") + '</span></div>';
+  const NSEAT = (() => {   // 아침 자리배치도와 같은 테이블 배치 · 10석, 빈자리는 사이사이
+    const T = [[267.95, 369.4], [410.3, 369.4], [552.65, 369.4], [195.8, 513.7], [340.1, 513.7], [480.5, 513.7], [624.8, 513.7], [267.95, 658], [410.3, 658], [552.65, 658]];
+    const Sc = 1.12, ox = 1920 - 110 - 593 * Sc, oy = 1080 - 80 - 811 * Sc, X = x => ox + (x - 110) * Sc, Y = y => oy + (y - 190) * Sc;
+    let g = '<rect x="' + X(110) + '" y="' + Y(190) + '" width="' + 593 * Sc + '" height="' + 811 * Sc + '" fill="#fff" stroke="#1E1E1C" stroke-width="3"/>'
+      + '<rect x="' + X(254.3) + '" y="' + Y(203.65) + '" width="' + 312 * Sc + '" height="' + 43 * Sc + '" rx="6" fill="#1E1E1C"/><text x="' + X(410.3) + '" y="' + Y(232.9) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">스크린</text>'
+      + '<rect x="' + X(348) + '" y="' + Y(995) + '" width="' + 62 * Sc + '" height="12" fill="#fff" stroke="#1E1E1C" stroke-width="2"/><text x="' + X(379) + '" y="' + (Y(995) + 44) + '" text-anchor="middle" font-size="20" font-weight="700" fill="#6B6862">▲ 입구</text>';
+    T.forEach(([x, y], i) => {
+      const t = i + 1, n = $$('.seat-cd[data-t="' + t + '"] li[data-s]').length || (t <= 7 ? 8 : 7), emp = 10 - n;
+      const E = emp === 2 ? [2, 7] : emp === 3 ? [1, 4, 7] : Array.from({ length: emp }, (_, k) => Math.round(k * 10 / emp) + 1);
+      const cx = X(x), cy = Y(y), R = 35.1 * Sc;
+      g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="#1E1E1C" stroke-width="2.5"/><text x="' + cx + '" y="' + (cy + 9) + '" text-anchor="middle" font-size="26" font-weight="900">' + t + '<tspan font-size="15">조</tspan></text>';
+      for (let k = 0; k < 10; k++) {
+        const a = -Math.PI / 2 + k * Math.PI / 5, sx = cx + (R + 22) * Math.cos(a), sy = cy + (R + 22) * Math.sin(a);
+        g += E.includes(k) ? '<circle cx="' + sx + '" cy="' + sy + '" r="10.5" fill="#fff" stroke="#6B6862" stroke-width="2" stroke-dasharray="4 3"/>' : '<circle cx="' + sx + '" cy="' + sy + '" r="10.5" fill="#FFA500"/>';
+      }
+    });
+    return g;
+  })();
+  const NCAP = t => 10 - ($$('.seat-cd[data-t="' + t + '"] li[data-s]').length || (t <= 7 ? 8 : 7));
+  const NMEM = () => $$('.seat-cd li[data-s]').length || 77;
+  const NSL = [
+    ["n-seat", '<section class="nsec">' + '<div style="position:absolute;left:110px;top:64px;display:flex;align-items:baseline;gap:22px"><img src="logo.svg" alt="GoodRich" style="height:42px"><b style="font-size:28px;color:#C77700">' + NNAME + '</b><span style="font-size:24px;color:#6B6862">1/8(금) · 보코 서울 명동 연회장</span></div>'
+      + '<div style="position:absolute;left:110px;top:250px;font-size:128px;font-weight:900;line-height:1.12;letter-spacing:-3px">오늘 저녁,<br><span style="color:#FFA500">우리 조 자리</span></div>'
+      + '<div style="position:absolute;left:110px;top:590px;display:flex;flex-direction:column;gap:18px;font-size:34px"><span><b style="color:#FFA500">●</b>&nbsp; 주임단 <span class="nMem">77</span></span><span><b style="color:#6B6862">◌</b>&nbsp; 본사 임직원석 <span class="nEmp">23</span></span></div>'
+      + '<div style="position:absolute;left:110px;top:760px;width:820px;font-size:28px;line-height:1.55;color:#6B6862">아침과 같은 조, 같은 테이블입니다.<br>빈자리는 잠시 뒤 <b style="color:#1E1E1C">‘오늘 저녁, 저와 함께해요’</b> 지명으로 채워집니다.</div>'
+      + '<svg width="1920" height="1080" style="position:absolute;left:0;top:0" font-family="Noto Sans CJK KR">' + NSEAT + '</svg></section>',
+      { title: NNAME + " 대기화면", section: "1일차 저녁", time: "1일차 18:00 · 입장", notes: "입장하는 동안 띄워 두는 장. 주임단은 아침과 같은 테이블, 빈자리(점선)는 본사 임직원석입니다. 임직원은 입구 쪽 대기석에서 기다립니다. 배경음악이 낮게 흐릅니다(화면 한 번 클릭 필요)." }],
+    ["n-invite", '<section class="nsec">' + NHD(NNAME) + '<div style="position:absolute;left:110px;top:230px;width:1700px"><div style="font-size:30px;font-weight:800;color:#FFA500">오늘 저녁, 저와 함께해요</div>'
+      + '<div style="font-size:84px;font-weight:900;line-height:1.2;margin-top:24px">오늘 이 자리의 본사 임직원은<br><span style="color:#FFA500">여러분이 직접 꼽은 분들</span>입니다</div>'
+      + '<div style="font-size:32px;color:#6B6862;margin-top:34px">사전 설문 22번 「저녁에 함께하고 싶은 본사 직원·팀」</div><div id="nTop" style="display:flex;gap:18px;margin-top:26px;flex-wrap:wrap"></div></div></section>',
+      { title: "오늘 저녁, 저와 함께해요", section: "1일차 저녁", time: "1일차 18:10", notes: "본사 임직원이 설문 22번에서 주임단이 꼽은 분들이라는 것을 알립니다. 이어서 임직원 자기소개(게임)를 소개: 부서·이름·한마디, 한마디로 지명받으면 선물." }],
+    ["n-intro", '<section class="nsec">' + NHD("오늘 저녁, 저와 함께해요", '자기소개 <b id="nPos" style="color:#C77700">1</b> / ' + NSTAFF.length)
+      + '<div style="position:absolute;left:110px;top:180px;background:#FFA500;color:#fff;font-size:28px;font-weight:800;padding:10px 26px;border-radius:40px">이 한마디로 지명받으면 선물을 받습니다</div>'
+      + '<div id="nDept" style="position:absolute;left:110px;top:300px;font-size:38px;color:#6B6862"></div><div id="nName" style="position:absolute;left:110px;top:350px;font-size:110px;font-weight:900"></div>'
+      + '<div style="position:absolute;left:110px;right:110px;top:560px;background:#fff;border-left:12px solid #FFA500;border-radius:16px;padding:46px 56px;box-shadow:0 6px 20px rgba(0,0,0,.06)"><div style="font-size:26px;color:#C77700;font-weight:800;margin-bottom:14px">한마디</div><div id="nSay" style="font-size:66px;font-weight:800;line-height:1.3"></div></div>'
+      + '<div style="position:absolute;left:110px;right:110px;bottom:70px;height:10px;background:#E8E4DC;border-radius:6px"><div id="nBar" style="width:0;height:100%;background:#FFA500;border-radius:6px;transition:width .3s"></div></div></section>',
+      { title: "임직원 자기소개", section: "1일차 저녁", time: "1일차 18:15 ~ 18:25", notes: "클리커 한 번에 다음 사람. 1인 20초 안팎(부서·이름·한마디). 마지막 사람 다음은 조별 지명으로 넘어갑니다." }],
+    ["n-draft", '<section class="nsec">' + NHD("조별 지명", "공감빙고 달성 순서 · 1~5순위 지명 = 선물")
+      + '<div style="position:absolute;left:110px;top:170px;width:330px"><div id="nOrdEd" style="font-size:24px;font-weight:800;color:#6B6862;margin-bottom:8px;cursor:pointer" title="눌러서 빙고 달성 순서 입력(예: 3 7 1 9 5 2 10 4 8 6)">지명 순서 ✎</div><div class="nord" id="nOrd"></div>'
+      + '<div id="nTurn" style="margin-top:14px;font-size:22px;color:#6B6862;line-height:1.5"></div><div id="nReset" style="margin-top:10px;font-size:18px;color:#A39E94;cursor:pointer" title="두 번 눌러 처음부터">↺ 처음부터(두 번 클릭)</div></div>'
+      + '<div id="nCards" style="position:absolute;left:480px;right:110px;top:180px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px"></div></section>',
+      { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:25 ~ 18:35", notes: "‘지명 순서 ✎’를 눌러 아침 공감빙고 달성 순서를 입력(예: 3 7 1 9 5 2 10 4 8 6). 지명된 임직원 카드를 누르면 지금 차례 조로 배정됩니다. 1라운드 순서대로 가다가 다음 라운드는 거꾸로, 빈자리가 찬 조는 건너뜁니다. 처음 5명이 선물(교환권). 마지막으로 배정한 카드를 다시 누르면 되돌립니다." }],
+    ["n-bg", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
+      + '<div style="position:absolute;left:150px;top:330px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:130px;font-weight:900;margin-top:30px">' + NNAME + '</div><div style="font-size:40px;color:#C9C5BC;margin-top:16px">오늘 처음 만난 사람과, 한 테이블에서</div></div>'
+      + '<div style="position:absolute;left:150px;bottom:80px;font-size:26px;color:#8A867E">♪ 겨울·새해 연주곡 · 20:00까지</div>'
+      + '<button class="nbtn" data-go="n-night" style="position:absolute;right:120px;bottom:70px;background:transparent;color:#8A867E;border-color:#4A4844;font-size:22px;padding:10px 22px">마무리 ›</button></section>',
+      { title: "식사 배경화면", section: "1일차 저녁", time: "1일차 18:35 ~ 20:00", notes: "식사하는 동안 띄워 두는 장. 배경음악이 흐릅니다. 19:30쯤 클리커(→)로 본사 OX 퀴즈 시작. 20:00 마무리는 오른쪽 아래 ‘마무리 ›’." }]
+  ];
+  OXQ.forEach((o, k) => NSL.push(["n-ox" + (k + 1), '<section class="nsec">' + NHD("본사 OX 퀴즈 · 주임단 편", "마지막 2명에게 선물")
+    + '<div class="nx" data-go="n-oxend" title="게임 끝">✕</div>'
+    + '<div style="position:absolute;left:110px;top:190px;font-size:30px;font-weight:800;color:#FFA500">문제 ' + (k + 1) + ' / ' + OXQ.length + '</div>'
+    + '<div style="position:absolute;left:110px;right:200px;top:245px;font-size:76px;font-weight:900;line-height:1.3">' + o.q + '</div>'
+    + '<div class="noxw" style="position:absolute;left:110px;top:560px;display:flex;gap:36px"><div class="nox o">O</div><div class="nox x">X</div></div>'
+    + '<div class="nhint" style="position:absolute;left:830px;top:610px;font-size:34px;color:#6B6862;line-height:1.6">맞다고 생각하면 <b style="color:#FFA500">O</b> — 손을 머리 위로 동그랗게<br>아니라고 생각하면 <b>X</b> — 팔을 가슴 앞에 엇갈리게</div>'
+    + '<div class="nans" style="display:none;position:absolute;left:830px;right:110px;top:570px;background:#fff;border-radius:18px;padding:32px 40px;border-left:10px solid #FFA500"><div style="font-size:28px;color:#C77700;font-weight:800">' + (o.ans ? "정답 " + o.ans : "정답 [설문 분석 후 입력]") + ' · ' + (k ? "사전 설문 결과" : "참석 명단") + '</div><div style="font-size:42px;font-weight:800;margin-top:12px;line-height:1.4">' + o.fact + '</div></div>'
+    + '<div style="position:absolute;right:110px;bottom:56px;display:flex;gap:16px">' + (k < OXQ.length - 1 ? '<button class="nbtn p" data-go="n-ox' + (k + 2) + '">다음 문제 ›</button>' : '<button class="nbtn p" data-go="n-oxend">게임 끝 ›</button>') + '</div>'
+    + '<div style="position:absolute;left:110px;bottom:70px;font-size:22px;color:#6B6862">클리커(→) 한 번: 정답 공개 · 한 번 더: 다음 문제 · 지명으로 선물 받은 5명은 빠짐</div></section>',
+    { title: "OX 퀴즈 " + (k + 1), section: "1일차 저녁", time: "1일차 19:30", notes: "임직원 18명(지명 선물 5명 제외)이 일어서서 O·X를 몸으로 표시. 클리커 한 번에 정답 공개, 한 번 더에 다음 문제. 2명이 남으면 오른쪽 위 ✕로 게임 끝. 남은 사람이 모두 틀리면 그 문제는 무효로 모두 살립니다. 동점 대비: 설문 22번에서 가장 많이 꼽힌 팀은 몇 명에게 꼽혔을까요?(가장 가까운 2명)" }]));
+  NSL.push(["n-oxend", '<section class="nsec">' + NHD("본사 OX 퀴즈 · 주임단 편", "게임 끝")
+    + '<div style="position:absolute;left:110px;top:250px;font-size:34px;font-weight:800;color:#FFA500">마지막까지 살아남은 두 분</div>'
+    + '<div style="position:absolute;left:110px;top:310px;font-size:110px;font-weight:900;line-height:1.2">앞으로 나와 주세요</div>'
+    + '<div style="position:absolute;left:110px;top:500px;font-size:40px;color:#6B6862;line-height:1.6">주임단 여러분을 가장 잘 아는 본사 임직원으로 인정합니다.<br>선물은 교환권으로 드리고, 출근 후 전략HR팀에서 받으실 수 있습니다.</div>'
+    + '<div style="position:absolute;right:110px;bottom:56px"><button class="nbtn p" data-go="n-bg">배경화면으로 ›</button></div></section>',
+    { title: "OX 퀴즈 끝", section: "1일차 저녁", time: "1일차 19:45", notes: "생존자 2명을 앞으로 불러 교환권 전달. ‘배경화면으로 ›’를 누르면 식사 배경화면으로 돌아갑니다." }]);
+  NSL.push(["n-night", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
+    + '<div style="position:absolute;left:150px;top:230px"><img src="logo.svg" alt="GoodRich" style="height:56px"><div style="font-size:170px;font-weight:900;margin-top:24px;letter-spacing:-4px">Good Night</div>'
+    + '<div style="font-size:46px;color:#C9C5BC;margin-top:10px">오늘 하루, 함께해 주셔서 고맙습니다</div><div style="font-size:64px;font-weight:900;margin-top:40px">굿리치, <span style="color:#FFA500">끝easy</span></div></div>'
+    + '<div style="position:absolute;left:150px;bottom:110px;display:flex;gap:70px;font-size:30px;color:#C9C5BC;line-height:1.45">'
+    + '<div><b style="color:#FFA500;font-size:26px">내일 아침(안)</b><br>호텔 조식 후 [시간]까지<br>본사 3층 교육장</div><div><b style="color:#FFA500;font-size:26px">숙소(안)</b><br>[객실 키·체크아웃 안내]</div><div><b style="color:#FFA500;font-size:26px">선물(안)</b><br>[선물 받는 곳 안내]</div></div></section>',
+    { title: "Good Night", section: "1일차 저녁", time: "1일차 20:00", notes: "1일차 마무리. 클로징 멘트: ‘굿리치, 끝easy’. 아래 세 칸(내일 아침·숙소·선물)은 확정되면 채웁니다." }]);
+  (function () {
+    let ref = document.querySelector('.sl[data-id="day1end"]'), at = DECK.findIndex(d => d.id === "day1end");
+    if (!ref || at < 0) return;
+    NSL.forEach(([id, html, e]) => { const d = document.createElement("div"); d.className = "sl"; d.dataset.id = id; d.innerHTML = html; ref.after(d); ref = d; at++; DECK.splice(at, 0, Object.assign({ id }, e)); });
+    const snow = Array.from({ length: 140 }, () => { const r = 3 + Math.random() * 6; return '<i style="position:absolute;left:' + (Math.random() * 1900) + 'px;top:' + (Math.random() * 1060) + 'px;width:' + r + 'px;height:' + r + 'px;border-radius:50%;background:rgba(255,255,255,' + (.15 + Math.random() * .35).toFixed(2) + ')"></i>'; }).join("");
+    $$(".nsnow").forEach(el => el.innerHTML = snow);
+    $$(".nMem").forEach(el => el.textContent = NMEM()); $$(".nEmp").forEach(el => el.textContent = 100 - NMEM());
+    $("#nTop").innerHTML = NTOP.map(([t, n]) => '<span style="font-size:30px;font-weight:700;background:#fff;border:2px solid #E2DED6;border-radius:40px;padding:12px 30px">' + esc(t) + (n ? ' <b style="color:#FFA500">' + n + '</b>' : '') + '</span>').join("");
+  })();
+  const nGo = id => { const k = DECK.findIndex(d => d.id === id); if (k >= 0) { S.step = 0; show(k); } };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b || !b.closest(".sl")) return; e.stopPropagation(); nGo(b.dataset.go); }, true);
+  window.renderIntro = function () {
+    const k = Math.max(0, Math.min(NSTAFF.length - 1, S.step)), p = NSTAFF[k];
+    $("#nPos").textContent = k + 1; $("#nDept").textContent = "본사 " + p.dept; $("#nName").textContent = p.name; $("#nSay").textContent = "“" + p.say + "”";
+    $("#nBar").style.width = ((k + 1) / NSTAFF.length * 100) + "%";
+  };
+  window.renderOX = function () { const sl = $(".sl.on"); if (!sl || !/^n-ox\d/.test(sl.dataset.id)) return; const k = +sl.dataset.id.slice(4) - 1, rev = S.step > 0, a = OXQ[k].ans;
+    sl.querySelector(".noxw").classList.toggle("rev", rev); sl.querySelector(".nans").style.display = rev ? "" : "none"; sl.querySelector(".nhint").style.display = rev ? "none" : "";
+    sl.querySelectorAll(".nox").forEach(b => { const me = b.classList.contains("o") ? "O" : "X"; b.classList.toggle("on", rev && a === me); b.classList.toggle("off", rev && !!a && a !== me); }); };
+  /* 조별 지명: 빙고 달성 순서 → 라운드마다 순서를 뒤집어 한 명씩, 빈자리가 찬 조는 건너뜀 · 처음 5명 선물 */
+  const nDraft = () => { try { return JSON.parse(store("rpws-draft") || "null") || { order: [], picks: [] }; } catch (e) { return { order: [], picks: [] }; } };
+  const nSave = d => { store("rpws-draft", JSON.stringify(d)); renderDraft(); };
+  function nSeq(order) { const ord = order.length ? order : Array.from({ length: TEAMS }, (_, k) => k + 1), cap = {}, out = []; ord.forEach(t => cap[t] = NCAP(t));
+    for (let r = 0; out.length < NSTAFF.length && r < 20; r++) { (r % 2 ? ord.slice().reverse() : ord).forEach(t => { if (cap[t] > 0 && out.length < NSTAFF.length) { out.push(t); cap[t]--; } }); } return out; }
+  window.renderDraft = function () {
+    if (!$("#nCards")) return; const d = nDraft(), sq = nSeq(d.order), turn = sq[d.picks.length], ord = d.order.length ? d.order : Array.from({ length: TEAMS }, (_, k) => k + 1);
+    $("#nOrd").innerHTML = ord.map((t, k) => { const got = d.picks.filter(p => p.t === t).length, full = got >= NCAP(t); return '<div class="' + (t === turn ? "cur" : full ? "full" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (d.picks.findIndex(p => p.t === t) > -1 && d.picks.findIndex(p => p.t === t) < 5 ? "🎁 " : "") + got + '/' + NCAP(t) + '</i></div>'; }).join("");
+    $("#nTurn").innerHTML = turn ? "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b>" + (d.picks.length < 5 ? " · 선물 지명 " + (d.picks.length + 1) + "/5" : "") : "<b>지명 끝</b> · 모든 빈자리가 찼습니다";
+    $("#nCards").innerHTML = NSTAFF.map((p, i) => { const k = d.picks.findIndex(x => x.s === i), pk = k > -1 ? d.picks[k] : null;
+      return '<div class="ncard' + (pk ? (k < 5 ? " gf" : " pk") : "") + '" data-ns="' + i + '"><div class="d">' + esc(p.dept) + '</div><div class="n">' + esc(p.name) + '</div>' + (pk ? '<span class="tg">' + pk.t + '조' + (k < 5 ? ' · 🎁' : '') + '</span>' : '') + '</div>'; }).join("");
+  };
+  document.addEventListener("click", e => {
+    const c = e.target.closest && e.target.closest("#nCards .ncard"); if (!c) return; e.stopPropagation();
+    const d = nDraft(), i = +c.dataset.ns, k = d.picks.findIndex(p => p.s === i);
+    if (k > -1) { if (k === d.picks.length - 1) { d.picks.pop(); nSave(d); } return; }
+    const t = nSeq(d.order)[d.picks.length]; if (!t) return; d.picks.push({ s: i, t }); nSave(d);
+  }, true);
+  let nResetT = 0;
+  document.addEventListener("click", e => {
+    if (e.target.id === "nReset") { e.stopPropagation(); if (Date.now() - nResetT < 600) { nSave({ order: nDraft().order, picks: [] }); } nResetT = Date.now(); }
+    if (e.target.id === "nOrdEd") { e.stopPropagation(); const box = e.target, inp = document.createElement("input"); inp.className = "brkin"; inp.value = nDraft().order.join(" ");
+      inp.placeholder = "3 7 1 9 5 2 10 4 8 6"; inp.style.cssText = "font:inherit;font-size:22px;width:320px;padding:6px 10px;border:3px solid #FFA500;border-radius:8px";
+      box.replaceWith(inp); inp.focus(); let done = false;
+      const fin = ok => { if (done) return; done = true; if (ok) { const a = (inp.value.match(/\d+/g) || []).map(Number).filter(t => t >= 1 && t <= TEAMS); const u = [...new Set(a)]; Array.from({ length: TEAMS }, (_, k) => k + 1).forEach(t => { if (!u.includes(t)) u.push(t); }); const d = nDraft(); d.order = u; d.picks = []; store("rpws-draft", JSON.stringify(d)); } inp.replaceWith(box); renderDraft(); };
+      inp.onkeydown = ev => { ev.stopPropagation(); if (ev.key === "Enter") fin(true); if (ev.key === "Escape") fin(false); }; inp.onblur = () => fin(true); }
+  }, true);
+  addEventListener("storage", e => { if (e.key && e.key.endsWith("rpws-draft")) renderDraft(); });
+
   const vp = document.getElementById("vplay");
   if (vp) vp.onclick = () => {
     $("#vframe").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MIND.id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(MIND.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
@@ -1749,7 +1905,7 @@ function brkSet(id, until, quiet) {
   brkTick();
   if (!quiet && chan) chan.postMessage({ brk: { id, until } });
 }
-const AMB = { seat: "entry", day2wait: "entry" };   // 장 id → 깔아 둘 음악
+const AMB = { seat: "entry", day2wait: "entry", "n-seat": "entry", "n-bg": "entry" };   // 장 id → 깔아 둘 음악
 function brkTick() {
   document.querySelectorAll("[data-now]").forEach(el => { const t = new Date(), v = pad2(t.getHours()) + ":" + pad2(t.getMinutes()); if (el.textContent !== v) el.textContent = v; });
   document.querySelectorAll(".sl.brkslide").forEach(sl => {
@@ -1837,6 +1993,9 @@ function show(i, quiet) {
   if (id === "board-photos") { if (!seq().includes(S.team)) S.team = seq()[0]; renderTeam(); }
   if (id === "vote") renderVote();
   if (id === "day2wait") renderWait();
+  if (id === "n-intro") { if (!quiet && prevI !== i) S.step = prevI > i ? 22 : 0; renderIntro(); }
+  if (/^n-ox\d/.test(id)) { if (!quiet && prevI !== i) S.step = 0; renderOX(); }
+  if (id === "n-draft") renderDraft();
   if (id === "changer") { if (!quiet && prevI !== i) S.step = prevI > i ? 3 : 0; renderChg(); }
   if (id === "board-wall") { wallKey = ""; refreshPledges(); }
   if (id === "board-summary") { refreshPledges(); }
@@ -1850,6 +2009,8 @@ function next() {
   const id = curId();
   if (id === "board-photos") { const L = seq(), k = L.indexOf(S.team); if (k < L.length - 1) { S.team = L[k + 1]; renderTeam(); broadcast(); renderSide(); return; } }
   if (id === "changer" && S.step < 3) { S.step++; renderChg(); broadcast(); renderSide(); return; }
+  if (id === "n-intro" && S.step < 22) { S.step++; renderIntro(); broadcast(); renderSide(); return; }
+  if (/^n-ox\d/.test(id) && S.step < 1) { S.step = 1; renderOX(); broadcast(); renderSide(); return; }
   if (id === "board-wall" && $("#spot").classList.contains("on")) { openSpot(spotIdx + 1); return; }
   const nid = DECK[S.i + 1] && DECK[S.i + 1].id;
   if (nid === "board-photos") S.team = seq()[0];
@@ -1859,6 +2020,8 @@ function prev() {
   const id = curId();
   if (id === "board-photos") { const L = seq(), k = L.indexOf(S.team); if (k > 0) { S.team = L[k - 1]; renderTeam(); broadcast(); renderSide(); return; } }
   if (id === "changer" && S.step > 0) { S.step--; renderChg(); broadcast(); renderSide(); return; }
+  if (id === "n-intro" && S.step > 0) { S.step--; renderIntro(); broadcast(); renderSide(); return; }
+  if (/^n-ox\d/.test(id) && S.step > 0) { S.step = 0; renderOX(); broadcast(); renderSide(); return; }
   if (id === "board-wall" && $("#spot").classList.contains("on")) { closeSpot(); return; }
   const pid = DECK[S.i - 1] && DECK[S.i - 1].id;
   if (pid === "board-photos") { const L = seq(); S.team = L[L.length - 1]; }
