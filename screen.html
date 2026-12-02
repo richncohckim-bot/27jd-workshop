@@ -1311,7 +1311,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1500</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1505</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1698,7 +1698,7 @@ function buildExtras() {
 .ncard .d{font-size:18px;opacity:.75}.ncard .n{font-size:30px;font-weight:800}
 .ncard.pk{background:#F1EFEA;color:#8A867E}.ncard.gf{background:#FFA500;color:#fff;border-color:#FFA500}
 .ncard .tg{position:absolute;right:12px;top:10px;font-size:20px;font-weight:800;background:#fff;color:#C77700;border-radius:20px;padding:2px 12px}
-.nord div{display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:10px}.nord b{font-size:24px;width:40px}.nord span{font-size:28px;font-weight:700}.nord i{margin-left:auto;margin-right:83px;font-style:normal;font-size:20px}
+.nord div{display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:10px}.nord b{font-size:24px;width:40px}.nord span{font-size:28px;font-weight:700}.nord i{margin-left:auto;margin-right:53px;font-style:normal;font-size:20px}
 .nord .cur{background:#FFA500;color:#fff}.nord .full{opacity:.35}
 </style>`);
   const NHD = (t, r) => '<div class="nhd"><div class="l"><img src="logo.svg" alt="GoodRich"><b>' + t + '</b></div><span>' + (r || "1/8(금) · 보코 서울 명동 연회장") + '</span></div>';
@@ -1746,9 +1746,9 @@ function buildExtras() {
       + '<div style="position:absolute;left:110px;right:110px;bottom:70px;height:10px;background:#E8E4DC;border-radius:6px"><div id="nBar" style="width:0;height:100%;background:#FFA500;border-radius:6px;transition:width .3s"></div></div></section>',
       { title: "임직원 자기소개", section: "1일차 저녁", time: "1일차 18:15 ~ 18:25", notes: "클리커 한 번에 다음 사람. 1인 20초 안팎(부서·이름·한마디). 마지막 사람 다음은 조별 지명으로 넘어갑니다." }],
     ["n-draft", '<section class="nsec">' + NHD("조별 지명", "갤러리 워크 스티커 많은 순 · 1~5순위 지명 = 선물")
-      + '<div style="position:absolute;left:110px;top:170px;width:330px"><div id="nOrdEd" style="font-size:24px;font-weight:800;color:#6B6862;margin-bottom:8px;cursor:pointer" title="갤러리 워크 스티커가 많은 순서로 자동 설정 · 눌러서 직접 바꿀 수도 있음">지명 순서 · 스티커 순 ✎</div><div class="nord" id="nOrd"></div>'
+      + '<div style="position:absolute;left:110px;top:170px;width:300px"><div id="nOrdEd" style="font-size:24px;font-weight:800;color:#6B6862;margin-bottom:8px;cursor:pointer" title="갤러리 워크 스티커가 많은 순서로 자동 설정 · 눌러서 직접 바꿀 수도 있음">지명 순서 · 스티커 순 ✎</div><div class="nord" id="nOrd"></div>'
       + '<div id="nTurn" style="margin-top:14px;font-size:22px;color:#6B6862;line-height:1.5"></div><div id="nReset" style="margin-top:10px;font-size:18px;color:#A39E94;cursor:pointer" title="두 번 눌러 처음부터">↺ 처음부터(두 번 클릭)</div></div>'
-      + '<div style="position:absolute;left:440px;top:170px;width:360px"><div style="font-size:24px;font-weight:800;color:#C77700;margin-bottom:8px">선물 지명 5명</div><div id="nGift" style="display:flex;flex-direction:column;gap:12px"></div></div>'
+      + '<div style="position:absolute;left:450px;top:170px;width:350px"><div style="font-size:24px;font-weight:800;color:#C77700;margin-bottom:8px">선물 지명 5명</div><div id="nGift" style="display:flex;flex-direction:column;gap:12px"></div></div>'
       + '<div id="nHead" style="position:absolute;left:840px;right:110px;top:170px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;color:#6B6862"></div>'
       + '<div id="nCards" style="position:absolute;left:840px;right:110px;top:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div></section>',
       { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:25 ~ 18:35", notes: "지명 순서는 오후 갤러리 워크 스티커 수를 그대로 불러와 많은 순(동점은 조 번호 순, ✎로 직접 변경 가능). 스티커 1~5위 조가 차례로 임직원 카드를 눌러 1명씩 지명 → 가운데 ‘선물 지명 5명’에 쌓입니다(마지막 지명을 다시 누르면 되돌림). 5명이 차면 나머지 18명은 남은 빈자리에 자동 배치(부서가 고르게 섞이게). 어색하면 ‘다시 섞기’." }],
