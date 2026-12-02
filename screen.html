@@ -1279,7 +1279,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-0950</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1000</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1705,10 +1705,10 @@ function buildExtras() {
       { title: NNAME + " 대기화면", section: "1일차 저녁", time: "1일차 18:00 · 입장", notes: "입장하는 동안 띄워 두는 장. 주임단은 아침과 같은 테이블, 빈자리(점선)는 본사 임직원석입니다. 임직원은 입구 쪽 대기석에서 기다립니다. 배경음악이 낮게 흐릅니다(화면 한 번 클릭 필요)." }],
     ["n-invite", '<section class="nsec">' + NHD(NNAME) + '<div style="position:absolute;left:110px;top:230px;width:1700px"><div style="font-size:30px;font-weight:800;color:#FFA500">오늘 저녁, 저와 함께해요</div>'
       + '<div style="font-size:84px;font-weight:900;line-height:1.2;margin-top:24px">오늘 이 자리의 본사 임직원은<br><span style="color:#FFA500">여러분이 직접 꼽은 분들</span>입니다</div>'
-      + '<div style="font-size:32px;color:#6B6862;margin-top:34px">사전 설문 22번 「저녁에 함께하고 싶은 본사 직원·팀」</div><div id="nTop" style="display:flex;gap:18px;margin-top:26px;flex-wrap:wrap"></div></div></section>',
+      + '<div style="font-size:32px;color:#6B6862;margin-top:34px">사전 설문 22번 「저녁에 함께하고 싶은 본사 직원·팀」</div></div></section>',
       { title: "오늘 저녁, 저와 함께해요", section: "1일차 저녁", time: "1일차 18:10", notes: "본사 임직원이 설문 22번에서 주임단이 꼽은 분들이라는 것을 알립니다. 이어서 임직원 자기소개(게임)를 소개: 부서·이름·한마디, 한마디로 지명받으면 선물." }],
     ["n-intro", '<section class="nsec">' + NHD("오늘 저녁, 저와 함께해요", '자기소개 <b id="nPos" style="color:#C77700">1</b> / ' + NSTAFF.length)
-      + '<div style="position:absolute;left:110px;top:180px;background:#FFA500;color:#fff;font-size:28px;font-weight:800;padding:10px 26px;border-radius:40px">이 한마디로 지명받으면 선물을 받습니다</div>'
+      + ''
       + '<div id="nDept" style="position:absolute;left:110px;top:300px;font-size:38px;color:#6B6862"></div><div id="nName" style="position:absolute;left:110px;top:350px;font-size:110px;font-weight:900"></div>'
       + '<div style="position:absolute;left:110px;right:110px;top:560px;background:#fff;border-left:12px solid #FFA500;border-radius:16px;padding:46px 56px;box-shadow:0 6px 20px rgba(0,0,0,.06)"><div style="font-size:26px;color:#C77700;font-weight:800;margin-bottom:14px">한마디</div><div id="nSay" style="font-size:66px;font-weight:800;line-height:1.3"></div></div>'
       + '<div style="position:absolute;left:110px;right:110px;bottom:70px;height:10px;background:#E8E4DC;border-radius:6px"><div id="nBar" style="width:0;height:100%;background:#FFA500;border-radius:6px;transition:width .3s"></div></div></section>',
@@ -1719,7 +1719,7 @@ function buildExtras() {
       + '<div id="nCards" style="position:absolute;left:480px;right:110px;top:180px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px"></div></section>',
       { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:25 ~ 18:35", notes: "지명 순서는 오후 갤러리 워크 스티커 수(투표 입력값)를 그대로 불러와 많은 순으로 자동 설정(동점은 조 번호 순). 필요하면 ‘✎’로 직접 바꿀 수 있음. 지명된 임직원 카드를 누르면 지금 차례 조로 배정됩니다. 1라운드 순서대로 가다가 다음 라운드는 거꾸로, 빈자리가 찬 조는 건너뜁니다. 처음 5명이 선물(교환권). 마지막으로 배정한 카드를 다시 누르면 되돌립니다." }],
     ["n-bg", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
-      + '<div style="position:absolute;left:150px;top:330px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:130px;font-weight:900;margin-top:30px">' + NNAME + '</div><div style="font-size:40px;color:#C9C5BC;margin-top:16px">오늘 처음 만난 사람과, 한 테이블에서</div></div>'
+      + '<div style="position:absolute;left:150px;top:330px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:110px;font-weight:900;margin-top:30px;line-height:1.25;letter-spacing:-2px">오늘 함께한 사람과,<br>한 테이블에서 <span style="font-size:84px;color:#FFA500">: ' + NNAME + '</span></div></div>'
       + '<div style="position:absolute;left:150px;bottom:80px;font-size:26px;color:#8A867E">♪ 겨울·새해 연주곡 · 20:00까지</div>'
       + '<button class="nbtn" data-go="n-night" style="position:absolute;right:120px;bottom:70px;background:transparent;color:#8A867E;border-color:#4A4844;font-size:22px;padding:10px 22px">마무리 ›</button></section>',
       { title: "식사 배경화면", section: "1일차 저녁", time: "1일차 18:35 ~ 20:00", notes: "식사하는 동안 띄워 두는 장. 배경음악이 흐릅니다. 19:30쯤 클리커(→)로 본사 OX 퀴즈 시작. 20:00 마무리는 오른쪽 아래 ‘마무리 ›’." }]
@@ -1739,7 +1739,7 @@ function buildExtras() {
     + '<div style="position:absolute;left:110px;top:310px;font-size:110px;font-weight:900;line-height:1.2">앞으로 나와 주세요</div>'
     + '<div style="position:absolute;left:110px;top:500px;font-size:40px;color:#6B6862;line-height:1.6">주임단 여러분을 가장 잘 아는 본사 임직원으로 인정합니다.<br>선물은 교환권으로 드리고, 출근 후 전략HR팀에서 받으실 수 있습니다.</div>'
     + '<div style="position:absolute;right:110px;bottom:56px"><button class="nbtn p" data-go="n-bg">배경화면으로 ›</button></div></section>',
-    { title: "OX 퀴즈 끝", section: "1일차 저녁", time: "1일차 19:45", notes: "생존자 2명을 앞으로 불러 교환권 전달. ‘배경화면으로 ›’를 누르면 식사 배경화면으로 돌아갑니다." }]);
+    { title: "OX 퀴즈 끝", section: "1일차 저녁", time: "1일차 19:45", notes: "생존자 2명을 앞으로 불러 교환권 전달. ‘배경화면으로 ›’ 또는 클리커(→)로 식사 배경화면으로 돌아갑니다." }]);
   NSL.push(["n-night", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
     + '<div style="position:absolute;left:150px;top:230px"><img src="logo.svg" alt="GoodRich" style="height:56px"><div style="font-size:78px;font-weight:900;margin-top:30px;letter-spacing:-2px;line-height:1.25">오늘 하루,<br>함께해 주셔서 고맙습니다</div>'
     + '<div style="font-size:112px;font-weight:900;margin-top:30px;letter-spacing:-3px">굿리치로 <span style="color:#FFA500">끝easy</span></div></div>'
@@ -1753,7 +1753,7 @@ function buildExtras() {
     const snow = Array.from({ length: 140 }, () => { const r = 3 + Math.random() * 6; return '<i style="position:absolute;left:' + (Math.random() * 1900) + 'px;top:' + (Math.random() * 1060) + 'px;width:' + r + 'px;height:' + r + 'px;border-radius:50%;background:rgba(255,255,255,' + (.15 + Math.random() * .35).toFixed(2) + ')"></i>'; }).join("");
     $$(".nsnow").forEach(el => el.innerHTML = snow);
     $$(".nMem").forEach(el => el.textContent = NMEM()); $$(".nEmp").forEach(el => el.textContent = 100 - NMEM());
-    $("#nTop").innerHTML = NTOP.map(([t, n]) => '<span style="font-size:30px;font-weight:700;background:#fff;border:2px solid #E2DED6;border-radius:40px;padding:12px 30px">' + esc(t) + (n ? ' <b style="color:#FFA500">' + n + '</b>' : '') + '</span>').join("");
+    if ($("#nTop")) $("#nTop").innerHTML = NTOP.map(([t, n]) => '<span style="font-size:30px;font-weight:700;background:#fff;border:2px solid #E2DED6;border-radius:40px;padding:12px 30px">' + esc(t) + (n ? ' <b style="color:#FFA500">' + n + '</b>' : '') + '</span>').join("");
   })();
   const nGo = id => { const k = DECK.findIndex(d => d.id === id); if (k >= 0) { S.step = 0; show(k); } };
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b || !b.closest(".sl")) return; e.stopPropagation(); nGo(b.dataset.go); }, true);
@@ -1764,7 +1764,7 @@ function buildExtras() {
     box.innerHTML = NROOMS.map((r, i) => { const m = q && [r.a, r.b].some(n => n && n.includes(q)); if (m) hit++;
       const nm = n => n ? esc(n) : '<span style="color:#C9C5BC">[이름]</span>';
       return '<div style="background:' + (m ? "#FFA500" : "#fff") + ';color:' + (m ? "#fff" : "#1E1E1C") + ';border:2px solid ' + (m ? "#FFA500" : "#E2DED6") + ';border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center">'
-        + '<div style="font-size:19px;font-weight:800;color:' + (m ? "#fff" : "#C77700") + '">' + (r.no ? esc(r.no) + "호" : "[호실]") + '</div><div style="font-size:25px;font-weight:800;line-height:1.3">' + nm(r.a) + ' · ' + nm(r.b) + '</div></div>'; }).join("");
+        + '<div style="font-size:19px;font-weight:800;color:' + (m ? "#fff" : "#C77700") + '">' + "함께 잘 사람" + '</div><div style="font-size:25px;font-weight:800;line-height:1.3">' + nm(r.a) + ' · ' + nm(r.b) + '</div></div>'; }).join("");
     $("#nRoomMsg").textContent = q ? (hit ? hit + "개 방" : "명단에 없습니다") : "";
   };
   document.addEventListener("input", e => { if (e.target.id === "nRoomQ") renderRooms(e.target.value); });
@@ -2031,6 +2031,7 @@ function next() {
   const id = curId();
   if (id === "board-photos") { const L = seq(), k = L.indexOf(S.team); if (k < L.length - 1) { S.team = L[k + 1]; renderTeam(); broadcast(); renderSide(); return; } }
   if (id === "changer" && S.step < 3) { S.step++; renderChg(); broadcast(); renderSide(); return; }
+  if (id === "n-oxend") { const k = DECK.findIndex(d => d.id === "n-bg"); if (k >= 0) { show(k); return; } }
   if (id === "n-intro" && S.step < 22) { S.step++; renderIntro(); broadcast(); renderSide(); return; }
   if (/^n-ox\d/.test(id) && S.step < 1) { S.step = 1; renderOX(); broadcast(); renderSide(); return; }
   if (id === "board-wall" && $("#spot").classList.contains("on")) { openSpot(spotIdx + 1); return; }
