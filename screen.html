@@ -1311,7 +1311,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1410</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1450</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1685,7 +1685,7 @@ function buildExtras() {
   const NROOMS = Array.from({ length: 34 }, () => ({ no: "", a: "", b: "" }));
   const NNAME = "소통의 시간";
   document.head.insertAdjacentHTML("beforeend", `<style>
-.nsec{background:#F7F6F3;color:#1E1E1C;font-family:'Noto Sans CJK KR','IBM Plex Sans KR',sans-serif}
+.nsec{background:#F7F6F3;color:#1E1E1C}
 .nsec .nhd{position:absolute;left:110px;right:110px;top:64px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #FFA500;padding-bottom:16px}
 .nsec .nhd .l{display:flex;align-items:baseline;gap:22px}.nsec .nhd img{height:42px}.nsec .nhd b{font-size:28px;color:#C77700}.nsec .nhd span{font-size:26px;color:#6B6862}
 .nbtn{font:inherit;font-size:26px;font-weight:800;padding:16px 30px;border-radius:14px;border:3px solid #1E1E1C;background:#fff;color:#1E1E1C;cursor:pointer}
@@ -1788,9 +1788,9 @@ function buildExtras() {
   NSL.push(["n-night", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
     + '<div style="position:absolute;left:150px;top:230px"><img src="logo.svg" alt="GoodRich" style="height:56px"><div style="font-size:78px;font-weight:900;margin-top:30px;letter-spacing:-2px;line-height:1.25">오늘 하루,<br>함께해 주셔서 고맙습니다</div>'
     + '<div style="font-size:112px;font-weight:900;margin-top:30px;letter-spacing:-3px">굿리치로 <span style="color:#FFA500">끝easy</span></div></div>'
-    + '<div style="position:absolute;left:150px;bottom:110px;display:flex;gap:70px;font-size:30px;color:#C9C5BC;line-height:1.45">'
-    + '<div><b style="color:#FFA500;font-size:26px">내일 아침(안)</b><br>호텔 조식 후 [시간]까지<br>본사 4층 교육장</div><div><b style="color:#FFA500;font-size:26px">숙소(안)</b><br>[객실 키·체크아웃 안내]</div><div><b style="color:#FFA500;font-size:26px">선물(안)</b><br>[선물 받는 곳 안내]</div></div></section>',
-    { title: "Good Night", section: "1일차 저녁", time: "1일차 20:00", notes: "1일차 마무리. 클로징 멘트: ‘굿리치로 끝easy’. 아래 세 칸(내일 아침·숙소·선물)은 확정되면 채웁니다." }]);
+    + '<div style="position:absolute;left:150px;bottom:110px;display:flex;gap:84px;font-size:36px;color:#C9C5BC;line-height:1.45">'
+    + '<div><b style="color:#FFA500;font-size:31px">내일 아침</b><br>호텔 조식 후 8시 50분까지<br>본사 4층 교육장</div><div><b style="color:#FFA500;font-size:31px">숙소</b><br>아침에 키 반납하면서<br>체크아웃</div></div></section>',
+    { title: "Good Night", section: "1일차 저녁", time: "1일차 20:00", notes: "1일차 마무리. 클로징 멘트: ‘굿리치로 끝easy’. 아래 두 칸: 내일 아침 8시 50분까지 본사 4층 교육장, 숙소는 아침에 키 반납하며 체크아웃." }]);
   (function () {
     let ref = document.querySelector('.sl[data-id="day1end"]'), at = DECK.findIndex(d => d.id === "day1end");
     if (!ref || at < 0) return;
