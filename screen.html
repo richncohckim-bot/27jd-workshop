@@ -1311,7 +1311,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1450</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1202-1455</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1858,7 +1858,7 @@ function buildExtras() {
     const seats = Array.from({ length: TEAMS }, (_, k) => NCAP(k + 1)).reduce((a, b) => a + b, 0);
     if (d.picks.length > 5 || (d.picks.length === 5 && d.picks.length + d.auto.length !== Math.min(seats, NSTAFF.length))) { d.picks = d.picks.slice(0, 5); d.auto = d.picks.length === 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
     const ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
-    $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁 " : "") + (VOTES[t] != null && VOTES[t] !== "" ? "스티커 " + VOTES[t] : "") + '</i></div>').join("");
+    $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁" : "") + '</i></div>').join("");
     $("#nTurn").innerHTML = done ? "<b>선물 지명 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 지명 " + (d.picks.length + 1) + "/5";
     $("#nGift").innerHTML = top.map((t, k) => { const p = d.picks[k]; return p
       ? '<div class="ngf" data-undo="' + k + '" style="background:#FFA500;color:#fff;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;cursor:pointer"><b style="font-size:26px;background:#fff;color:#C77700;border-radius:30px;padding:2px 14px">' + p.t + '조</b><div><div style="font-size:17px;opacity:.85">' + esc(NSTAFF[p.s].dept) + '</div><div style="font-size:32px;font-weight:900">' + esc(NSTAFF[p.s].name) + ' 🎁</div></div></div>'
