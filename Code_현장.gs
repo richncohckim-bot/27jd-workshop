@@ -4,7 +4,8 @@
  * - 한줄다짐(pledge.html)      → "한줄다짐" 탭
  * - 만족도 조사(feedback.html) → "만족도" 탭
  * - 우수 사례 제출(submit.html) → "우수사례" 탭 + 구글 드라이브 폴더(제출자별)
- * - 진행 화면(screen.html)이 GET으로 현황·사진·다짐을 읽어 갑니다.
+ * - 진행 화면(screen.html)이 GET으로 현황·사진·다짐·방배정을 읽어 갑니다.
+ *   (방배정은 '주임단 WS 참석여부' 시트의 '방배정' 탭 — ROOM_SHEET_ID)
  *
  * 사용법: 새 구글 시트 → 확장 프로그램 → Apps Script → 이 코드 붙여 넣기 → 저장
  *        → 배포 → 새 배포 → 웹 앱 (실행: 나 / 액세스: 모든 사용자) → URL을 config.js에 입력
@@ -16,6 +17,9 @@ const FOLDER_NAME = 'RP 주임단 워크숍_조별 사진';
 const TAB = { photo: '사진', pledge: '한줄다짐', survey: '만족도', case: '우수사례' };
 const CASE_FOLDER = 'RP 주임단 워크숍_우수사례 자료';
 const CASE_MAX_FILES = 5;
+// 방배정: '주임단 WS 참석여부' 시트의 '방배정' 탭 (No | 이름1 | 이름2 | 비고)
+const ROOM_SHEET_ID = '1Kw_JbB9QD0XMuxfo2zxcnVhANd8S8dqdyuVWAi_EdOQ';
+const ROOM_TAB = '방배정';
 const CASE_HEADERS = ['응답ID', '제출시각', '지점명', '이름', '담당 업무/근무 기간', '발표 제목',
   '1. 힘들었던 점', '2. 해 본 것', '3. 달라진 점', '4. 동료에게 한마디', '첨부 파일', '첨부 폴더'];
 
@@ -136,6 +140,7 @@ function doGet(e) {
     if (type === 'ping') return json_({ ok: true, time: new Date().toISOString() });
     if (type === 'status') return json_(status_());
     if (type === 'pledges') return json_({ ok: true, items: pledges_() });
+    if (type === 'rooms') return json_({ ok: true, items: rooms_() });
     if (type === 'photos') return json_({ ok: true, items: photos_(parseInt(e.parameter.team, 10)) });
     return json_({ ok: false, error: 'unknown type' });
   } catch (err) {
@@ -197,6 +202,15 @@ function cleanupTests_() {
     }
   });
   return out;
+}
+
+/* 방배정 탭에서 이름이 한 명이라도 들어간 줄만 읽어 갑니다. */
+function rooms_() {
+  const sh = SpreadsheetApp.openById(ROOM_SHEET_ID).getSheetByName(ROOM_TAB);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getDisplayValues()
+    .map(r => ({ no: String(r[0]).trim(), a: String(r[1]).trim(), b: String(r[2]).trim() }))
+    .filter(r => r.a || r.b);
 }
 
 /* ---------------- 도우미 ---------------- */

@@ -169,6 +169,7 @@ const Sim = {
       const team = parseInt(q.team, 10);
       return { ok: true, items: this.activePhotos(d, team).map(p => ({ data: p.data || Sim.placeholder(team) })) };
     }
+    if (q.type === "rooms") return { ok: true, items: [] };
     if (q.type === "surveys") return { ok: true, items: d.surveys.map(s => s.row) };
     return { ok: false, error: "unknown type" };
   },
