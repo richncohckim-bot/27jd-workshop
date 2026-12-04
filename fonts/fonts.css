@@ -1,0 +1,4 @@
+/* IBM Plex Sans KR (SIL OFL 1.1, github.com/IBM/plex) — 구글 글꼴 서버 대신 저장소에서 직접 읽음 */
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:400;font-display:swap;src:url(IBMPlexSansKR-Regular.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:600;font-display:swap;src:url(IBMPlexSansKR-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:700 900;font-display:swap;src:url(IBMPlexSansKR-Bold.woff2) format('woff2')}
