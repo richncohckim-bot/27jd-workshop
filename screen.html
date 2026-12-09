@@ -325,6 +325,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 #leader .lt span{display:inline-block;margin-top:12px;font-size:20px;font-weight:700;background:#FFA500;color:#1E1E1C;border-radius:999px;padding:3px 14px}
 #leader .lt p{font-size:22px;line-height:1.45;margin-top:14px;color:#E8E6E1}
 /* 오리엔테이션: 빙고 10문장 · 조장 역할 · 타임테이블 · 추진 배경 */
+.thx-dots{display:flex;gap:10px}.thx-dots i{width:14px;height:14px;border-radius:50%;background:#3a3a36;display:block}.thx-dots i.on{background:#FFA500}.thx-dots i.done{background:#8f8b83}.thx-cue{animation:fadeIn .2s ease}
 .ot{padding:84px 110px}
 .ot .ot-eb{font-size:28px;font-weight:700;display:flex;align-items:center;gap:18px}
 .ot .ot-eb:before{content:"";width:56px;height:4px;background:#FFA500}
@@ -542,7 +543,14 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div class="sl " data-id="why"><section id="why" class="ot" style="background:#1E1E1C;color:#F7F6F3;display:flex;flex-direction:column;justify-content:center">
 <p class="ot-eb" style="color:#FFA500">CEO Speech</p>
 <h1 style="font-size:150px;font-weight:900;letter-spacing:-4px;line-height:1.08;margin-top:28px;color:#F7F6F3">왜 지금,<br><span style="color:#FFA500">주임단</span>인가</h1>
-<p style="font-size:36px;color:#C9C5BC;margin-top:44px">이 질문에, 대표이사께서 직접 답합니다.</p>
+<p style="font-size:36px;color:#C9C5BC;margin-top:44px">현장의 목소리와 대표이사의 메시지로 답합니다.</p>
+</section></div>
+<div class="sl " data-id="thx-voice"><section id="thx-voice" data-transition="fade" style="background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
+<div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative"><img src="logo.svg" alt="GoodRich 로고" style="width:300px;height:52px;object-fit:contain;object-position:left"><p style="font-size:28px;color:#C9C5BC;border:2px solid #4A4844;padding:8px 24px;border-radius:999px">영업관리자 설문 · 고마웠던 점</p></div>
+<div id="thxSub" style="display:flex;align-items:center;min-height:520px;padding-right:60px;position:relative"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative"><p style="font-size:28px;color:#C9C5BC;border:2px solid #4A4844;padding:8px 24px;border-radius:999px">AI 목소리로 전합니다</p><div style="display:flex;align-items:center;gap:28px"><div class="thx-dots" id="thxDots"></div><p id="thxCt" style="font-size:28px;color:#8f8b83;min-width:96px;text-align:right"></p></div></div>
+<aside>영업관리자 설문 9번 고마웠던 점을 AI 목소리와 자막으로 약 1분 25초 전합니다. 클리커(→) 한 번으로 재생됩니다.</aside>
 </section></div>
 <div class="sl " data-id="ceo">
 <section id="ceo" data-transition="fade" style="background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
@@ -561,7 +569,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <p class="ot-eb" style="color:#FFA500">워크숍 목표</p>
 <h1 class="ot-h">그래서 이틀 동안, <span>우리가 할 세 가지</span></h1>
 <div class="wy-g"><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">01</b><h3 style="font-size:40px;margin-top:10px">지역을 넘어 연결됩니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">14개 지역 주임단, 본사 임직원과<br>서로의 얼굴과 이야기를 나눕니다</p></div><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">02</b><h3 style="font-size:40px;margin-top:10px">함께 찾고, 바꿉니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">현장의 문제를 함께 꺼내고<br>바꿀 방법을 직접 찾습니다</p></div><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">03</b><h3 style="font-size:40px;margin-top:10px">반복 업무를 덜어냅니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">동료의 우수 사례와 AI 활용으로<br>내일부터 쓸 방법을 가져갑니다</p></div></div>
-<p class="wy-ft">오늘 나온 개선안은 <b style="color:#F7F6F3">관리자 워크숍</b>에 전하고, 진행 상황을 다시 알려 드립니다.</p>
+<p class="wy-ft">오늘 나온 개선안은 <b style="color:#F7F6F3">영업관리자 워크숍</b>에 전하고, 진행 상황을 다시 알려 드립니다.</p>
 </section></div>
 <div class="sl " data-id="cover">
 <section id="cover" data-transition="fade" style="background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
@@ -570,20 +578,20 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;flex-direction:column;gap:32px">
 <p style="font-size:30px;font-weight:600;color:#FFA500;letter-spacing:1px">2027 RP 주임단 워크숍 · 1일차 현황 진단</p>
 <h1 style="font-size:120px;font-weight:700;line-height:1.1;color:#F7F6F3">현장에서 본<br>우리의 일</h1>
-<p style="font-size:40px;color:#C9C5BC">주임단 · 관리자 사전 설문 결과 공유</p>
+<p style="font-size:40px;color:#C9C5BC">주임단 · 영업관리자 사전 설문 결과 공유</p>
 </div>
 <div style="display:flex;gap:16px;align-items:center">
 <p style="font-size:24px;font-weight:600;color:#1E1E1C;background:#FFA500;padding:8px 20px;border-radius:999px">예시 자료</p>
 <p style="font-size:24px;color:#C9C5BC">수치와 의견은 레이아웃 확인용 예시이며 실제 응답 결과가 아닙니다</p>
 </div>
-<aside>세션 시작. 사전 설문은 주임단과 관리자(BM·SBM·RM)에게 같은 질문을 서로 반대 방향으로 물었습니다. 오늘은 “누가 맞다”가 아니라 “어디서 다르게 보는가”를 함께 확인합니다.</aside>
+<aside>세션 시작. 사전 설문은 주임단과 영업관리자(BM·SBM·RM)에게 같은 질문을 서로 반대 방향으로 물었습니다. 오늘은 “누가 맞다”가 아니라 “어디서 다르게 보는가”를 함께 확인합니다.</aside>
 </section>
 </div>
 <div class="sl " data-id="respondents">
 <section id="respondents" data-section="응답자와 주임단 업무 현황" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">누가 응답했나</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">주임단 45명, 관리자 62명이 답했습니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">주임단 45명, 영업관리자 62명이 답했습니다</h2>
 </div>
 <div style="display:flex;gap:40px;flex:1">
 <div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:16px;padding:48px">
@@ -599,7 +607,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </table>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:16px;padding:48px">
-<p style="font-size:30px;font-weight:600;color:#3F5468">관리자</p>
+<p style="font-size:30px;font-weight:600;color:#3F5468">영업관리자</p>
 <p style="font-size:120px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums">62명</p>
 <p style="font-size:30px;color:#5A5A55">지점장 · 사업단장 · 본부장</p>
 <table style="font-size:28px;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif">
@@ -647,7 +655,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <h2 style="font-size:64px;font-weight:700;line-height:1.15">사무실 관리와 준법감시에서 생각이 갈립니다</h2>
 </div>
 <div style="display:flex;align-items:center">
-<div style="width:700px;display:flex;justify-content:flex-end;align-items:center;gap:12px"><p style="font-size:26px;font-weight:600;color:#3F5468">관리자 · 주임단이 해야 하는 업무다</p><div style="width:24px;height:24px;background:#3F5468;border-radius:4px"></div></div>
+<div style="width:700px;display:flex;justify-content:flex-end;align-items:center;gap:12px"><p style="font-size:26px;font-weight:600;color:#3F5468">영업관리자 · 주임단이 해야 하는 업무다</p><div style="width:24px;height:24px;background:#3F5468;border-radius:4px"></div></div>
 <div style="width:264px"></div>
 <div style="width:700px;display:flex;align-items:center;gap:12px"><div style="width:24px;height:24px;background:#FFA500;border-radius:4px"></div><p style="font-size:26px;font-weight:600;color:#9A5B00">주임단 · 주임단 업무다(그 외)</p><div style="width:24px;height:24px;background:#E3E0D8;border-radius:4px;margin-left:24px"></div><p style="font-size:24px;color:#5A5A55">주임단 업무가 아니다</p></div>
 </div>
@@ -660,19 +668,19 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;align-items:center;background:#FBEBCB;border-radius:8px"><div style="width:700px;display:flex;justify-content:flex-end;align-items:center;gap:12px"><p style="font-size:26px;font-variant-numeric:tabular-nums">40%</p><div style="width:218px;height:40px;background:#3F5468;border-radius:6px"></div></div><p style="font-size:30px;font-weight:700;width:264px;text-align:center">준법감시</p><div style="width:700px;display:flex;align-items:center;gap:0"><div style="width:480px;height:40px;background:#FFA500;border-radius:6px 0 0 6px;flex-shrink:0"></div><div style="width:60px;height:40px;background:#E3E0D8;border-radius:0 6px 6px 0;min-width:6px;flex-shrink:0"></div><p style="font-size:26px;font-variant-numeric:tabular-nums;margin-left:12px;white-space:nowrap"><span style="color:#9A5B00;font-weight:700">89%</span> <span style="color:#8A8780">/ 11%</span></p></div></div>
 <div style="display:flex;align-items:center;"><div style="width:700px;display:flex;justify-content:flex-end;align-items:center;gap:12px"><p style="font-size:26px;font-variant-numeric:tabular-nums">76%</p><div style="width:409px;height:40px;background:#3F5468;border-radius:6px"></div></div><p style="font-size:30px;font-weight:600;width:264px;text-align:center">공통</p><div style="width:700px;display:flex;align-items:center;gap:0"><div style="width:516px;height:40px;background:#FFA500;border-radius:6px 0 0 6px;flex-shrink:0"></div><div style="width:24px;height:40px;background:#E3E0D8;border-radius:0 6px 6px 0;min-width:6px;flex-shrink:0"></div><p style="font-size:26px;font-variant-numeric:tabular-nums;margin-left:12px;white-space:nowrap"><span style="color:#9A5B00;font-weight:600">96%</span> <span style="color:#8A8780">/ 4%</span></p></div></div>
 </div>
-<p style="font-size:24px;color:#5A5A55">관리자 설문 4번 vs 주임단 설문 3-1 · 복수 선택 · 주임단은 “아니다”로 물어 100%에서 뺀 값을 “업무다”로 표시(‘모두 주임단 업무다’ 33%)</p>
+<p style="font-size:24px;color:#5A5A55">영업관리자 설문 4번 vs 주임단 설문 3-1 · 복수 선택 · 주임단은 “아니다”로 물어 100%에서 뺀 값을 “업무다”로 표시(‘모두 주임단 업무다’ 33%)</p>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
 <p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님</p>
 <p style="font-size:24px;color:#8A8780">04</p>
 </div>
-<aside>핵심 장면. 왼쪽은 관리자가 “주임단 일”이라고 본 비율, 오른쪽은 주임단이 “주임단 업무다(그 외)”로 본 비율(주황)과 “우리 일이 아니다”로 본 비율(회색)입니다. 주임단 문항은 “아니다”를 물었기 때문에 100%에서 뺀 값을 업무로 본 비율로 표시했습니다. 양쪽 막대 길이가 비슷하면 같은 생각, 차이가 큰 영역이 인식이 엇갈리는 곳입니다.</aside>
+<aside>핵심 장면. 왼쪽은 영업관리자가 “주임단 일”이라고 본 비율, 오른쪽은 주임단이 “주임단 업무다(그 외)”로 본 비율(주황)과 “우리 일이 아니다”로 본 비율(회색)입니다. 주임단 문항은 “아니다”를 물었기 때문에 100%에서 뺀 값을 업무로 본 비율로 표시했습니다. 양쪽 막대 길이가 비슷하면 같은 생각, 차이가 큰 영역이 인식이 엇갈리는 곳입니다.</aside>
 </section>
 </div>
 <div class="sl " data-id="requests">
 <section id="requests" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">범위 밖 요청, 얼마나 자주?</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">주 1회 이상 요청, 주임단 29% · 관리자 31%로 비슷합니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">주 1회 이상 요청, 주임단 29% · 영업관리자 31%로 비슷합니다</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:center">
 <div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#E9E6DF;border-radius:4px"></div><p style="font-size:24px">거의 없음</p></div>
@@ -691,7 +699,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:24px">
-<div style="width:340px;display:flex;flex-direction:column;gap:4px"><p style="font-size:30px;font-weight:700">관리자</p><p style="font-size:24px;color:#5A5A55">요청하는 빈도</p></div>
+<div style="width:340px;display:flex;flex-direction:column;gap:4px"><p style="font-size:30px;font-weight:700">영업관리자</p><p style="font-size:24px;color:#5A5A55">요청하는 빈도</p></div>
 <div style="display:flex;width:1300px">
 <div style="width:608px;height:80px;background:#E9E6DF;display:flex;align-items:center;justify-content:center;border-radius:8px 0 0 8px"><p style="font-size:28px;font-weight:600;">47%</p></div>
 <div style="width:294px;height:80px;background:#F6CE85;display:flex;align-items:center;justify-content:center;border-radius:0"><p style="font-size:28px;font-weight:600;">23%</p></div>
@@ -700,7 +708,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </div>
 </div>
 </div>
-<p style="font-size:24px;color:#5A5A55">주임단 설문 3-2 vs 관리자 설문 7번 · 두 문항의 기준 표현이 달라 참고용으로 비교 · 반올림으로 합이 100%와 다를 수 있음</p>
+<p style="font-size:24px;color:#5A5A55">주임단 설문 3-2 vs 영업관리자 설문 7번 · 두 문항의 기준 표현이 달라 참고용으로 비교 · 반올림으로 합이 100%와 다를 수 있음</p>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
 <p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님</p>
 <p style="font-size:24px;color:#8A8780">05</p>
@@ -709,7 +717,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </section>
 </div>
 <div class="sl " data-id="perception">
-<section id="perception" data-section="주임단과 관리자가 서로를 보는 방식" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<section id="perception" data-section="주임단과 영업관리자가 서로를 보는 방식" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로를 어떻게 느끼나</p>
 <h2 style="font-size:64px;font-weight:700;line-height:1.15">가장 큰 차이는 요청의 시간 여유입니다</h2>
@@ -717,7 +725,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;align-items:center">
 <div style="width:600px;display:flex;gap:28px;align-items:center">
 <div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#FFA500;border-radius:50%"></div><p style="font-size:24px;font-weight:600">주임단</p></div>
-<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="font-size:24px;font-weight:600">관리자</p></div>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="font-size:24px;font-weight:600">영업관리자</p></div>
 </div>
 <div style="position:relative;width:920px;height:32px">
 <p style="position:absolute;left:0;top:0;width:200px;font-size:24px;color:#5A5A55">1 전혀 아니다</p>
@@ -734,7 +742,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">서로 존중하며 소통한다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:639px;top:45px;width:66px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:627px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:693px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:607px;top:0;width:64px;font-size:24px;text-align:center">3.8</p><p style="position:absolute;left:673px;top:0;width:64px;font-size:24px;text-align:center">4.1</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.3</p></div>
 <div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">나는 상대의 업무를 이해한다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:685px;top:45px;width:31px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:673px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:704px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:633px;top:0;width:64px;font-size:24px;text-align:right">4.0</p><p style="position:absolute;left:704px;top:0;width:64px;font-size:24px;text-align:left">4.1</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.1</p></div>
 </div>
-<p style="font-size:24px;color:#5A5A55">주임단 설문 6번 vs 관리자 설문 5번 · 5점 척도 평균 · 차이 큰 순</p>
+<p style="font-size:24px;color:#5A5A55">주임단 설문 6번 vs 영업관리자 설문 5번 · 5점 척도 평균 · 차이 큰 순</p>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
 <p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님</p>
 <p style="font-size:24px;color:#8A8780">06</p>
@@ -751,12 +759,12 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;gap:40px;flex:1">
 <div style="flex:1;display:flex;flex-direction:column;gap:28px;background:#FDFCFA;border-radius:16px;padding:48px">
 <p style="font-size:30px;font-weight:700;color:#9A5B00">주임단</p>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">나는 관리자·RP의 업무를 이해한다</p><p style="font-size:72px;font-weight:700;font-variant-numeric:tabular-nums">4.0</p></div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">관리자·RP는 내 역할을 이해한다</p><p style="font-size:72px;font-weight:700;color:#9A5B00;font-variant-numeric:tabular-nums">3.2</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">나는 영업관리자·RP의 업무를 이해한다</p><p style="font-size:72px;font-weight:700;font-variant-numeric:tabular-nums">4.0</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">영업관리자·RP는 내 역할을 이해한다</p><p style="font-size:72px;font-weight:700;color:#9A5B00;font-variant-numeric:tabular-nums">3.2</p></div>
 <p style="font-size:30px;font-weight:700;background:#FBEBCB;padding:12px 24px;border-radius:999px;align-self:flex-start">차이 0.8</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:28px;background:#FDFCFA;border-radius:16px;padding:48px">
-<p style="font-size:30px;font-weight:700;color:#3F5468">관리자</p>
+<p style="font-size:30px;font-weight:700;color:#3F5468">영업관리자</p>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">나는 주임단의 역할을 이해한다</p><p style="font-size:72px;font-weight:700;font-variant-numeric:tabular-nums">4.1</p></div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px"><p style="font-size:30px">주임단은 내 업무를 이해한다</p><p style="font-size:72px;font-weight:700;color:#3F5468;font-variant-numeric:tabular-nums">4.1</p></div>
 <p style="font-size:30px;font-weight:700;background:#E1E6EB;padding:12px 24px;border-radius:999px;align-self:flex-start">차이 0.0</p>
@@ -766,34 +774,34 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님</p>
 <p style="font-size:24px;color:#8A8780">07</p>
 </div>
-<aside>주임단 6-2·6-3, 관리자 5-2·5-3 교차 비교. 주임단 쪽만 차이가 크고 관리자 쪽은 거의 없다는 점을 짚되, 어느 쪽이 맞다는 해석은 피하고 “왜 이렇게 느끼는지”를 조별로 이야기하게 합니다.</aside>
+<aside>주임단 6-2·6-3, 영업관리자 5-2·5-3 교차 비교. 주임단 쪽만 차이가 크고 영업관리자 쪽은 거의 없다는 점을 짚되, 어느 쪽이 맞다는 해석은 피하고 “왜 이렇게 느끼는지”를 조별로 이야기하게 합니다.</aside>
 </section>
 </div>
 <div class="sl " data-id="hard">
 <section id="hard" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">함께 일할 때 어려운 점</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">주임단은 촉박함을, 관리자는 업무 기준 차이를 꼽았습니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">주임단은 촉박함을, 영업관리자는 업무 기준 차이를 꼽았습니다</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:center">
 <div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;font-weight:600">주임단</p></div>
-<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;font-weight:600">관리자</p></div>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;font-weight:600">영업관리자</p></div>
 <p style="font-size:24px;color:#5A5A55">· 1인당 최대 2개 선택 · 응답자 대비 비율 · 기타 제외</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">촉박한 요청</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:420px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;font-weight:700">47%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:203px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;">23%</p></div></div></div>
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">업무 기준·규정에 대한 이해 차이</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:340px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;font-weight:700">38%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:406px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;font-weight:700">45%</p></div></div></div>
-<div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">역할 범위를 벗어난 요청</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:320px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;font-weight:700">36%</p></div><div style="display:flex;align-items:center;gap:12px"><p style="font-size:24px;color:#5A5A55">관리자 설문에는 없는 선택지</p></div></div></div>
+<div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">역할 범위를 벗어난 요청</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:320px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;font-weight:700">36%</p></div><div style="display:flex;align-items:center;gap:12px"><p style="font-size:24px;color:#5A5A55">영업관리자 설문에는 없는 선택지</p></div></div></div>
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">서류·정보 누락</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:280px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;">31%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:160px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;">18%</p></div></div></div>
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">연락 방식·시간대</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:200px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;">22%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:131px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;">15%</p></div></div></div>
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">감정적 대립·태도</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:120px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;">13%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:131px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;">15%</p></div></div></div>
 <div style="display:flex;align-items:center"><p style="width:520px;font-size:28px;font-weight:700">처리 결과 공유 부족</p><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:12px"><div style="width:80px;height:26px;background:#FFA500;border-radius:4px"></div><p style="font-size:24px;">9%</p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:116px;height:26px;background:#3F5468;border-radius:4px"></div><p style="font-size:24px;">13%</p></div></div></div>
 </div>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
-<p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님 · 주임단 7번 vs 관리자 6번</p>
+<p style="font-size:24px;color:#8A8780">중간 집계 · 12/8 기준 · 최종 아님 · 주임단 7번 vs 영업관리자 6번</p>
 <p style="font-size:24px;color:#8A8780">08</p>
 </div>
-<aside>같은 어려움을 서로 다른 자리에서 보고 있는 장면. 주임단은 “촉박한 요청”을, 관리자는 “업무 기준·규정에 대한 이해 차이”를 가장 많이 꼽았고, 업무 기준 차이는 주임단도 높게 꼽았습니다(공통 지점). 조별 토의에서 이 연결을 짚어 줍니다.</aside>
+<aside>같은 어려움을 서로 다른 자리에서 보고 있는 장면. 주임단은 “촉박한 요청”을, 영업관리자는 “업무 기준·규정에 대한 이해 차이”를 가장 많이 꼽았고, 업무 기준 차이는 주임단도 높게 꼽았습니다(공통 지점). 조별 토의에서 이 연결을 짚어 줍니다.</aside>
 </section>
 </div>
 <div class="sl " data-id="issues">
@@ -829,30 +837,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </section>
 </div>
 <div class="sl " data-id="voices">
-<section id="voices" style="background:#EFEDE7;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
-<div style="display:flex;flex-direction:column;gap:12px">
-<p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로에게</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">바라는 점과 고마운 점을 함께 전합니다</h2>
-</div>
-<div style="display:flex;gap:40px;flex:1">
-<div style="flex:1;display:flex;flex-direction:column;gap:20px">
-<p style="font-size:28px;font-weight:700;color:#9A5B00">주임단이 관리자·RP에게</p>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FDFCFA;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#9A5B00">바라는 점</p><p style="font-size:30px">본인이 해야 할 일은 직접 해 주세요.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FDFCFA;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#9A5B00">바라는 점</p><p style="font-size:30px">업무 요청은 시간 여유를 두고 해 주세요.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FBEBCB;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#9A5B00">고마웠던 점</p><p style="font-size:30px">바쁠 때 건네 주시는 따뜻한 말 한마디가 큰 힘이 됩니다.</p></div>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:20px">
-<p style="font-size:28px;font-weight:700;color:#3F5468">관리자가 주임단에게</p>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FDFCFA;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#3F5468">바라는 점</p><p style="font-size:30px">친절한 설명과 말투로 응대해 주세요.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FDFCFA;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#3F5468">바라는 점</p><p style="font-size:30px">배서·원수사 소통처럼 현장이 어려워하는 업무도 함께 도와주세요.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#E1E6EB;border-radius:12px;padding:28px 32px"><p style="font-size:24px;font-weight:700;color:#3F5468">고마웠던 점</p><p style="font-size:30px">빠르게 처리하고 피드백해 주셔서 감사합니다.</p></div>
-</div>
-</div>
-<div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
-<p style="font-size:24px;color:#8A8780">주관식 8·9번에서 반복된 내용을 다듬어 발췌 · 최종 선정은 검토 필요</p>
-<p style="font-size:24px;color:#8A8780">10</p>
-</div>
-<aside>주임단 8·9번, 관리자 8·9번. 바라는 점만 보여 주면 불만 성토가 되기 쉬워 고마웠던 점을 같은 비중으로 함께 띄웁니다.</aside>
+<section id="voices" style="font-family:'IBM Plex Sans KR', Arial, sans-serif;background:#EFEDE7;color:#1E1E1C;padding:96px 128px 150px;display:flex;flex-direction:column;gap:30px"><div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로에게</p><h2 style="font-size:60px;font-weight:700;line-height:1.15">고마운 점과 바라는 점을 함께 전합니다</h2></div><div style="display:grid;grid-template-columns:1fr 140px 1fr;column-gap:0;row-gap:14px;align-content:start;flex:1"><p style="font-size:28px;font-weight:700;color:#9A5B00;grid-column:1">주임단이 영업관리자·RP에게</p><span style="grid-column:2"></span><p style="font-size:28px;font-weight:700;color:#3F5468;grid-column:3">영업관리자가 주임단에게</p><div style="grid-column:1 / span 3;display:flex;align-items:center;gap:16px"><span style="width:40px;height:4px;background:#FFA500;display:block"></span><span style="font-size:28px;font-weight:700">고마운 점</span></div><div style="display:flex;gap:10px;grid-column:1"><div style="flex:1;background:#F6DDAE;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">격려·인사 한마디</div><div style="flex:1;background:#F6DDAE;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">이해하고 기다려 줌</div><div style="flex:1;background:#F6DDAE;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">존중하며 대함</div></div><span style="grid-column:2"></span><div style="display:flex;gap:10px;grid-column:3"><div style="flex:1;background:#D0D8E0;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">빠른 처리</div><div style="flex:1;background:#D0D8E0;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">정확·꼼꼼</div><div style="flex:1;background:#D0D8E0;border-radius:10px;padding:10px 12px;font-size:24px;font-weight:600;color:#1E1E1C;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:left">소통·협조</div></div><div style="grid-column:1"><div style="background:#FBEBCB;border-radius:12px;padding:14px 28px;font-size:26px;display:flex;align-items:center;line-height:1.3">바쁠 때 건네 주시는 따뜻한 말 한마디가 큰 힘이 됩니다.</div></div><span style="grid-column:2"></span><div style="grid-column:3"><div style="background:#E1E6EB;border-radius:12px;padding:14px 28px;font-size:26px;display:flex;align-items:center;line-height:1.3">신입이든 기존 사원이든 알기 쉽게 설명해 주셔서 감사합니다.</div></div><div style="grid-column:1 / span 3;display:flex;align-items:center;gap:16px"><span style="width:40px;height:4px;background:#FFA500;display:block"></span><span style="font-size:28px;font-weight:700">바라는 점</span></div><div data-d="1" data-s="L" style="grid-column:1;background:#EFE6D3;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">여유 있는 요청</span><span style="font-size:27px;color:#4A4944;line-height:1.3">업무 요청은 시간 여유를 두고 해 주세요.</span></div><div data-d="1" data-s="M" style="cursor:pointer;grid-column:2;position:relative;display:flex;align-items:center;justify-content:center"><span data-line="1" style="position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#FFA500"></span><span data-circ="1" style="position:relative;width:64px;height:64px;border-radius:50%;background:#FFA500;color:#1E1E1C;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid #EFEDE7">1</span></div><div data-d="1" data-s="R" style="grid-column:3;background:#DDE3E9;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">진행 상황 공유</span><span style="font-size:27px;color:#4A4944;line-height:1.3">중요한 건은 진행 상황을 챙겨 주세요.</span></div><div data-d="2" data-s="L" style="grid-column:1;background:#EFE6D3;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">본인 일은 직접</span><span style="font-size:27px;color:#4A4944;line-height:1.3">본인이 해야 할 일은 직접 해 주세요.</span></div><div data-d="2" data-s="M" style="cursor:pointer;grid-column:2;position:relative;display:flex;align-items:center;justify-content:center"><span data-line="1" style="position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#3F5468"></span><span data-circ="1" style="position:relative;width:64px;height:64px;border-radius:50%;background:#3F5468;color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid #EFEDE7">2</span></div><div data-d="2" data-s="R" style="grid-column:3;background:#DDE3E9;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">업무 범위 기준</span><span style="font-size:27px;color:#4A4944;line-height:1.3">업무 범위를 명확히 정해 주세요.</span></div><div data-d="3" data-s="L" style="grid-column:1;background:#EFE6D3;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">존중하는 말투</span><span style="font-size:27px;color:#4A4944;line-height:1.3">존중하는 태도로 대해 주세요.</span></div><div data-d="3" data-s="M" style="cursor:pointer;grid-column:2;position:relative;display:flex;align-items:center;justify-content:center"><span data-line="1" style="position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#7A7770"></span><span data-circ="1" style="position:relative;width:64px;height:64px;border-radius:50%;background:#7A7770;color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid #EFEDE7">3</span></div><div data-d="3" data-s="R" style="grid-column:3;background:#DDE3E9;border-radius:12px;padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:31px;font-weight:700;color:#1E1E1C;line-height:1.25">친절한 응대</span><span style="font-size:27px;color:#4A4944;line-height:1.3">친절한 설명과 말투로 응대해 주세요.</span></div><p id="voicesCap" style="grid-column:1 / span 3;font-size:24px;color:#6B6A66;display:flex;align-items:center">같은 번호는 서로 이어지는 주제입니다 · 다음 장에서 함께 풀어 봅니다</p></div><div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center"><p style="font-size:24px;color:#8A8780">주관식 8·9번을 주제별로 묶은 요약과 대표 한마디 · 최종 선정은 검토 필요</p><p style="font-size:24px;color:#8A8780">10</p></div><aside>고마운 점 위, 바라는 점 아래. 처음엔 ①②③ 번호만 보이고 클리커(→)로 주임단 → 영업관리자 순서로 한 줄씩 나타납니다.</aside>
 </section>
 </div>
 <div class="sl " data-id="discuss">
@@ -868,7 +853,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFF4DE;border-radius:16px;padding:44px">
 <p style="font-size:24px;font-weight:700;color:#9A4F00">역할 이해 · 차이 0.9</p>
-<h3 style="font-size:36px;font-weight:700;line-height:1.35">주임단의 역할을 관리자·RP와 같은 기준으로 이해하려면 무엇이 필요할까?</h3>
+<h3 style="font-size:36px;font-weight:700;line-height:1.35">주임단의 역할을 영업관리자·RP와 같은 기준으로 이해하려면 무엇이 필요할까?</h3>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFF4DE;border-radius:16px;padding:44px">
 <p style="font-size:24px;font-weight:700;color:#9A4F00">서류·정보 · 차이 0.7</p>
@@ -947,7 +932,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <p style="font-size:26px;color:#5A5A55;line-height:1.5">월요일부터 바로 바꿀 수 있는 것</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FDFCFA;border-radius:16px;padding:36px 40px;border-top:8px solid #3F5468">
-<h3 style="font-size:34px;font-weight:700">관리자·RP와 함께</h3>
+<h3 style="font-size:34px;font-weight:700">영업관리자·RP와 함께</h3>
 <p style="font-size:26px;color:#5A5A55;line-height:1.5">서로 약속이 필요한 것</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FDFCFA;border-radius:16px;padding:36px 40px;border-top:8px solid #8A8780">
@@ -1171,7 +1156,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:grid;grid-template-columns:260px 1fr 1fr 1fr;gap:12px;flex:1">
 <div></div>
 <p style="font-size:26px;font-weight:700;border-bottom:6px solid #FFA500;padding:0 0 10px">내가 · 우리 사무실에서</p>
-<p style="font-size:26px;font-weight:700;border-bottom:6px solid #3F5468;padding:0 0 10px">관리자·RP와 함께</p>
+<p style="font-size:26px;font-weight:700;border-bottom:6px solid #3F5468;padding:0 0 10px">영업관리자·RP와 함께</p>
 <p style="font-size:26px;font-weight:700;border-bottom:6px solid #8A8780;padding:0 0 10px">본사에 요청</p>
 <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:#1E1E1C;color:#F7F6F3;border-radius:12px;padding:20px 24px"><p style="font-size:24px;font-weight:700;color:#FFA500">TOP 1</p><p style="font-size:26px;font-weight:700">[문제 1]</p></div>
 <div style="display:flex;align-items:center;background:#FDFCFA;border-radius:12px;padding:20px 24px"><p style="font-size:26px;line-height:1.4">[아이디어]</p></div>
@@ -1187,7 +1172,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 <div style="display:flex;align-items:center;background:#FDFCFA;border-radius:12px;padding:20px 24px"><p style="font-size:26px;line-height:1.4">[아이디어]</p></div>
 </div>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
-<p style="font-size:26px;color:#8A8780"><b style="color:#3F3D39">본사에 요청</b> 칸의 아이디어는 <b style="color:#9A5B00">관리자 워크숍</b>에서 다루고, 진행 상황을 [회신 시점]까지 다시 알려 드립니다</p>
+<p style="font-size:26px;color:#8A8780"><b style="color:#3F3D39">본사에 요청</b> 칸의 아이디어는 <b style="color:#9A5B00">영업관리자 워크숍</b>에서 다루고, 진행 상황을 [회신 시점]까지 다시 알려 드립니다</p>
 <p></p>
 </div>
 <aside>TOP 3마다 조별 개선안을 실행 주체 세 칸으로 나눠 대표 아이디어 하나씩 넣습니다. “내가 · 우리 사무실에서” 칸을 먼저 읽어 주면 바로 다음 순서인 한줄다짐으로 자연스럽게 이어집니다. 본사 요청 칸은 회신 시점을 약속할 수 있을 때만 하단 문구를 남깁니다.</aside>
@@ -1202,7 +1187,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 </div>
 <div style="display:flex;flex-direction:column;gap:14px">
 <p style="font-size:30px;background:#FFF4DE;border-radius:14px;padding:18px 28px">서류 요청은 받는 즉시 필요한 항목을 한 번에 안내하겠습니다</p>
-<p style="font-size:30px;background:#FFF4DE;border-radius:14px;padding:18px 28px">처리한 결과는 그날 안에 관리자님께 먼저 알려 드리겠습니다</p>
+<p style="font-size:30px;background:#FFF4DE;border-radius:14px;padding:18px 28px">처리한 결과는 그날 안에 영업관리자님께 먼저 알려 드리겠습니다</p>
 </div>
 <div style="display:flex;gap:14px;align-items:center">
 <p style="font-size:26px;font-weight:600;background:#1E1E1C;color:#FDFCFA;padding:10px 22px;border-radius:999px">행동 하나</p>
@@ -1342,8 +1327,9 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
   <div class="nxt" style="font-size:13px">이 창에서 넘겨도 프로젝터 창이 함께 넘어갑니다. ← → / PageUp PageDown / Space</div>
 </aside>
 
+<audio id="thxAu" src="voice-thanks.mp3" preload="auto"></audio>
 <script>
-const DECK = [{"id": "seat", "title": "자리배치도", "section": "1일차 오전 · 과정 안내", "time": "1일차 09:30 ~ 10:00 · 입장", "notes": "입장하는 동안 띄워 두는 장. 접수에서 명찰을 받고 이 화면에서 조와 좌석 번호를 확인해 앉습니다. 스크린이 잘 보이도록 테이블의 스크린 쪽은 비우고 반원형으로 앉습니다. 좌석 번호는 오른쪽 위 1번부터 시계 방향, 8·9·10조 8번은 여유석. 이 장이 떠 있는 동안 입장곡이 낮게 흐르고 오프닝으로 넘기면 천천히 꺼집니다. 브라우저 정책상 화면을 한 번 클릭해야 소리가 시작됩니다."}, {"id": "opening", "title": "오늘, 77명이 함께합니다", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:00", "notes": "워크숍 시작. 배경에 참석자 77명의 이름이 있습니다. '화면에서 내 이름을 찾아보세요'로 가볍게 열고, 전국 14개 지역에서 모였다는 이야기로 오리엔테이션을 시작합니다."}, {"id": "region", "title": "14개 지역, 77명의 주임단", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:01", "notes": "지역별 인원(조편성 시트 근무지역 기준). '각자의 자리에서 일하던 우리가 오늘 처음 한 테이블에 앉았습니다' — 조를 지역이 섞이게 짰다는 것을 말하고, 같은 테이블에 다른 지역 동료가 있다는 점으로 아이스브레이킹에 연결합니다."}, {"id": "welcome", "title": "본사의 환영 메시지", "section": "오프닝", "time": "1일차 10:02", "notes": "환영과 감사를 전하고, 오늘 나눌 이야기가 다음으로 이어진다는 것을 먼저 깔아 두는 장. 메인 카피를 천천히 읽고 '여러분의 이야기가, 내일을 바꾸는 시작입니다'에서 잠깐 멈춥니다. 하단 문장(감사, 오늘 현장의 목소리를 듣고 그다음을 함께 고민)을 읽고 공감 빙고로 넘어갑니다. 30초 안팎."}, {"id": "bingo", "title": "주임단 공감 빙고", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:05", "notes": "조별 빙고판(A3) 1장씩 배부. 1번 칸 예시처럼 해당하는 조원 이름을 적습니다. 한 사람은 최대 2칸까지, 7칸을 먼저 채운 조가 손을 들면 1등(약 6~8분). 1등이 나오면 '2분 더!'로 나머지 칸을 채우게 합니다. 조장 정하는 방식은 미리 말하지 않고 다음 장에서 깜짝 발표합니다."}, {"id": "bingo-all", "title": "빙고판 10문장", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:05 ~ 10:15", "notes": "빙고판을 나눠 준 뒤 이 장을 띄워 둡니다. 문장 10개를 함께 읽고 시작. 조장 정하는 방식은 아직 말하지 않습니다."}, {"id": "bingo-ask", "title": "이름을 적었다면, 물어보기", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:07 ~ 10:19", "notes": "활동 장입니다. 오른쪽 아래 남은 시간(기본 12:00)을 누르고 Enter를 치면 타이머가 시작되고 활동 음악이 흐릅니다. 종료 때 솔–미–도 종료음. 이름을 적은 조원에게 꼬리 질문을 한 마디씩 물어보게 안내하고, 1등이 나오면 2분만 더 준 뒤 마무리합니다.", "brkDur": 720, "brkDone": "시간 종료", "kind": "move", "vol": 0.45}, {"id": "leader", "title": "우리 조 조장은?", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:20", "notes": "빙고가 끝나면 깜짝 발표. 조 번호와 같은 번호 칸(1조는 1번, 10조는 10번)에 이름이 적힌 분이 조장입니다. 그 칸이 비어 있으면 조원 중 해당하는 분을 다시 찾거나, 없으면 조원끼리 정합니다. 이어서 기록·발표·타임키퍼 역할을 정합니다."}, {"id": "leader-role", "title": "조장이 해 주실 일", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:25", "notes": "조장 역할 4가지 안내 후, 조장이 기록·발표·타임키퍼를 정하게 합니다(2~3분). 정한 역할은 오후 워크숍과 조별 발표에서 그대로 씁니다."}, {"id": "timetable", "title": "이틀의 일정", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:30 ~ 10:40", "notes": "이틀 일정과 장소(1일차 보코 연회장, 2일차 본사 4층 교육장)를 안내합니다. 생활 안내(숙소·조식·이동)도 이때 함께."}, {"id": "why", "title": "왜 지금, 주임단인가", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:40 ~ 10:55", "notes": "CEO Speech로 넘기는 질문 장. 진행 멘트(안): 이틀을 시작하기 전에 질문 하나를 드립니다. 왜 지금, 주임단일까요? 이 질문에 대표이사께서 직접 답해 주시겠습니다."}, {"id": "ceo", "title": "CEO Speech", "section": "1일차 오전 · 과정 안내", "time": "1일차 11:00 ~ 11:30", "notes": "대표이사 입장 전부터 이 장을 띄워 둡니다. 소개 후 인사말. 대표이사께 미리 전달할 말씀 요지: ① 전국 14개 지역에서 각자의 자리를 지켜 온 주임단에 대한 감사와 인정 ② 주임단의 역할과 업무 환경을 본사도 중요하게 생각하고 있다는 점 ③ 역할을 정하기 전에 주임단의 의견을 먼저 듣고, 함께 일하는 방식을 개선하겠다는 의지 ④ 현장의 목소리를 제도와 업무 개선으로 연결하겠다는 방향 ⑤ 이번 워크숍이 일회성 행사가 아니라 지속적인 소통과 변화의 시작이라는 점. 주의: 주임단에게 역할과 책임만 요구하는 말씀이 되지 않도록, 본사도 함께 고민하고 지원하겠다는 메시지를 중심에 둡니다. 오늘 나온 이야기는 관리자 워크숍으로 이어진다는 점도 함께. 끝나면 박수로 마무리하고 다음 장(이틀 동안 할 세 가지)으로."}, {"id": "plan", "title": "그래서 이틀 동안, 우리가 할 세 가지", "section": "1일차 오전 · 과정 안내", "time": "1일차 11:30", "notes": "CEO Speech를 받아 1~2분 정리. 01 연결(빙고·소통의 시간) → 02 함께 찾고 바꿈(오후 업무개선 워크숍) → 03 반복 업무 덜어냄(2일차 우수 사례·AI). 하단 관리자 워크숍 약속을 한 번 더 읽고 점심 장으로 넘깁니다."}, {"id": "cover", "title": "현장에서 본 우리의 일", "section": "세션 도입", "time": "1일차 14:50 · 설문 결과 공유", "notes": "세션 시작. 사전 설문은 주임단과 관리자(BM·SBM·RM)에게 같은 질문을 서로 반대 방향으로 물었습니다. 오늘은 “누가 맞다”가 아니라 “어디서 다르게 보는가”를 함께 확인합니다."}, {"id": "respondents", "title": "주임단 64명, 관리자 112명이 답했습니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:52", "notes": "응답 현황. 실제 결과에서는 5명 미만인 집단(예: 본부장, 근속 구간 일부)은 따로 해석하지 않습니다. 익명성 보호를 위해 세부 교차 분석은 화면에 띄우지 않습니다."}, {"id": "time", "title": "신계약과 RP 인사에 시간이 몰려 있습니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:54", "notes": "주임단 3번. 시간을 가장 많이 쓰는 업무 영역. 다음 장에서 이 영역들을 두고 “누구의 일인가”를 양쪽이 어떻게 보는지 이어서 봅니다."}, {"id": "whose", "title": "사무실 관리와 준법감시에서 생각이 갈립니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:56", "notes": "핵심 장면. 왼쪽은 관리자가 “주임단 일”이라고 본 비율, 오른쪽은 주임단이 “우리 일이 아니다”라고 본 비율. 양쪽 막대가 모두 긴 영역이 인식이 엇갈리는 곳입니다. 예시에서는 사무실 관리와 준법감시."}, {"id": "requests", "title": "주 1회 이상이라는 답, 주임단 47% · 관리자 15%", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:58", "notes": "요청받는 쪽과 요청하는 쪽이 느끼는 빈도 차이. 실제 배포 전에 두 문항의 기준 표현을 맞추면 이 장면을 정식 비교로 쓸 수 있습니다."}, {"id": "perception", "title": "가장 큰 차이는 요청의 시간 여유입니다", "section": "주임단과 관리자가 서로를 보는 방식", "time": "1일차 15:00", "notes": "같은 질문을 양쪽에 물은 결과. 점 사이 거리가 멀수록 서로 다르게 느낀다는 뜻입니다. 위의 세 항목이 조별 토의 주제 후보입니다."}, {"id": "understand", "title": "양쪽 모두 이해하는 만큼 이해받지 못한다고 느낍니다", "section": "주임단과 관리자가 서로를 보는 방식", "time": "1일차 15:02", "notes": "주임단 6-2·6-3, 관리자 5-2·5-3 교차 비교. 주임단 쪽 차이가 더 크다는 점을 짚되, 어느 쪽이 맞다는 해석은 피하고 “왜 이렇게 느끼는지”를 조별로 이야기하게 합니다."}, {"id": "hard", "title": "주임단은 촉박함을, 관리자는 공유 부족을 꼽았습니다", "section": "주임단과 관리자가 서로를 보는 방식", "time": "1일차 15:04", "notes": "같은 어려움을 서로 반대편에서 보고 있는 장면. 주임단의 “촉박한 요청·서류 누락”과 관리자의 “처리 결과 공유 부족”은 같은 흐름의 앞뒤일 수 있습니다. 조별 토의에서 이 연결을 짚어 줍니다."}, {"id": "issues", "title": "업무 기준의 일관성과 업무량이 가장 낮게 나왔습니다", "section": "현장이 꼽은 문제와 서로에게 바라는 점", "time": "1일차 15:06", "notes": "왼쪽은 주임단이 느끼는 현재 업무 환경, 오른쪽은 주관식에서 반복된 주제. 실제 결과에서는 주제 분류 후 건수가 많은 4개만 보여 줍니다."}, {"id": "voices", "title": "바라는 점과 고마운 점을 함께 전합니다", "section": "현장이 꼽은 문제와 서로에게 바라는 점", "time": "1일차 15:08", "notes": "주임단 8·9번, 관리자 8·9번. 바라는 점만 보여 주면 불만 성토가 되기 쉬워 고마웠던 점을 같은 비중으로 함께 띄웁니다."}, {"id": "discuss", "title": "차이가 가장 컸던 세 가지를 함께 풀어 봅니다", "section": "조별 토의와 발표", "time": "1일차 15:10", "notes": "조별로 한 주제씩 맡거나, 모든 조가 세 주제 중 하나를 골라 토의합니다. 문제는 HR이 제기하고 해결책은 주임단이 스스로 찾는 방향. 개선방향 도출 후 조별 발표로 이어집니다."}, {"id": "define", "title": "먼저 문제를 정확히 정의합니다", "section": "조별 토의와 발표", "time": "1일차 15:10 ~ 15:40", "notes": "④는 진단, ⑤-1은 처방입니다. 여기서는 “무엇이 문제이고 왜 생기나”까지만 정리합니다. 토의가 해결책으로 넘어가면 진행자가 아이디어 주차장(전지 한쪽 칸)에 적게 하고 다시 원인으로 돌아옵니다. 문제 정의서는 ⑤-1의 출발점이 됩니다."}, {"id": "solve", "title": "정의한 문제에서 해결책을 찾습니다", "section": "조별 토의와 발표", "time": "1일차 15:40 ~ 16:20", "notes": "④의 문제 정의서와 아이디어 주차장 메모에서 시작합니다. 아이디어를 실행 주체 세 칸으로 나누면 “본사가 해 줘야 한다”로만 흐르지 않고, 주임단이 스스로 할 수 있는 것이 함께 보입니다. 마지막 5분은 전지 정리와 사진 올리기에 씁니다."}, {"id": "upload", "title": "조별 결과물 사진을 올려 주세요", "section": "조별 토의와 발표", "time": "1일차 16:15 ~ 16:20", "notes": "⑤-1 종료 5분 전에 띄웁니다. 진행 화면(screen.html)에서는 이 장에 1~10조 업로드 현황이 실시간으로 함께 표시되니, 아직 안 올린 조를 바로 챙길 수 있습니다. 사진은 전지를 정면에서, 가로로 찍게 안내합니다."}, {"id": "gallery", "title": "갤러리 워크 안내", "section": "조별 토의와 발표", "time": "1일차 16:20 ~ 16:30", "notes": "보조 진행자가 결과물을 벽에 붙이는 동안 안내합니다. 활동 장입니다. 03 아래 남은 시간(기본 10:00)을 누르고 Enter를 치면 타이머가 시작되고 활동 음악이 흐릅니다. 시간은 눌러서 바꿀 수 있고, 종료 때 솔–미–도 종료음이 납니다.", "brkDur": 600, "brkDone": "시간 종료", "kind": "move"}, {"id": "present", "title": "조당 3분, 세 가지만 말합니다", "section": "조별 토의와 발표", "time": "1일차 16:30", "notes": "이 장으로 발표 형식을 안내합니다. 다음 장 조별 사진 보드는 스티커를 많이 받은 5개 조만 많은 순서대로 넘어갑니다(클리커 →). 조당 발표 3분 + 전환·코멘트 1분 = 20분. 3분 타이머를 함께 띄우면 좋습니다. 사진은 10개 조 모두 시트에 모여 있어 저녁 결과 정리에 그대로 씁니다."}, {"id": "vote", "title": "발표할 5개 조 공개", "section": "조별 토의와 발표", "time": "1일차 16:30", "notes": "10개 조 모두 사진을 올린 뒤 진행합니다. 전지는 각 테이블 위에 펼쳐 두고, 조마다 스티커 5장을 나눠 다른 조 결과물에 한 조 1장씩 붙입니다(우리 조 제외). 8분 후 자리로 돌아오게 하고, 스탭이 테이블별 스티커를 세어 이 장의 1~10조 칸에 입력한 뒤 [상위 5개 조 정하기]를 누릅니다. 많은 순으로 5개 조가 나타나고, 다음 사진 보드는 그 5개 조만 그 순서로 넘어갑니다. 5위가 동점이면 동점 조를 모두 포함합니다. [다시 입력]을 누르면 10개 조 전체로 돌아갑니다."}, {"id": "board-photos", "title": "조별 사진 보드 (실시간)", "section": "조별 토의와 발표", "time": "1일차 16:30 ~ 16:50", "notes": "스티커 투표로 정한 5개 조만 많은 순서대로 띄웁니다. 클리커(→)를 누를 때마다 다음 조, 마지막 조 다음은 1일차 마무리 장입니다. 위쪽 번호에는 발표하는 5개 조만 나오고, 투표 결과를 지우면(갤러리 워크 장의 [다시 입력]) 1~10조 전체로 돌아갑니다."}, {"id": "day1end", "title": "오늘 우리는", "section": "1일차 마무리", "time": "1일차 16:50 ~ 17:00", "notes": "16:50~17:00 클로징. 하루를 세 문장으로 정리하고 저녁 일정을 안내합니다. 조별 사진과 전지는 HR이 회수해 소통의 시간 동안 공통 문제 TOP 3와 해결 아이디어로 정리하고, 2일차 TOP 3·해결 아이디어 장에 채워 넣습니다."}, {"id": "day2", "title": "어제 우리가 찾은 것", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:20", "notes": "2일차 ③ 디지털·AI 교육이 끝난 뒤 이어지는 마무리 세션입니다. 결과 공유 15분 → 한줄다짐 15분 → 만족도 조사 10분."}, {"id": "top3", "title": "여러 조에서 공통으로 나온 문제 TOP 3", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:20 ~ 11:27", "notes": "11:20~11:35 결과 공유. 1일차 저녁에 조별 사진·전지를 보고 같은 문제를 꼽은 조 수가 많은 순으로 세 가지를 고릅니다. 조별 발표를 다시 하지 않고, “여러분이 공통으로 짚은 문제는 이 세 가지였습니다”로 압축해 7분 안에 전달합니다."}, {"id": "ideas", "title": "주임단이 직접 찾은 해결 아이디어", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:27 ~ 11:35", "notes": "TOP 3마다 조별 개선안을 실행 주체 세 칸으로 나눠 대표 아이디어 하나씩 넣습니다. “내가 · 우리 사무실에서” 칸을 먼저 읽어 주면 바로 다음 순서인 한줄다짐으로 자연스럽게 이어집니다. 본사 요청 칸은 회신 시점을 약속할 수 있을 때만 하단 문구를 남깁니다."}, {"id": "pledge", "title": "월요일부터 실천할 한 가지를 적어 주세요", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:35 ~ 11:40", "notes": "11:35~11:50 중 앞 5분. 바로 앞 장의 “내가 · 우리 사무실에서” 아이디어를 떠올리며 적게 합니다. 진행 화면(screen.html)에서는 이 장에 모인 다짐 수가 실시간으로 올라가 참여를 끌어냅니다."}, {"id": "board-wall", "title": "한줄다짐 보드 (실시간)", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:40 ~ 11:47", "notes": "11:40~11:47 함께 읽기. 모인 다짐이 모두 한 화면에 나오고, 다짐이 늘수록 카드가 작아집니다. ① \"서로의 다짐을 함께 읽어 보겠습니다\"로 시작 ② 마음에 닿는 카드를 눌러(또는 Space) 크게 띄우고 소리 내어 읽기 ③ 두세 분께 다짐을 적은 이유 묻기. 부적절한 카드는 × 로 화면에서만 숨깁니다(시트에서 완전히 내리려면 숨김 칸에 Y). 클리커(→)를 누르면 세 가지 다짐 정리로 넘어갑니다."}, {"id": "board-summary", "title": "세 가지 다짐 (자동 정리)", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:47 ~ 11:50", "notes": "11:47~11:50. 모인 다짐을 낱말 기준으로 묶어 가장 많은 세 가지를 보여 줍니다. 세 문장을 차례로 읽고 \"우리가 함께 만든 다짐입니다\"로 마무리합니다. 카드를 누르면 아래 예시 다짐이 바뀝니다. 묶음이 어색하면 예시만 읽고 넘어가도 됩니다."}, {"id": "promise", "title": "본사도 함께 바꾸겠습니다", "section": "마무리", "time": "2일차 11:50 ~ 11:52", "notes": "주임단의 다짐(앞 장) 다음에 본사가 답하는 장. 01 경청 · 02 검토 · 03 공유를 차례로 읽습니다. 확정되지 않은 개선안을 하겠다고 말하지 않습니다. 본사에 요청 칸의 아이디어는 관련 부서 검토와 관리자 워크숍으로 이어지고, 검토 결과와 진행 상황은 다시 알려 드린다는 점까지만 말합니다(회신 시점은 확정 전까지 말하지 않음). 마지막 '의견을 듣는 것으로 끝내지 않겠습니다'를 읽고 클로징으로."}, {"id": "changer", "title": "Answer. Build Up. Be the Changer.", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:52", "notes": "클로징. 처음엔 세 단어가 회색으로 보이고, 클리커(→)를 누를 때마다 체인의 점이 켜지며 그 칸의 단어와 뜻이 나타납니다. ① “어제 우리는 문제를 찾고 답을 만들었습니다(Answer)” ② “오늘은 관계와 역량을 쌓고, 반복 업무는 덜어냈습니다(Build Up)” ③ “그리고 방금 다짐한 한 가지, 월요일부터 바꾸는 사람이 되어 주세요(Be the Changer)”. 마지막 멘트: “이 셋을 이어 준 게 어제의 연결입니다. 주임단 여러분의 다짐에 본사도 함께하겠습니다. 변화는 주임단과 본사가 함께 만들어 갑니다.” 네 번째로 누르면 만족도 조사로 넘어갑니다. 1분 안에 짧게."}, {"id": "survey", "title": "이틀간의 워크숍, 어떠셨나요?", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:53 ~ 12:00", "notes": "11:50~12:00. 자리에서 바로 응답하게 하고, 진행 화면에서 응답 수가 참석 인원에 가까워지면 마무리 장으로 넘어갑니다."}, {"id": "thanks", "title": "함께해 주셔서 고맙습니다", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 12:00", "notes": "마무리 인사. \"오늘 적은 한 줄을 월요일 아침에 한 번 더 떠올려 주세요.\" 정도로 짧게 닫습니다. 중식·귀가 동선은 말로 안내합니다."}];
+const DECK = [{"id": "seat", "title": "자리배치도", "section": "1일차 오전 · 과정 안내", "time": "1일차 09:30 ~ 10:00 · 입장", "notes": "입장하는 동안 띄워 두는 장. 접수에서 명찰을 받고 이 화면에서 조와 좌석 번호를 확인해 앉습니다. 스크린이 잘 보이도록 테이블의 스크린 쪽은 비우고 반원형으로 앉습니다. 좌석 번호는 오른쪽 위 1번부터 시계 방향, 8·9·10조 8번은 여유석. 이 장이 떠 있는 동안 입장곡이 낮게 흐르고 오프닝으로 넘기면 천천히 꺼집니다. 브라우저 정책상 화면을 한 번 클릭해야 소리가 시작됩니다."}, {"id": "opening", "title": "오늘, 77명이 함께합니다", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:00", "notes": "워크숍 시작. 배경에 참석자 77명의 이름이 있습니다. '화면에서 내 이름을 찾아보세요'로 가볍게 열고, 전국 14개 지역에서 모였다는 이야기로 오리엔테이션을 시작합니다."}, {"id": "region", "title": "14개 지역, 77명의 주임단", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:01", "notes": "지역별 인원(조편성 시트 근무지역 기준). '각자의 자리에서 일하던 우리가 오늘 처음 한 테이블에 앉았습니다' — 조를 지역이 섞이게 짰다는 것을 말하고, 같은 테이블에 다른 지역 동료가 있다는 점으로 아이스브레이킹에 연결합니다."}, {"id": "welcome", "title": "본사의 환영 메시지", "section": "오프닝", "time": "1일차 10:02", "notes": "환영과 감사를 전하고, 오늘 나눌 이야기가 다음으로 이어진다는 것을 먼저 깔아 두는 장. 메인 카피를 천천히 읽고 '여러분의 이야기가, 내일을 바꾸는 시작입니다'에서 잠깐 멈춥니다. 하단 문장(감사, 오늘 현장의 목소리를 듣고 그다음을 함께 고민)을 읽고 공감 빙고로 넘어갑니다. 30초 안팎."}, {"id": "bingo", "title": "주임단 공감 빙고", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:05", "notes": "조별 빙고판(A3) 1장씩 배부. 1번 칸 예시처럼 해당하는 조원 이름을 적습니다. 한 사람은 최대 2칸까지, 7칸을 먼저 채운 조가 손을 들면 1등(약 6~8분). 1등이 나오면 '2분 더!'로 나머지 칸을 채우게 합니다. 조장 정하는 방식은 미리 말하지 않고 다음 장에서 깜짝 발표합니다."}, {"id": "bingo-all", "title": "빙고판 10문장", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:05 ~ 10:15", "notes": "빙고판을 나눠 준 뒤 이 장을 띄워 둡니다. 문장 10개를 함께 읽고 시작. 조장 정하는 방식은 아직 말하지 않습니다."}, {"id": "bingo-ask", "title": "이름을 적었다면, 물어보기", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:07 ~ 10:19", "notes": "활동 장입니다. 오른쪽 아래 남은 시간(기본 12:00)을 누르고 Enter를 치면 타이머가 시작되고 활동 음악이 흐릅니다. 종료 때 솔–미–도 종료음. 이름을 적은 조원에게 꼬리 질문을 한 마디씩 물어보게 안내하고, 1등이 나오면 2분만 더 준 뒤 마무리합니다.", "brkDur": 720, "brkDone": "시간 종료", "kind": "move", "vol": 0.45}, {"id": "leader", "title": "우리 조 조장은?", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:20", "notes": "빙고가 끝나면 깜짝 발표. 조 번호와 같은 번호 칸(1조는 1번, 10조는 10번)에 이름이 적힌 분이 조장입니다. 그 칸이 비어 있으면 조원 중 해당하는 분을 다시 찾거나, 없으면 조원끼리 정합니다. 이어서 기록·발표·타임키퍼 역할을 정합니다."}, {"id": "leader-role", "title": "조장이 해 주실 일", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:25", "notes": "조장 역할 4가지 안내 후, 조장이 기록·발표·타임키퍼를 정하게 합니다(2~3분). 정한 역할은 오후 워크숍과 조별 발표에서 그대로 씁니다."}, {"id": "timetable", "title": "이틀의 일정", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:30 ~ 10:40", "notes": "이틀 일정과 장소(1일차 보코 연회장, 2일차 본사 4층 교육장)를 안내합니다. 생활 안내(숙소·조식·이동)도 이때 함께."}, {"id": "why", "title": "왜 지금, 주임단인가", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:40 ~ 10:55", "notes": "CEO Speech 앞 질문 장. 진행 멘트(안): 이틀을 시작하기 전에 질문 하나를 드립니다. 왜 지금, 주임단일까요? 먼저 현장의 목소리를 듣겠습니다. 영업관리자분들이 설문에 남겨 주신 감사의 말입니다. 멘트 후 클리커(→)를 한 번 누르면 다음 장에서 음성이 재생됩니다."}, {"id": "thx-voice", "title": "영업관리자가 주임단에게 전하는 고마움", "section": "1일차 오전 · 과정 안내", "time": "1일차 10:55 · 약 1분 25초", "notes": "클리커(→) 한 번이면 음성이 재생되고, 재생 중에는 넘어가지 않습니다. 끝나면 마지막 자막이 남은 채 대기합니다. 3~5초 말없이 머문 뒤 멘트(안): 이어서 대표이사의 메시지를 듣겠습니다. 그다음 클리커(→) 한 번으로 CEO Speech로 넘어갑니다. 소리가 안 나면 프로젝터 화면을 한 번 클릭한 뒤 →를 누르세요. 다시 듣기: V 키."}, {"id": "ceo", "title": "CEO Speech", "section": "1일차 오전 · 과정 안내", "time": "1일차 11:00 ~ 11:30", "notes": "대표이사 입장 전부터 이 장을 띄워 둡니다. 소개 후 인사말. 대표이사께 미리 전달할 말씀 요지: ① 전국 14개 지역에서 각자의 자리를 지켜 온 주임단에 대한 감사와 인정 ② 주임단의 역할과 업무 환경을 본사도 중요하게 생각하고 있다는 점 ③ 역할을 정하기 전에 주임단의 의견을 먼저 듣고, 함께 일하는 방식을 개선하겠다는 의지 ④ 현장의 목소리를 제도와 업무 개선으로 연결하겠다는 방향 ⑤ 이번 워크숍이 일회성 행사가 아니라 지속적인 소통과 변화의 시작이라는 점. 주의: 주임단에게 역할과 책임만 요구하는 말씀이 되지 않도록, 본사도 함께 고민하고 지원하겠다는 메시지를 중심에 둡니다. 오늘 나온 이야기는 영업관리자 워크숍으로 이어진다는 점도 함께. 끝나면 박수로 마무리하고 다음 장(이틀 동안 할 세 가지)으로."}, {"id": "plan", "title": "그래서 이틀 동안, 우리가 할 세 가지", "section": "1일차 오전 · 과정 안내", "time": "1일차 11:30", "notes": "CEO Speech를 받아 1~2분 정리. 01 연결(빙고·소통의 시간) → 02 함께 찾고 바꿈(오후 업무개선 워크숍) → 03 반복 업무 덜어냄(2일차 우수 사례·AI). 하단 영업관리자 워크숍 약속을 한 번 더 읽고 점심 장으로 넘깁니다."}, {"id": "cover", "title": "현장에서 본 우리의 일", "section": "세션 도입", "time": "1일차 14:50 · 설문 결과 공유", "notes": "세션 시작. 사전 설문은 주임단과 영업관리자(BM·SBM·RM)에게 같은 질문을 서로 반대 방향으로 물었습니다. 오늘은 “누가 맞다”가 아니라 “어디서 다르게 보는가”를 함께 확인합니다."}, {"id": "respondents", "title": "주임단 64명, 영업관리자 112명이 답했습니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:52", "notes": "응답 현황. 실제 결과에서는 5명 미만인 집단(예: 본부장, 근속 구간 일부)은 따로 해석하지 않습니다. 익명성 보호를 위해 세부 교차 분석은 화면에 띄우지 않습니다."}, {"id": "time", "title": "신계약과 RP 인사에 시간이 몰려 있습니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:54", "notes": "주임단 3번. 시간을 가장 많이 쓰는 업무 영역. 다음 장에서 이 영역들을 두고 “누구의 일인가”를 양쪽이 어떻게 보는지 이어서 봅니다."}, {"id": "whose", "title": "사무실 관리와 준법감시에서 생각이 갈립니다", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:56", "notes": "핵심 장면. 왼쪽은 영업관리자가 “주임단 일”이라고 본 비율, 오른쪽은 주임단이 “우리 일이 아니다”라고 본 비율. 양쪽 막대가 모두 긴 영역이 인식이 엇갈리는 곳입니다. 예시에서는 사무실 관리와 준법감시."}, {"id": "requests", "title": "주 1회 이상이라는 답, 주임단 47% · 영업관리자 15%", "section": "응답자와 주임단 업무 현황", "time": "1일차 14:58", "notes": "요청받는 쪽과 요청하는 쪽이 느끼는 빈도 차이. 실제 배포 전에 두 문항의 기준 표현을 맞추면 이 장면을 정식 비교로 쓸 수 있습니다."}, {"id": "perception", "title": "가장 큰 차이는 요청의 시간 여유입니다", "section": "주임단과 영업관리자가 서로를 보는 방식", "time": "1일차 15:00", "notes": "같은 질문을 양쪽에 물은 결과. 점 사이 거리가 멀수록 서로 다르게 느낀다는 뜻입니다. 위의 세 항목이 조별 토의 주제 후보입니다."}, {"id": "understand", "title": "양쪽 모두 이해하는 만큼 이해받지 못한다고 느낍니다", "section": "주임단과 영업관리자가 서로를 보는 방식", "time": "1일차 15:02", "notes": "주임단 6-2·6-3, 영업관리자 5-2·5-3 교차 비교. 주임단 쪽 차이가 더 크다는 점을 짚되, 어느 쪽이 맞다는 해석은 피하고 “왜 이렇게 느끼는지”를 조별로 이야기하게 합니다."}, {"id": "hard", "title": "주임단은 촉박함을, 영업관리자는 공유 부족을 꼽았습니다", "section": "주임단과 영업관리자가 서로를 보는 방식", "time": "1일차 15:04", "notes": "같은 어려움을 서로 반대편에서 보고 있는 장면. 주임단의 “촉박한 요청·서류 누락”과 영업관리자의 “처리 결과 공유 부족”은 같은 흐름의 앞뒤일 수 있습니다. 조별 토의에서 이 연결을 짚어 줍니다."}, {"id": "issues", "title": "업무 기준의 일관성과 업무량이 가장 낮게 나왔습니다", "section": "현장이 꼽은 문제와 서로에게 바라는 점", "time": "1일차 15:06", "notes": "왼쪽은 주임단이 느끼는 현재 업무 환경, 오른쪽은 주관식에서 반복된 주제. 실제 결과에서는 주제 분류 후 건수가 많은 4개만 보여 줍니다."}, {"id": "voices", "title": "고마운 점과 바라는 점을 함께 전합니다", "section": "현장이 꼽은 문제와 서로에게 바라는 점", "time": "1일차 15:08", "notes": "고마운 점 위, 바라는 점 아래. 바라는 점은 처음에 ①②③ 번호만 보이고, 클리커(→)를 누를 때마다 ① 주임단 → ① 영업관리자 → ② 주임단 → ② 영업관리자 → ③ 주임단 → ③ 영업관리자 순서로 나타납니다(6번). 짝이 완성되면 가운데 선이 이어지고 하단 한 줄이 바뀝니다. 번호를 직접 눌러도 됩니다. 발표자 메모(안): 오전에 영업관리자분들의 고마움을 들었습니다. 이제 서로에게 고마운 점과 바라는 점을 같은 무게로 나눕니다. ① 주임단은 여유 있는 요청을, 영업관리자분들은 진행 상황 공유를 바랍니다. 요청과 공유는 앞뒤로 이어진 이야기입니다. ② 업무 범위는 서로 기준을 다르게 보는 부분입니다. ③ 양쪽 모두 존중하는 소통을 바랍니다. ①은 조별 토의 '시간 여유', ②는 '역할 이해'로 이어지고, ③은 모든 토의의 바탕이 되는 태도입니다. 카드 문장은 설문 8·9번 응답을 주제별로 묶어 다듬은 1차안이며 건수는 세지 않았습니다."}, {"id": "discuss", "title": "차이가 가장 컸던 세 가지를 함께 풀어 봅니다", "section": "조별 토의와 발표", "time": "1일차 15:10", "notes": "조별로 한 주제씩 맡거나, 모든 조가 세 주제 중 하나를 골라 토의합니다. 문제는 HR이 제기하고 해결책은 주임단이 스스로 찾는 방향. 개선방향 도출 후 조별 발표로 이어집니다."}, {"id": "define", "title": "먼저 문제를 정확히 정의합니다", "section": "조별 토의와 발표", "time": "1일차 15:10 ~ 15:40", "notes": "④는 진단, ⑤-1은 처방입니다. 여기서는 “무엇이 문제이고 왜 생기나”까지만 정리합니다. 토의가 해결책으로 넘어가면 진행자가 아이디어 주차장(전지 한쪽 칸)에 적게 하고 다시 원인으로 돌아옵니다. 문제 정의서는 ⑤-1의 출발점이 됩니다."}, {"id": "solve", "title": "정의한 문제에서 해결책을 찾습니다", "section": "조별 토의와 발표", "time": "1일차 15:40 ~ 16:20", "notes": "④의 문제 정의서와 아이디어 주차장 메모에서 시작합니다. 아이디어를 실행 주체 세 칸으로 나누면 “본사가 해 줘야 한다”로만 흐르지 않고, 주임단이 스스로 할 수 있는 것이 함께 보입니다. 마지막 5분은 전지 정리와 사진 올리기에 씁니다."}, {"id": "upload", "title": "조별 결과물 사진을 올려 주세요", "section": "조별 토의와 발표", "time": "1일차 16:15 ~ 16:20", "notes": "⑤-1 종료 5분 전에 띄웁니다. 진행 화면(screen.html)에서는 이 장에 1~10조 업로드 현황이 실시간으로 함께 표시되니, 아직 안 올린 조를 바로 챙길 수 있습니다. 사진은 전지를 정면에서, 가로로 찍게 안내합니다."}, {"id": "gallery", "title": "갤러리 워크 안내", "section": "조별 토의와 발표", "time": "1일차 16:20 ~ 16:30", "notes": "보조 진행자가 결과물을 벽에 붙이는 동안 안내합니다. 활동 장입니다. 03 아래 남은 시간(기본 10:00)을 누르고 Enter를 치면 타이머가 시작되고 활동 음악이 흐릅니다. 시간은 눌러서 바꿀 수 있고, 종료 때 솔–미–도 종료음이 납니다.", "brkDur": 600, "brkDone": "시간 종료", "kind": "move"}, {"id": "present", "title": "조당 3분, 세 가지만 말합니다", "section": "조별 토의와 발표", "time": "1일차 16:30", "notes": "이 장으로 발표 형식을 안내합니다. 다음 장 조별 사진 보드는 스티커를 많이 받은 5개 조만 많은 순서대로 넘어갑니다(클리커 →). 조당 발표 3분 + 전환·코멘트 1분 = 20분. 3분 타이머를 함께 띄우면 좋습니다. 사진은 10개 조 모두 시트에 모여 있어 저녁 결과 정리에 그대로 씁니다."}, {"id": "vote", "title": "발표할 5개 조 공개", "section": "조별 토의와 발표", "time": "1일차 16:30", "notes": "10개 조 모두 사진을 올린 뒤 진행합니다. 전지는 각 테이블 위에 펼쳐 두고, 조마다 스티커 5장을 나눠 다른 조 결과물에 한 조 1장씩 붙입니다(우리 조 제외). 8분 후 자리로 돌아오게 하고, 스탭이 테이블별 스티커를 세어 이 장의 1~10조 칸에 입력한 뒤 [상위 5개 조 정하기]를 누릅니다. 많은 순으로 5개 조가 나타나고, 다음 사진 보드는 그 5개 조만 그 순서로 넘어갑니다. 5위가 동점이면 동점 조를 모두 포함합니다. [다시 입력]을 누르면 10개 조 전체로 돌아갑니다."}, {"id": "board-photos", "title": "조별 사진 보드 (실시간)", "section": "조별 토의와 발표", "time": "1일차 16:30 ~ 16:50", "notes": "스티커 투표로 정한 5개 조만 많은 순서대로 띄웁니다. 클리커(→)를 누를 때마다 다음 조, 마지막 조 다음은 1일차 마무리 장입니다. 위쪽 번호에는 발표하는 5개 조만 나오고, 투표 결과를 지우면(갤러리 워크 장의 [다시 입력]) 1~10조 전체로 돌아갑니다."}, {"id": "day1end", "title": "오늘 우리는", "section": "1일차 마무리", "time": "1일차 16:50 ~ 17:00", "notes": "16:50~17:00 클로징. 하루를 세 문장으로 정리하고 저녁 일정을 안내합니다. 조별 사진과 전지는 HR이 회수해 소통의 시간 동안 공통 문제 TOP 3와 해결 아이디어로 정리하고, 2일차 TOP 3·해결 아이디어 장에 채워 넣습니다."}, {"id": "day2", "title": "어제 우리가 찾은 것", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:20", "notes": "2일차 ③ 디지털·AI 교육이 끝난 뒤 이어지는 마무리 세션입니다. 결과 공유 15분 → 한줄다짐 15분 → 만족도 조사 10분."}, {"id": "top3", "title": "여러 조에서 공통으로 나온 문제 TOP 3", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:20 ~ 11:27", "notes": "11:20~11:35 결과 공유. 1일차 저녁에 조별 사진·전지를 보고 같은 문제를 꼽은 조 수가 많은 순으로 세 가지를 고릅니다. 조별 발표를 다시 하지 않고, “여러분이 공통으로 짚은 문제는 이 세 가지였습니다”로 압축해 7분 안에 전달합니다."}, {"id": "ideas", "title": "주임단이 직접 찾은 해결 아이디어", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:27 ~ 11:35", "notes": "TOP 3마다 조별 개선안을 실행 주체 세 칸으로 나눠 대표 아이디어 하나씩 넣습니다. “내가 · 우리 사무실에서” 칸을 먼저 읽어 주면 바로 다음 순서인 한줄다짐으로 자연스럽게 이어집니다. 본사 요청 칸은 회신 시점을 약속할 수 있을 때만 하단 문구를 남깁니다."}, {"id": "pledge", "title": "월요일부터 실천할 한 가지를 적어 주세요", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:35 ~ 11:40", "notes": "11:35~11:50 중 앞 5분. 바로 앞 장의 “내가 · 우리 사무실에서” 아이디어를 떠올리며 적게 합니다. 진행 화면(screen.html)에서는 이 장에 모인 다짐 수가 실시간으로 올라가 참여를 끌어냅니다."}, {"id": "board-wall", "title": "한줄다짐 보드 (실시간)", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:40 ~ 11:47", "notes": "11:40~11:47 함께 읽기. 모인 다짐이 모두 한 화면에 나오고, 다짐이 늘수록 카드가 작아집니다. ① \"서로의 다짐을 함께 읽어 보겠습니다\"로 시작 ② 마음에 닿는 카드를 눌러(또는 Space) 크게 띄우고 소리 내어 읽기 ③ 두세 분께 다짐을 적은 이유 묻기. 부적절한 카드는 × 로 화면에서만 숨깁니다(시트에서 완전히 내리려면 숨김 칸에 Y). 클리커(→)를 누르면 세 가지 다짐 정리로 넘어갑니다."}, {"id": "board-summary", "title": "세 가지 다짐 (자동 정리)", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:47 ~ 11:50", "notes": "11:47~11:50. 모인 다짐을 낱말 기준으로 묶어 가장 많은 세 가지를 보여 줍니다. 세 문장을 차례로 읽고 \"우리가 함께 만든 다짐입니다\"로 마무리합니다. 카드를 누르면 아래 예시 다짐이 바뀝니다. 묶음이 어색하면 예시만 읽고 넘어가도 됩니다."}, {"id": "promise", "title": "본사도 함께 바꾸겠습니다", "section": "마무리", "time": "2일차 11:50 ~ 11:52", "notes": "주임단의 다짐(앞 장) 다음에 본사가 답하는 장. 01 경청 · 02 검토 · 03 공유를 차례로 읽습니다. 확정되지 않은 개선안을 하겠다고 말하지 않습니다. 본사에 요청 칸의 아이디어는 관련 부서 검토와 영업관리자 워크숍으로 이어지고, 검토 결과와 진행 상황은 다시 알려 드린다는 점까지만 말합니다(회신 시점은 확정 전까지 말하지 않음). 마지막 '의견을 듣는 것으로 끝내지 않겠습니다'를 읽고 클로징으로."}, {"id": "changer", "title": "Answer. Build Up. Be the Changer.", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:52", "notes": "클로징. 처음엔 세 단어가 회색으로 보이고, 클리커(→)를 누를 때마다 체인의 점이 켜지며 그 칸의 단어와 뜻이 나타납니다. ① “어제 우리는 문제를 찾고 답을 만들었습니다(Answer)” ② “오늘은 관계와 역량을 쌓고, 반복 업무는 덜어냈습니다(Build Up)” ③ “그리고 방금 다짐한 한 가지, 월요일부터 바꾸는 사람이 되어 주세요(Be the Changer)”. 마지막 멘트: “이 셋을 이어 준 게 어제의 연결입니다. 주임단 여러분의 다짐에 본사도 함께하겠습니다. 변화는 주임단과 본사가 함께 만들어 갑니다.” 네 번째로 누르면 만족도 조사로 넘어갑니다. 1분 안에 짧게."}, {"id": "survey", "title": "이틀간의 워크숍, 어떠셨나요?", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 11:53 ~ 12:00", "notes": "11:50~12:00. 자리에서 바로 응답하게 하고, 진행 화면에서 응답 수가 참석 인원에 가까워지면 마무리 장으로 넘어갑니다."}, {"id": "thanks", "title": "함께해 주셔서 고맙습니다", "section": "2일차 워크숍 결과 공유, 한줄다짐, 만족도 조사", "time": "2일차 12:00", "notes": "마무리 인사. \"오늘 적은 한 줄을 월요일 아침에 한 번 더 떠올려 주세요.\" 정도로 짧게 닫습니다. 중식·귀가 동선은 말로 안내합니다."}];
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const PRESENTER = PARAMS.get("view") === "presenter";
@@ -1370,14 +1356,14 @@ addEventListener("resize", fit); fit();
    ============================================================ */
 const CASE_SAMPLE = [
   { order: 1, branch: "서울 A지점", name: "김○○", title: "월요일 마감 정리, 2시간에서 20분으로",
-    problem: { head: "RP마다 따로 묻고 모으느라 월요일 오전이 사라졌습니다", points: ["마감 현황을 RP 20여 명에게 일일이 물어 취합", "사람마다 다른 엑셀 양식을 다시 옮겨 적기", "옮기다 빠진 건이 생겨 관리자님께 재확인"], images: [{ src: "mock:messy:RP별로 제각각인 마감 파일", cap: "바꾸기 전 · RP별 파일" }] },
+    problem: { head: "RP마다 따로 묻고 모으느라 월요일 오전이 사라졌습니다", points: ["마감 현황을 RP 20여 명에게 일일이 물어 취합", "사람마다 다른 엑셀 양식을 다시 옮겨 적기", "옮기다 빠진 건이 생겨 영업관리자님께 재확인"], images: [{ src: "mock:messy:RP별로 제각각인 마감 파일", cap: "바꾸기 전 · RP별 파일" }] },
     method: { head: "양식을 하나로 만들고 RP가 직접 채우게 바꿨습니다", steps: ["공유 엑셀 양식 하나로 통일", "RP가 금요일까지 직접 입력, 빈칸은 자동으로 색 표시", "합계와 누락 확인은 함수로 자동 계산"], images: [{ src: "mock:sheet:통합 마감 현황표", cap: "바꾼 뒤 · 통합 양식" }] },
-    change: { head: "취합 시간이 줄고, 빠지는 건이 사라졌습니다", before: { value: "2시간", label: "월요일 마감 정리" }, after: { value: "20분", label: "양식 확인만" }, points: ["누락 때문에 다시 묻는 일이 거의 없음", "관리자님도 같은 표로 바로 확인"] },
+    change: { head: "취합 시간이 줄고, 빠지는 건이 사라졌습니다", before: { value: "2시간", label: "월요일 마감 정리" }, after: { value: "20분", label: "양식 확인만" }, points: ["누락 때문에 다시 묻는 일이 거의 없음", "영업관리자님도 같은 표로 바로 확인"] },
     word: "처음부터 완벽한 양식 말고, 자주 쓰는 항목만 먼저 묶어 보세요." },
   { order: 2, branch: "경기 B지점", name: "이○○", title: "같은 질문 열 번, 답변집 하나로",
     problem: { head: "신규 RP의 같은 질문에 하루 종일 답하고 있었습니다", points: ["위촉 서류·전산 사용법 문의가 하루 15건 안팎", "답할 때마다 설명이 조금씩 달라짐", "정작 서류 처리는 퇴근 무렵으로 밀림"], images: [] },
     method: { head: "자주 묻는 질문을 모아 생성형 AI로 답변 초안을 만들었습니다", steps: ["한 달 동안 받은 질문을 그대로 기록", "AI로 쉬운 말투의 답변 초안을 만든 뒤 직접 다듬기", "지점 단체방 공지에 고정, 신규 RP 첫날 함께 안내"], images: [{ src: "mock:chat:답변 초안 만들기", cap: "AI로 만든 답변 초안 · 고객 정보 입력 없음" }] },
-    change: { head: "문의가 줄고, 안내가 한결같아졌습니다", before: { value: "15건", label: "하루 평균 문의" }, after: { value: "5건", label: "답변집 이후" }, points: ["신규 RP 적응이 빨라졌다는 관리자 의견", "남는 시간에 서류 점검을 먼저 끝냄"] },
+    change: { head: "문의가 줄고, 안내가 한결같아졌습니다", before: { value: "15건", label: "하루 평균 문의" }, after: { value: "5건", label: "답변집 이후" }, points: ["신규 RP 적응이 빨라졌다는 영업관리자 의견", "남는 시간에 서류 점검을 먼저 끝냄"] },
     word: "답변집은 한 번에 만들지 말고, 받은 질문을 적어 두는 것부터 시작하세요." },
   { order: 3, branch: "부산 C지점", name: "박○○", title: "서류 반려, 접수 전 체크 한 장으로",
     problem: { head: "마감 직전 반려된 서류 때문에 매번 RP와 다시 연락했습니다", points: ["서명 누락·첨부 빠짐 같은 반복 실수", "반려 사유를 RP에게 다시 설명하고 재접수", "마감 날마다 늦게까지 남음"], images: [] },
@@ -1515,7 +1501,7 @@ function buildCases() {
       '<div class="body" style="align-items:center">' + ba + '<div class="col' + (hasBA ? "" : " wide") + '">' + cp + "</div></div>" +
       (c.word ? '<div class="word"><span>동료에게 한마디</span><q>' + esc(c.word) + "</q></div>" : "") +
       foot(lf, "4/4"),
-      { title: "발표 " + n + " · 달라진 점과 한마디", time: "2일차 " + hm(t + 8) + " ~ " + hm(t + PER), notes: NT.change || "숫자가 있으면 숫자로, 없으면 RP·관리자의 반응으로. 한마디를 읽고 박수로 마무리한 뒤 다음 발표자를 모십니다." });
+      { title: "발표 " + n + " · 달라진 점과 한마디", time: "2일차 " + hm(t + 8) + " ~ " + hm(t + PER), notes: NT.change || "숫자가 있으면 숫자로, 없으면 RP·영업관리자의 반응으로. 한마디를 읽고 박수로 마무리한 뒤 다음 발표자를 모십니다." });
   });
   DECK.splice(at, 0, ...add);
   document.querySelectorAll(".cs .shot[data-src]").forEach(f => {
@@ -1578,7 +1564,7 @@ function buildExtras() {
     title: "조별 토의 · 문제 정의", notes: "토의하는 동안 띄워 두는 장입니다. 앞 장의 토의 주제 세 가지가 그대로 보여 문제를 잊지 않고 토의할 수 있습니다. 설명이 끝나면 '남은 시간'을 눌러 30:00(또는 남은 만큼)을 입력하고 Enter. 5분·15분 지점에서 다음 순서로 넘어가도록 안내하고, 1분 남으면 숫자가 주황색으로 바뀝니다." });
   workSlide("upload", "solve-work", { eb: "⑤-1 개선방향 도출 · 조별 토의", from: "15:40", to: "16:20", head: "정의한 문제에서 해결책을 찾아 주세요",
     stepsLabel: "도출 순서", steps: ["아이디어 내기 15분", "실행 주체로 나누기 15분", "개선안 1~2개 정리 10분"],
-    cols: [["내가 · 우리 사무실에서", "월요일부터 바로 바꿀 수 있는 것"], ["관리자·RP와 함께", "서로 약속이 필요한 것"], ["본사에 요청", "기준·제도·시스템이 바뀌어야 하는 것"]],
+    cols: [["내가 · 우리 사무실에서", "월요일부터 바로 바꿀 수 있는 것"], ["영업관리자·RP와 함께", "서로 약속이 필요한 것"], ["본사에 요청", "기준·제도·시스템이 바뀌어야 하는 것"]],
     title: "조별 토의 · 개선방향 도출", notes: "⑤-1 설명 뒤 띄워 두는 장입니다. 남은 시간에 40:00을 입력하고 Enter. 종료 5분 전(16:15)에 다음 장인 사진 올리기 안내로 넘어갑니다." });
   breakSlide("day2", "break3", "2일차", "10:10", "10:20", "③ 디지털·AI 활용", "2일차 ② 주임단 우수 사례 공유");
   const before = DECK.some(d => d.id === "cases") ? "cases" : "day2";
@@ -1929,7 +1915,7 @@ const curId = () => idOf(S.i);
 /* ---------- 슬라이드 전환 ---------- */
 const chan = "BroadcastChannel" in window ? new BroadcastChannel("rpws-screen") : null;
 function broadcast() { if (chan) chan.postMessage({ i: S.i, team: S.team, page: S.page, step: S.step, vote: { votes: VOTES, top: TOP } }); }
-if (chan) chan.onmessage = e => { const d = e.data; if (d && d.brk) { brkSet(d.brk.id, d.brk.until, true); return; } if (!d || typeof d.i !== "number") return; S.team = d.team; S.page = d.page; S.step = d.step || 0; if (d.vote) { VOTES = d.vote.votes || {}; TOP = d.vote.top || []; renderVote(); } show(d.i, true); };
+if (chan) chan.onmessage = e => { const d = e.data; if (d && d.brk) { brkSet(d.brk.id, d.brk.until, true); return; } if (d && d.vc === "play") { thxStart(); return; } if (d && d.vs) { THX.st = d.vs; renderSide(); return; } if (!d || typeof d.i !== "number") return; S.team = d.team; S.page = d.page; S.step = d.step || 0; if (d.vote) { VOTES = d.vote.votes || {}; TOP = d.vote.top || []; renderVote(); } show(d.i, true); };
 /* ---------- 휴식 타이머 ----------
    · '00:00에 다시 시작합니다'의 시각을 누르면 재개 시각 입력 → Enter: 그 시각까지 카운트다운
    · '남은 시간'을 누르면 10:00처럼 입력 → Enter: 바로 카운트다운 시작 (재개 시각도 자동으로 바뀜)
@@ -2110,6 +2096,9 @@ function show(i, quiet) {
   if (id === "n-oxstart") { if (!quiet && prevI !== i) S.step = prevI > i ? 1 : 0; renderOxs(); if (prevI !== i && S.step === 0) { const a = $(".sl[data-id=\"n-oxstart\"] .oxs-a"); if (a) { a.classList.remove("go"); void a.offsetWidth; a.classList.add("go"); } if (typeof playEnd === "function") playEnd(); } }
   if (id === "n-rooms") { renderRooms($("#nRoomQ") ? $("#nRoomQ").value : ""); if (prevI !== i) loadRooms(); }
   if (id === "changer") { if (!quiet && prevI !== i) S.step = prevI > i ? 3 : 0; renderChg(); }
+  if (id === "voices") { if (!quiet && prevI !== i) S.step = prevI > i ? 6 : 0; renderVoices(); }
+  if (id === "thx-voice") { if (prevI !== i) { THX.st = prevI > i ? "done" : "idle"; THX.key = ""; THX.blocked = false; if (THX.au) { THX.au.pause(); THX.au.currentTime = prevI > i ? THX.TOT : 0; } } }
+  else if (THX.au) { THX.au.pause(); if (THX.st === "play") THX.st = "idle"; }
   if (id === "board-wall") { wallKey = ""; refreshPledges(); }
   if (id === "board-summary") { refreshPledges(); }
   if (id !== "board-wall") closeSpot();
@@ -2122,6 +2111,8 @@ function next() {
   const id = curId();
   if (id === "board-photos") { const L = seq(), k = L.indexOf(S.team); if (k < L.length - 1) { S.team = L[k + 1]; renderTeam(); broadcast(); renderSide(); return; } }
   if (id === "changer" && S.step < 3) { S.step++; renderChg(); broadcast(); renderSide(); return; }
+  if (id === "voices" && S.step < 6) { S.step++; renderVoices(); broadcast(); renderSide(); return; }
+  if (id === "thx-voice") { if (THX.st === "idle") { thxStart(); return; } if (THX.st === "play") return; }
   if (id === "n-oxstart" && S.step < 1) { S.step = 1; renderOxs(); broadcast(); renderSide(); return; }
   if (id === "n-oxend") { const k = DECK.findIndex(d => d.id === "n-bg"); if (k >= 0) { show(k); return; } }
   if (id === "n-intro" && S.step < 22) { S.step++; renderIntro(); broadcast(); renderSide(); return; }
@@ -2135,6 +2126,7 @@ function prev() {
   const id = curId();
   if (id === "board-photos") { const L = seq(), k = L.indexOf(S.team); if (k > 0) { S.team = L[k - 1]; renderTeam(); broadcast(); renderSide(); return; } }
   if (id === "changer" && S.step > 0) { S.step--; renderChg(); broadcast(); renderSide(); return; }
+  if (id === "voices" && S.step > 0) { S.step--; renderVoices(); broadcast(); renderSide(); return; }
   if (id === "n-oxstart" && S.step > 0) { S.step = 0; renderOxs(); broadcast(); renderSide(); return; }
   if (id === "n-intro" && S.step > 0) { S.step--; renderIntro(); broadcast(); renderSide(); return; }
   if (/^n-ox\d/.test(id) && S.step > 0) { S.step = 0; renderOX(); broadcast(); renderSide(); return; }
@@ -2147,6 +2139,99 @@ function prev() {
 /* 클로징(changer): 클리커(→)를 누를 때마다 Find → Answer → Be the Changer 순서로 한 칸씩 떠오름, 네 번째에 만족도 조사로 */
 const CHG_NEXT = ["01 Find Answer. 답하고", "02 Build Up. 쌓고, 덜어내고", "03 Be the Changer. 바꾸는 사람"];
 function renderChg() { $$('.sl[data-id="changer"] .c').forEach((el, k) => el.classList.toggle("in", k < S.step)); }
+
+/* ---------- 영업관리자 고마움 음성 장(thx-voice) ----------
+   · 클리커(→) 한 번이면 음성 재생, 재생 중에는 넘어가지 않고, 끝나면 마지막 자막을 남긴 채 대기 → 한 번 더 누르면 다음 장
+   · 재생과 자막은 프로젝터 창에서만 (발표자 창은 재생 명령만 보내고 상태를 받아 표시)
+   · 브라우저 정책상 프로젝터 창을 한 번 클릭하거나 키를 눌러야 소리가 납니다 · V 키: 처음부터 다시 듣기
+   · 자막 = [번호, 문장, 시작초, 종료초]. 자막은 시작 초에 나타나고 종료 초에 사라지며 마지막 자막은 끝난 뒤에도 남습니다 */
+const THX = { st: "idle", au: null, FS: 60, key: "", blocked: false, TOT: 85.23, C: [
+  [0, "지금부터 영업관리자들이 설문에 남긴,", 3.00, 6.14],
+  [0, "주임단을 향한 감사의 말을 전해 드립니다", 6.14, 9.22],
+  [1, "묻기 전에 먼저 업무를 처리해 주셔서 고맙습니다", 10.72, 14.90],
+  [2, "피드백을 빠르게 해 주시고,", 16.40, 18.33],
+  [2, "자리를 비울 때마다 미리 알려 주셔서 감사합니다", 18.33, 21.93],
+  [3, "업무를 정확하고 꼼꼼하게 처리해 주셔서 감사합니다", 23.43, 27.75],
+  [4, "본사 확인이 필요한 건도 빠르게 확인해 주셔서 감사합니다", 29.24, 33.33],
+  [5, "업무가 익숙하지 않은 RP에게도 친절하게 대해 주시고,", 34.83, 38.96],
+  [5, "본부장이 챙기지 못한 부분을 짚어 주셔서 감사합니다", 38.96, 43.44],
+  [6, "지점원들을 챙겨 주시고,", 44.94, 47.12],
+  [6, "자동차보험이나 일반보험이 어려운 RP를 도와주셔서 감사합니다", 47.12, 51.71],
+  [7, "원활하게 소통하고 업무에 협조해 주셔서 감사합니다", 53.21, 57.80],
+  [8, "예전 보험사에서는 내부 업무 지원이 당연하다고만 느꼈습니다.", 59.29, 64.32],
+  [8, "이직해 보니 주임님이 계신 것만으로도 감사합니다", 64.32, 67.87],
+  [9, "소통하고 노력하고 개선하려는 모습에 감사합니다", 69.37, 73.34],
+  [10, "서로 존중하는 태도로 일해 주셔서 감사합니다", 74.84, 78.18],
+  [11, "주임단 여러분,", 79.68, 81.52],
+  [11, "늘 고맙습니다", 81.52, 83.23]] };
+function thxSend() { if (chan) chan.postMessage({ vs: THX.st }); }
+function thxAudio() {
+  if (!THX.au) { const a = $("#thxAu"); a.addEventListener("ended", () => { THX.st = "done"; thxSend(); thxDraw(); renderSide(); }); THX.au = a; }
+  return THX.au;
+}
+function thxStart() {
+  if (PRESENTER) { THX.st = "play"; if (chan) chan.postMessage({ vc: "play" }); renderSide(); return; }
+  const a = thxAudio(); a.currentTime = 0; THX.st = "play"; THX.key = ""; THX.blocked = false; thxSend(); renderSide();
+  const pr = a.play();
+  if (pr && pr.catch) pr.catch(() => { THX.st = "idle"; THX.blocked = true; THX.key = ""; thxSend(); renderSide(); });
+}
+function thxFS() {
+  const t = document.createElement("span");
+  t.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:700 60px "IBM Plex Sans KR",sans-serif;letter-spacing:-1.5px';
+  document.body.appendChild(t); let mx = 1;
+  THX.C.forEach(c => { t.textContent = c[1]; mx = Math.max(mx, t.offsetWidth); });
+  document.body.removeChild(t); THX.FS = Math.max(40, Math.min(72, Math.floor(60 * 1560 / mx))); THX.key = "";
+}
+function thxSet(key, html, fs) { if (key === THX.key) return; THX.key = key; const b = $("#thxSub"); b.style.fontSize = fs + "px"; b.innerHTML = html; }
+function thxDraw() {
+  if (PRESENTER || curId() !== "thx-voice") return;
+  const au = THX.au, c = au ? au.currentTime || 0 : 0, C = THX.C, last = C.length - 1, ds = $("#thxDots").children, ct = $("#thxCt");
+  let i = -1; for (let q = 0; q < C.length; q++) if (c >= C[q][2] && c < C[q][3]) { i = q; break; }
+  if (i < 0 && THX.st !== "idle" && c >= C[last][3]) i = last;
+  if (i >= 0) {
+    const m = C[i][0];
+    thxSet("c" + i, '<span class="thx-cue">' + esc(C[i][1]) + "</span>", THX.FS);
+    ct.textContent = (m >= 1 && m <= 10) ? m + " / 10" : "";
+    for (let k = 0; k < 10; k++) ds[k].className = (m >= 1 && m <= 10 && k + 1 === m) ? "on" : ((m >= 1 && m <= 10 && k + 1 < m) || m === 11) ? "done" : "";
+  } else if (THX.st === "idle" || c < C[0][2]) {
+    thxSet(THX.blocked ? "blk" : "idle", '<span style="color:#8f8b83;font-weight:600;font-size:56px">영업관리자가 주임단에게 전하는 고마움</span>' + (THX.blocked ? '<span style="display:block;color:#FFA500;font-size:32px;font-weight:600;margin-top:24px">화면을 한 번 클릭한 뒤 → 를 눌러 주세요</span>' : ""), 56);
+    ct.textContent = ""; for (let z = 0; z < 10; z++) ds[z].className = "";
+  } else thxSet("gap", "", THX.FS);
+}
+(function () {
+  const ds = $("#thxDots"); for (let d = 0; d < 10; d++) ds.appendChild(document.createElement("i"));
+  const b = $("#thxSub"); b.style.cssText += ";font-weight:700;line-height:1.42;letter-spacing:-1.5px;white-space:nowrap;color:#F7F6F3";
+  if (!PRESENTER) { thxAudio(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(thxFS); thxFS(); (function loop() { thxDraw(); requestAnimationFrame(loop); })(); }
+})();
+
+/* ---------- 25장(voices): 고마운 점 · 바라는 점 ----------
+   바라는 점은 처음에 ①②③ 번호만 회색으로 보입니다. 클리커(→) 6번: ① 주임단 → ① 영업관리자 → ② 주임단 → ② 영업관리자 → ③ 주임단 → ③ 영업관리자
+   번호를 누르면 그 줄이 나타납니다(① 주임단만 → 짝 완성 → 주임단만). 일곱 번째에 다음 장으로 */
+const VC_COL = { 1: "#FFA500", 2: "#3F5468", 3: "#7A7770" };
+const VC_CAP0 = "같은 번호는 서로 이어지는 주제입니다 · 다음 장에서 함께 풀어 봅니다";
+const VC_CAP = { 1: "① 요청과 공유는 앞뒤로 이어진 이야기입니다 · 조별 토의 '시간 여유'로 이어집니다", 2: "② 업무 범위는 서로 기준을 다르게 보는 부분입니다 · 조별 토의 '역할 이해'로 이어집니다", 3: "③ 양쪽 모두 존중하는 소통을 바랍니다 · 모든 토의의 바탕이 되는 태도입니다" };
+const VC_NEXT = ["① 주임단이 바라는 점", "① 영업관리자가 바라는 점", "② 주임단이 바라는 점", "② 영업관리자가 바라는 점", "③ 주임단이 바라는 점", "③ 영업관리자가 바라는 점"];
+function renderVoices() {
+  const cr = Math.ceil(S.step / 2);
+  $$('.sl[data-id="voices"] [data-d]').forEach(e => {
+    const n = +e.dataset.d, sd = e.dataset.s;
+    if (sd === "M") {
+      const cc = e.querySelector("[data-circ]"), ln = e.querySelector("[data-line]"), ac = S.step >= 2 * n - 1;
+      cc.style.transition = "background .35s,color .35s"; cc.style.background = ac ? VC_COL[n] : "#CFCCC4"; cc.style.color = ac ? (n === 1 ? "#1E1E1C" : "#fff") : "#fff";
+      ln.style.transition = "opacity .35s"; ln.style.opacity = S.step >= 2 * n ? 1 : 0; return;
+    }
+    const vis = sd === "L" ? S.step >= 2 * n - 1 : S.step >= 2 * n;
+    e.style.transition = "opacity .35s"; e.style.opacity = vis ? 1 : 0; e.style.outline = (vis && n === cr) ? "4px solid " + VC_COL[n] : "none";
+  });
+  const cp = $("#voicesCap"); if (!cp) return;
+  let t = VC_CAP0, on = false;
+  if (S.step > 0) { on = true; t = S.step % 2 === 0 ? VC_CAP[cr] : cr + "번 · 주임단이 바라는 점입니다 · 이어서 영업관리자가 바라는 점을 봅니다"; }
+  cp.textContent = t; cp.style.color = on ? "#1E1E1C" : "#6B6A66"; cp.style.fontWeight = on ? "600" : "400";
+}
+$$('.sl[data-id="voices"] [data-s="M"]').forEach(e => {
+  e.style.cursor = "pointer";
+  e.addEventListener("click", () => { const n = +e.dataset.d; S.step = S.step < 2 * n - 1 ? 2 * n - 1 : (S.step === 2 * n - 1 ? 2 * n : 2 * n - 1); renderVoices(); broadcast(); renderSide(); });
+});
 
 
 /* 자리배치도: 명단의 이름을 누르면 그 사람의 자리와 조(테이블·명단 칸)가 깜빡입니다 (다시 누르면 해제, 발표자 창과 연동) */
@@ -2193,10 +2278,10 @@ function renderSide() {
   if (!PRESENTER) return;
   const d = DECK[S.i], n = DECK[S.i + 1];
   $("#pTime").textContent = (S.i + 1) + " / " + DECK.length + (d.time ? " · 계획 " + d.time : "");
-  $("#pTitle").textContent = d.title + (d.id === "board-photos" ? " — " + (S.team ? S.team + "조" : "...") : d.id === "changer" ? " — " + S.step + "/3" : "");
+  $("#pTitle").textContent = d.title + (d.id === "board-photos" ? " — " + (S.team ? S.team + "조" : "...") : d.id === "changer" ? " — " + S.step + "/3" : d.id === "voices" ? " — " + S.step + "/6" : d.id === "thx-voice" ? " — " + ({ idle: "대기 (→ 누르면 재생)", play: "재생 중", done: "끝 (→ 누르면 CEO Speech)" })[THX.st] : "");
   $("#pNotes").textContent = d.notes || "";
   const L = seq(), lk = L.indexOf(S.team);
-  $("#pNext").textContent = d.id === "board-photos" && lk > -1 && lk < L.length - 1 ? (L[lk + 1] ? L[lk + 1] + "조 사진" : "... 함께 만든 결과물") : d.id === "changer" && S.step < 3 ? CHG_NEXT[S.step] : (n ? n.title : "끝");
+  $("#pNext").textContent = d.id === "board-photos" && lk > -1 && lk < L.length - 1 ? (L[lk + 1] ? L[lk + 1] + "조 사진" : "... 함께 만든 결과물") : d.id === "changer" && S.step < 3 ? CHG_NEXT[S.step] : d.id === "voices" && S.step < 6 ? VC_NEXT[S.step] : d.id === "thx-voice" && THX.st !== "done" ? "음성 재생 → " + (n ? n.title : "끝") : (n ? n.title : "끝");
 }
 function buildGrid() {
   let html = "", sec = null;
@@ -2447,6 +2532,7 @@ addEventListener("keydown", e => {
   if (k === "ArrowRight" || k === "PageDown" || k === "ArrowDown" || (k === " " && curId() !== "board-wall")) { e.preventDefault(); next(); }
   else if (k === "ArrowLeft" || k === "PageUp" || k === "ArrowUp" || k === "Backspace") { e.preventDefault(); prev(); }
   else if (k === " " && curId() === "board-wall") { e.preventDefault(); openSpot(spotIdx + 1); }
+  else if ((k === "v" || k === "V") && curId() === "thx-voice") thxStart();
   else if (k === "Home") show(0);
   else if (k === "End") show(DECK.length - 1);
   else if (k === "f" || k === "F") fullscreen();
@@ -2474,19 +2560,19 @@ addEventListener("storage", e => { if (e.key && e.key.indexOf("rpws-sim") >= 0) 
    리허설: 가상 참가자
    ============================================================ */
 const PLEDGE_BANK = [
-  "서류 요청은 받는 즉시 필요한 항목을 한 번에 안내하겠습니다", "처리한 결과는 그날 안에 관리자님께 먼저 알려 드리겠습니다",
+  "서류 요청은 받는 즉시 필요한 항목을 한 번에 안내하겠습니다", "처리한 결과는 그날 안에 영업관리자님께 먼저 알려 드리겠습니다",
   "월요일 아침, 이번 주 마감 일정부터 확인하겠습니다", "헷갈리는 기준은 혼자 판단하지 않고 본사에 바로 묻겠습니다",
   "RP님께 먼저 웃으며 인사하겠습니다", "반복되는 안내는 체크리스트로 만들어 공유하겠습니다",
   "AI로 공지 초안을 써 보고 시간을 줄여 보겠습니다", "바쁜 날일수록 '언제까지 가능해요'를 먼저 말하겠습니다",
   "다른 지점 주임단과 매달 한 번 노하우를 나누겠습니다", "범위 밖 요청은 정중하게, 기준을 설명하며 안내하겠습니다",
   "오늘 만난 동료에게 월요일에 안부 문자를 보내겠습니다", "준법 체크 항목을 책상 앞에 붙여 두겠습니다",
-  "관리자님과 주 1회 10분, 업무 일정을 맞추겠습니다", "마감 전날에는 누락 서류를 미리 확인해 드리겠습니다",
+  "영업관리자님과 주 1회 10분, 업무 일정을 맞추겠습니다", "마감 전날에는 누락 서류를 미리 확인해 드리겠습니다",
   "청약서 1차 심사 기준을 사무실에 다시 공유하겠습니다", "신규 RP 위촉 서류 안내문을 한 장으로 정리하겠습니다",
   "민원 응대 후에는 꼭 결과를 기록으로 남기겠습니다", "하루 한 번, 받은 요청을 정리하고 우선순위를 정하겠습니다",
   "모르는 것은 모른다고 말하고 함께 찾겠습니다", "보유계약 변경 요청은 당일 접수 여부를 바로 알려 드리겠습니다",
   "점심시간 10분은 꼭 쉬면서 마음을 챙기겠습니다", "고마운 일은 그날 바로 고맙다고 말하겠습니다",
   "생성형 AI로 자주 쓰는 안내 문구를 만들어 두겠습니다", "개인정보가 담긴 서류는 퇴근 전에 반드시 정리하겠습니다",
-  "관리자님께 요청할 때는 기한과 이유를 함께 말씀드리겠습니다", "이번 주 안에 우리 사무실 업무 기준표를 만들겠습니다",
+  "영업관리자님께 요청할 때는 기한과 이유를 함께 말씀드리겠습니다", "이번 주 안에 우리 사무실 업무 기준표를 만들겠습니다",
   "급한 요청이 몰리면 혼자 버티지 않고 바로 공유하겠습니다", "워크숍에서 정한 개선안을 월요일 조회 때 이야기하겠습니다",
   "RP님들이 자주 묻는 질문을 모아 답변집을 만들겠습니다", "한 달에 한 번 나의 업무 시간을 돌아보겠습니다"
 ];
@@ -2505,7 +2591,7 @@ function genPhoto(team, n) {
   g.fillStyle = "#fffdf8"; g.fillRect(60, 40, 1080, 680);
   g.fillStyle = "#FFA500"; g.fillRect(60, 40, 1080, 14);
   g.fillStyle = "#1E1E1C"; g.font = "700 54px sans-serif"; g.fillText(team + "조 개선안" + (n > 1 ? " (" + n + ")" : ""), 110, 140);
-  const lines = [["문제", "마감 직전에 몰리는 서류 요청"], ["원인", "일정 공유가 늦고 기준이 지점마다 다름"], ["내가 · 우리 사무실", "월요일 아침 마감 일정 먼저 확인"], ["관리자·RP와 함께", "주 1회 10분 일정 맞추기"], ["본사에 요청", "지점 공통 업무 기준표"]];
+  const lines = [["문제", "마감 직전에 몰리는 서류 요청"], ["원인", "일정 공유가 늦고 기준이 지점마다 다름"], ["내가 · 우리 사무실", "월요일 아침 마감 일정 먼저 확인"], ["영업관리자·RP와 함께", "주 1회 10분 일정 맞추기"], ["본사에 요청", "지점 공통 업무 기준표"]];
   lines.forEach((l, k) => {
     g.fillStyle = "#9A5B00"; g.font = "700 30px sans-serif"; g.fillText(l[0], 110, 230 + k * 96);
     g.fillStyle = "#333"; g.font = "38px sans-serif"; g.fillText(l[1], 110, 274 + k * 96);
