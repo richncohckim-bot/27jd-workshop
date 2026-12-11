@@ -1339,7 +1339,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1650</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1643</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1702,16 +1702,16 @@ function buildExtras() {
   const OXQ = [
     { q: "오늘 함께한 주임단은<br>전국 14개 지역에서 왔다", ans: "O", src: "참석 명단", fact: "참석 명단 기준 14개 지역" },
     { q: "주임단의 평균 근속연수는<br>5년이 넘는다", ans: "X", src: "인사 데이터", fact: "평균 근속연수 4.35년" },
-    { q: "주임단 절반 이상은<br>“내 역할과 업무 범위가 분명하다”고 느낀다", ans: "X", src: "사전 설문 10번", fact: "그렇다(4~5점) 40% · 65명 중 26명" },
-    { q: "주임단이 꼽은 ‘함께 일할 때 어려운 점’<br>1위는 ‘촉박한 요청’이다", ans: "O", src: "사전 설문 7번", fact: "1위 촉박한 요청 · 65명 중 31명" },
     { q: "주임단 절반 이상은<br>초과근무 없이 정시에 퇴근한다", ans: "O", src: "사전 설문 5번", fact: "초과근무 ‘없음’ 55% · 65명 중 36명" },
-    { q: "주임단이 가장 필요하다고 꼽은 지원<br>1위는 ‘자기계발·교육비’다", ans: "X", src: "사전 설문 12번", fact: "1위는 식대·교통비(34명) · 자기계발·교육비는 4위" },
+    { q: "주임단이 꼽은 ‘함께 일할 때 어려운 점’<br>1위는 ‘촉박한 요청’이다", ans: "O", src: "사전 설문 7번", fact: "1위 촉박한 요청 · 65명 중 31명" },
+    { q: "주임단 절반 이상은<br>“내 역할과 업무 범위가 분명하다”고 느낀다", ans: "X", src: "사전 설문 10번", fact: "그렇다(4~5점) 40% · 65명 중 26명" },
+    { q: "주임단 절반 이상은 영업관리자·설계사와<br>서로 존중하며 소통한다고 느낀다", ans: "O", src: "사전 설문 6-6번", fact: "그렇다(4~5점) 60% · 65명 중 39명" },
     { q: "생성형 AI를 “써본 적 없다”고 답한<br>주임단이 가장 많다", ans: "X", src: "사전 설문 16번", fact: "1위는 ‘개인적으로만 사용’ 55% · 써본 적 없음 22%" },
-    { q: "주임단이 시간을 가장 많이 쓰는 업무<br>1위는 ‘신계약’이다", ans: "O", src: "사전 설문 3번", fact: "1위 신계약 · 65명 중 59명" },
+    { q: "주임단 절반 이상은<br>연차를 필요할 때 쓸 수 있다고 느낀다", ans: "X", src: "사전 설문 11-5번", fact: "그렇다(4~5점) 49% · 65명 중 32명" },
     { q: "주임단 절반 이상은 설계사 30명 이상인<br>사무실에서 일한다", ans: "O", src: "사전 설문 2번", fact: "30명 이상 사무실 77% · 65명 중 50명" },
     /* 연장 3문제: 9번 뒤에도 3명 이상 남았을 때 */
-    { q: "주임단 절반 이상은 영업관리자·설계사와<br>서로 존중하며 소통한다고 느낀다", ans: "O", src: "사전 설문 6-6번", fact: "그렇다(4~5점) 60% · 65명 중 39명", ext: 1 },
-    { q: "‘업무 요청이 충분한 시간 여유를 두고 온다’에<br>그렇다고 답한 주임단은 30%가 넘는다", ans: "X", src: "사전 설문 6-5번", fact: "그렇다(4~5점) 18% · 65명 중 12명", ext: 1 },
+    { q: "주임단이 가장 필요하다고 꼽은 지원<br>1위는 ‘자기계발·교육비’다", ans: "X", src: "사전 설문 12번", fact: "1위는 식대·교통비 · 65명 중 34명", ext: 1 },
+    { q: "주임단이 가장 필요하다고 꼽은 지원<br>2위는 ‘휴가·휴식 지원’이다", ans: "O", src: "사전 설문 12번", fact: "2위 휴가·휴식 지원 25명 · 3위 대체 인력 지원 24명", ext: 1 },
     { q: "범위를 벗어난 요청(개인 용무·서류 대필 등)을<br>‘거의 없다’고 답한 주임단이 가장 많다", ans: "O", src: "사전 설문 3-2번", fact: "거의 없음 25명(38%) · 거의 매일 8명", ext: 1 },
     /* 숫자 맞히기: 연장 뒤에도 남았거나, 한꺼번에 떨어져 1명만 남았을 때 */
     { q: "오늘 워크숍에 참석한 주임단은<br>모두 몇 명일까요?", ans: "", src: "참석 명단", fact: "77명 · 가장 가까운 숫자를 말한 분이 이깁니다", num: 1 }
@@ -1826,7 +1826,7 @@ function buildExtras() {
     + (o.num ? '<div class="nhint" style="position:absolute;left:110px;top:610px;font-size:40px;color:#6B6862;line-height:1.6">남은 분이 한 분씩 숫자를 말해 주세요<br><b style="color:#1E1E1C">가장 가까운 분</b>이 선물을 받습니다</div>'
       : '<div class="nhint" style="position:absolute;left:830px;top:610px;font-size:34px;color:#6B6862;line-height:1.6">맞다고 생각하면 <b style="color:#FFA500">O</b> — 손을 머리 위로 동그랗게<br>아니라고 생각하면 <b>X</b> — 팔을 가슴 앞에 엇갈리게</div>')
     + '<div class="nans" style="display:none;position:absolute;left:' + (o.num ? 110 : 830) + 'px;right:110px;top:570px;background:#fff;border-radius:18px;padding:32px 40px;border-left:10px solid #FFA500"><div style="font-size:28px;color:#C77700;font-weight:800">' + (o.num ? "정답" : "정답 " + o.ans) + ' · ' + o.src + '</div><div style="font-size:42px;font-weight:800;margin-top:12px;line-height:1.4">' + o.fact + '</div></div>'
-    + '<div style="position:absolute;right:110px;bottom:56px;display:flex;gap:16px">' + (o.num ? "" : '<button class="nbtn" data-go="n-ox' + OXQ.length + '">숫자 맞히기</button>') + '<button class="nbtn p" data-go="' + go[0] + '">' + go[1] + '</button></div>'
+    + '<div style="position:absolute;right:110px;bottom:56px;display:flex;gap:16px">' + (o.num || n === OXN + OXE ? "" : '<button class="nbtn" data-go="n-ox' + OXQ.length + '">숫자 맞히기</button>') + '<button class="nbtn p" data-go="' + go[0] + '">' + go[1] + '</button></div>'
     + '<div style="position:absolute;left:110px;bottom:70px;font-size:22px;color:#6B6862">' + (o.num ? "클리커(→) 한 번: 정답 공개 · 한 번 더: 게임 끝" : "클리커(→) 한 번: 정답 공개 · 한 번 더: 다음 문제 · 지명으로 선물 받은 5명은 빠짐") + '</div></section>',
     { title: o.num ? "내가 잘 알G 숫자 맞히기" : o.ext ? "내가 잘 알G 연장 " + (n - OXN) : "내가 잘 알G " + n, section: "1일차 저녁", time: "1일차 19:30", notes: o.num ? "연장 뒤에도 3명 이상 남았거나, 한꺼번에 떨어져 1명만 남았을 때 쓰는 마지막 문제. 남은 분이 차례로 숫자를 말하고, 클리커로 정답(77명) 공개. 가장 가까운 분이 이깁니다(같으면 가위바위보). 한 번 더 →로 게임 끝." : OXRULE }];
   };
