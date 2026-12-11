@@ -51,7 +51,7 @@ body{font-family:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun 
 .photos .ph{flex:1;background:#E9E6DF;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;cursor:zoom-in}
 .photos .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .photos.rest{flex-wrap:wrap;justify-content:center;align-content:stretch;gap:24px}
-.photos.rest .rc{flex:0 0 calc((100% - 48px)/3);height:calc((100% - 24px)/2);display:flex;flex-direction:column;gap:8px;min-height:0}
+.photos.rest .rc{flex:0 0 calc((100% - (var(--cols,3) - 1)*24px)/var(--cols,3));height:calc((100% - 24px)/2);display:flex;flex-direction:column;gap:8px;min-height:0}
 .photos.rest.one .rc{height:100%}
 .photos.rest .rc .ph{flex:1;min-height:0}
 .photos.rest .rc b{font-size:28px;font-weight:700}
@@ -1339,7 +1339,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1436</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1554</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2431,6 +2431,7 @@ async function renderRest(force) {
   }));
   if (S.team !== 0 || curId() !== "board-photos") return;
   box.classList.toggle("one", R.length <= 3);
+  box.style.setProperty("--cols", R.length > 6 ? Math.ceil(R.length / 2) : 3); /* 7개 조 → 4+3 두 줄 */
   box.innerHTML = R.map(t => { const it = (photoCache[t] || [])[0]; return '<div class="rc"><b>' + t + '조</b>' + (it ? '<div class="ph" data-t="' + t + '"><img src="' + it.data + '" alt="' + t + '조 결과물"></div>' : '<div class="ph no">사진 없음</div>') + "</div>"; }).join("");
   $$("#galPhotos .ph[data-t]").forEach(el => el.onclick = () => { $("#zoomImg").src = photoCache[el.dataset.t][0].data; $("#zoom").classList.add("on"); });
 }
