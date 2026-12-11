@@ -1339,7 +1339,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1834</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1836</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2083,7 +2083,7 @@ const AMB = { seat: "entry", day2wait: "entry", "n-seat": "dinner", "n-bg": "din
 /* 식사곡(dinner-bgm.mp3, 약 21분): 40·45·57P에서 재생, 다른 장으로 가면 서서히 멈추고 돌아오면 멈춘 곳부터 이어서 */
 const DIN = { on: false, vol: .15, raf: 0 };
 function dinFade(to, ms, done) { const el = $("#dinAu"); if (!el) return; cancelAnimationFrame(DIN.raf); const from = el.volume, t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) DIN.raf = requestAnimationFrame(step); else if (done) done(); }; DIN.raf = requestAnimationFrame(step); }
-function dinnerSet(want) { const el = $("#dinAu"); if (!el) return; const ok = want && !!sndReady(); if (ok === DIN.on) return; DIN.on = ok; if (ok) { el.volume = 0; el.play().then(() => dinFade(DIN.vol, 2000)).catch(() => { DIN.on = false; }); } else dinFade(0, 1500, () => { if (!DIN.on) el.pause(); }); }
+function dinnerSet(want) { const el = $("#dinAu"); if (!el) return; const ok = want && !!sndReady(); if (ok === DIN.on) return; DIN.on = ok; if (ok) { if (!el.paused) { dinFade(DIN.vol, 2000); return; } el.volume = 0; el.play().then(() => dinFade(DIN.vol, 2000)).catch(() => { DIN.on = false; }); } else dinFade(0, 1500, () => { if (!DIN.on) el.pause(); }); }
 function brkTick() {
   document.querySelectorAll("[data-now]").forEach(el => { const t = new Date(), v = pad2(t.getHours()) + ":" + pad2(t.getMinutes()); if (el.textContent !== v) el.textContent = v; });
   document.querySelectorAll(".sl.brkslide").forEach(sl => {
