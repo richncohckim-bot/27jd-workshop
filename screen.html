@@ -1339,7 +1339,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1658</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1211-1702</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1842,7 +1842,7 @@ function buildExtras() {
   NSL.push(["n-again", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
     + '<div style="position:absolute;left:150px;top:170px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:110px;font-weight:900;margin-top:30px;line-height:1.25;letter-spacing:-2px">잘 알<span style="color:#FFA500">G</span> 됐으니,<br>이제 <span style="color:#FFA500">더 잘 알아가요</span></div></div>'
     + '<div style="position:absolute;left:150px;right:120px;top:590px;border-top:2px solid #3A3834;padding-top:34px"><div style="font-size:30px;font-weight:800;color:#FFA500;margin-bottom:22px">우리 테이블 이야깃거리</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">'
-    + [["01", "오늘 퀴즈에서<br>가장 의외였던 답은?"], ["02", "본사가 “이건 꼭<br>알아줬으면” 하는 것 하나"], ["03", "주임단이 “이건 꼭<br>알아줬으면” 하는 것 하나"]].map(c => '<div style="background:#2A2926;border-radius:18px;padding:28px 32px;font-size:36px;font-weight:700;line-height:1.4"><b style="color:#FFA500;font-size:30px;display:block;margin-bottom:8px">' + c[0] + '</b>' + c[1] + '</div>').join("") + '</div></div>'
+    + [["01", "오늘 퀴즈에서<br>가장 의외였던 답은?"], ["02", "본사가<br>“이건 꼭 알아줬으면” 하는 것"], ["03", "주임단이<br>“이건 꼭 알아줬으면” 하는 것"]].map(c => '<div style="background:#2A2926;border-radius:18px;padding:28px 32px;font-size:36px;font-weight:700;line-height:1.4;white-space:nowrap"><b style="color:#FFA500;font-size:30px;display:block;margin-bottom:8px">' + c[0] + '</b>' + c[1] + '</div>').join("") + '</div></div>'
     + '<div style="position:absolute;left:150px;bottom:80px;font-size:26px;color:#8A867E">♪ 겨울·새해 연주곡 · 20:00까지</div>'
     + '<button class="nbtn" data-go="n-night" style="position:absolute;right:120px;bottom:70px;background:transparent;color:#8A867E;border-color:#4A4844;font-size:22px;padding:10px 22px">마무리 ›</button></section>',
     { title: "잘 알G 됐으니, 이제 더 잘 알아가요", section: "1일차 저녁", time: "1일차 19:40 ~ 20:00", notes: "퀴즈 뒤 다시 식사·대화로 돌아가는 장. 멘트(안): 퀴즈로 주임단을 조금 알게 되셨죠? 이제는 옆자리 분께 직접 물어볼 차례입니다. 테이블마다 화면의 이야깃거리 2번·3번을 서로 나눠 보세요. 8시까지 편하게 이야기 나눠 주세요. 배경음악이 다시 흐릅니다. 20:00 마무리는 오른쪽 아래 ‘마무리 ›’ 또는 클리커(→)." }]);
