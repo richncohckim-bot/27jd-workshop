@@ -1317,7 +1317,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1212-1635</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1212-1643</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1580,7 +1580,7 @@ function workSlide(beforeId, id, o) {
   const sl = document.querySelector('.sl[data-id="' + id + '"]'); if (sl) sl.classList.add("brkslide");
 }
 function buildExtras() {
-  breakSlide("cover", "break1", "1일차", "14:30", "14:50", "업무개선 워크숍 · 사전 설문 결과 공유", "세션 도입");
+  breakSlide("cover", "break1", "1일차", "14:30", "14:50", "설문 결과 공유 · 업무개선 워크숍", "세션 도입");
   breakSlide("break1", "lunch1", "1일차", "11:30", "13:00", "굿리치 Value CODE", "1일차 오전 · 과정 안내", { eb: "점심", head: "점심시간", sub: "식사 맛있게 하시고, 가볍게 산책을 다녀오셔도 좋습니다", walk: [["남대문 시장", "5min"], ["남산 백범광장", "10min"], ["신세계백화점", "10min"]] });
   workSlide("solve", "define-work", { noteHtml: '<b>해결책은 아직 말하지 않습니다</b> · 떠오르면 문제 정의서의 아이디어 주차장에 메모해 두세요', eb: "④ 문제 정의 · 조별 토의", from: "15:15", to: "15:40", head: "질문 카드로 우리 조 문제를 찾아 주세요",
     stepsLabel: "정의 순서", steps: ["문제 찾기 10분", "사례로 구체화 5분", "원인 찾기 10분"],
