@@ -1317,7 +1317,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1215-1702</span>
+  <span class="pos" id="pos"></span><span style="color:#77736b;font-size:12px;padding:0 6px">v1215-1706</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2602,12 +2602,12 @@ function renderSummary() {
   });
 }
 
-/* ---------- 화면 톤 (S 키: 현재 → B-1 → B-1.5 → B-2) — LED 눈부심 대응 ---------- */
+/* ---------- 화면 톤 (L 키: 현재 → 1 → 2 → 3) — LED 눈부심 대응 ---------- */
 const TONES = [
   { n: "현재" },
-  { n: "B-1",   bg: "#ECE8E0", card: "#F6F3EE", line: "#B8B2A6", fill: "#DCD7CD" },
-  { n: "B-1.5", bg: "#E7E3DA", card: "#F3F0EA", line: "#B3AC9F", fill: "#D6D1C6" },
-  { n: "B-2",   bg: "#E2DED5", card: "#EFECE6", line: "#ADA697", fill: "#D0CABE" }
+  { n: "1", bg: "#ECE8E0", card: "#F6F3EE", line: "#B8B2A6", fill: "#DCD7CD" },
+  { n: "2", bg: "#E7E3DA", card: "#F3F0EA", line: "#B3AC9F", fill: "#D6D1C6" },
+  { n: "3", bg: "#E2DED5", card: "#EFECE6", line: "#ADA697", fill: "#D0CABE" }
 ];
 const TONE_TXT = { "90,90,85": "#45443F", "107,104,98": "#55524C", "138,135,128": "#625F59", "138,134,126": "#625F59", "143,139,131": "#625F59", "163,158,148": "#6B6862", "119,115,107": "#55524C", "182,178,170": "#8A8780", "207,203,194": "#8F8B83" };
 const TONE_BG = { "247,246,243": "bg", "239,237,231": "bg", "253,252,250": "card", "255,255,255": "card", "236,233,226": "fill", "227,224,216": "fill" };
@@ -2681,7 +2681,7 @@ addEventListener("keydown", e => {
   else if (k === "b" || k === "B" || k === ".") $("#black").classList.toggle("on");
   else if (k === "p" || k === "P") openPresenter();
   else if ((k === "s" || k === "S") && MODE_SIM) $("#simp").classList.toggle("on");
-  else if (k === "s" || k === "S") toneSwitch();
+  else if (k === "l" || k === "L") toneSwitch();
   else if (k === "r" || k === "R") { refreshStatus(); if (curId() === "board-photos") renderTeam(true); if (curId() === "board-wall" || curId() === "board-summary") { wallKey = ""; refreshPledges(); } }
   else if (k === "Escape") { $("#zoom").classList.remove("on"); closeSpot(); toggleGrid(false); $("#notes").classList.remove("on"); }
 });
