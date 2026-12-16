@@ -1323,7 +1323,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1216-0902</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1216-0946</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2625,9 +2625,9 @@ function renderSummary() {
 /* ---------- 화면 톤 (L 키: 현재 → 1 → 2 → 3) — LED 눈부심 대응 ---------- */
 const TONES = [
   { n: "현재" },
-  { n: "1", bg: "#ECE8E0", card: "#F6F3EE", line: "#B8B2A6", fill: "#DCD7CD" },
-  { n: "2", bg: "#E7E3DA", card: "#F3F0EA", line: "#B3AC9F", fill: "#D6D1C6" },
-  { n: "3", bg: "#E2DED5", card: "#EFECE6", line: "#ADA697", fill: "#D0CABE" }
+  { n: "3", bg: "#E2DED5", card: "#EFECE6", line: "#ADA697", fill: "#D0CABE", tx: 0 },
+  { n: "6", bg: "#D3CFC6", card: "#E5E2DC", line: "#9D9687", fill: "#BEB8AC", tx: 14 },
+  { n: "9", bg: "#C4C0B7", card: "#DBD8D2", line: "#8D8677", fill: "#ACA69A", tx: 28 }
 ];
 const TONE_TXT = { "90,90,85": "#45443F", "107,104,98": "#55524C", "138,135,128": "#625F59", "138,134,126": "#625F59", "143,139,131": "#625F59", "163,158,148": "#6B6862", "119,115,107": "#55524C", "182,178,170": "#8A8780", "207,203,194": "#8F8B83" };
 const TONE_BG = { "247,246,243": "bg", "239,237,231": "bg", "253,252,250": "card", "255,255,255": "card", "236,233,226": "fill", "227,224,216": "fill" };
@@ -2663,7 +2663,7 @@ function toneApply(root) {
         if (Math.max(r, g, bl) - Math.min(r, g, bl) < 25 && Math.min(r, g, bl) > 195) toneSet(el, "background-color", "rgb(" + [r, g, bl].map(v => Math.max(0, v - d)).join(",") + ")");
       }
     }
-    const c = TONE_TXT[rgbKey(cs.color)]; if (c) toneSet(el, "color", c);
+    const c = TONE_TXT[rgbKey(cs.color)]; if (c) { const x = t.tx || 0, v = [1, 3, 5].map(i => Math.max(0, parseInt(c.slice(i, i + 2), 16) - x)); toneSet(el, "color", "rgb(" + v.join(",") + ")"); }
     ["Top", "Right", "Bottom", "Left"].forEach(s => {
       const w = parseFloat(cs["border" + s + "Width"]);
       if (w > 0 && TONE_LINE[rgbKey(cs["border" + s + "Color"])]) { toneSet(el, "border-" + s.toLowerCase() + "-color", t.line); if (w < 3) toneSet(el, "border-" + s.toLowerCase() + "-width", "3px"); }
