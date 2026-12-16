@@ -379,6 +379,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 #bingo-ask .ba-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,300px);border:6px solid #1E1E1C;background:#fff;margin-top:40px}
 #bingo-ask .ba-c{border:2px solid #1E1E1C;position:relative;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:30px 18px 18px;text-align:center}
 #bingo-ask .ba-t{font-style:normal;font-size:20px;color:#6B6862}
+body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 #bingo-ask .ba-t span{color:#E08A00;font-weight:700}
 #bingo-ask .ba-c b{position:absolute;left:16px;top:10px;font-size:30px;font-weight:900;color:#FFA500}
 #bingo-ask .ba-c p{white-space:nowrap;font-size:26px;font-weight:700;line-height:1.45}
@@ -1323,7 +1324,7 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1216-0951</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1216-1006</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2175,6 +2176,7 @@ function show(i, quiet) {
   if (!quiet) broadcast();
   if (MODE_SIM && !quiet && prevI !== i) simOnEnter(id);
   if (toneI) setTimeout(() => toneApply(slides[i]), 0);
+  if (bigOn) setTimeout(() => bigApply(slides[i]), 0);
 }
 /* 본편은 마무리 장(thanks)까지, 그 뒤는 OX 연장 장 */
 const mainN = () => { const k = DECK.findIndex(d => d.id === "thanks"); return k < 0 ? DECK.length : k + 1; };
@@ -2687,6 +2689,34 @@ function toneSwitch(n, quiet) {
 }
 addEventListener("storage", e => { if (e.key === "rpws-tone") { const n = parseInt(e.newValue || "0", 10) || 0; if (n !== toneI) toneSwitch(n, true); } });
 if (toneI) setTimeout(() => toneSwitch(toneI, true), 300);
+/* 큰 글씨(T): 작은 글씨(18~23px)만 키움. 이름 찾는 장(좌석·객실·저녁 자리)과 44P 조별 지명은 제외. 상태는 창끼리 공유 */
+const BIG_SKIP = new Set(["seat", "n-rooms", "n-seat", "n-draft"]);
+const BIG_MAP = { 18: 24, 19: 24, 20: 24, 21: 24, 22: 24, 23: 26 };
+const BIG_ID = { opening: { 22: 28 }, "bingo-ask": { 22: 26 }, leader: { 22: 26 } };
+let bigOn = false; try { bigOn = localStorage.getItem("rpws-big") === "on"; } catch (e) {}
+function bigReset() { document.querySelectorAll("[data-bfs]").forEach(el => { const [v, pr] = el.dataset.bfs.split("|"); el.style.removeProperty("font-size"); if (v) el.style.setProperty("font-size", v, pr || ""); delete el.dataset.bfs; }); }
+function bigApply(root) {
+  if (!bigOn) return;
+  (root ? [root] : slides).forEach(sl => {
+    const id = sl.dataset.id; if (BIG_SKIP.has(id)) return;
+    const m = Object.assign({}, BIG_MAP, BIG_ID[id] || {});
+    sl.querySelectorAll("section *, .board *").forEach(el => {
+      if ("bfs" in el.dataset || el.closest("aside")) return;
+      if (![...el.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return;
+      const f = Math.round(parseFloat(getComputedStyle(el).fontSize)), to = m[f]; if (!to) return;
+      el.dataset.bfs = el.style.getPropertyValue("font-size") + "|" + el.style.getPropertyPriority("font-size");
+      el.style.setProperty("font-size", to + "px", "important");
+    });
+  });
+}
+function bigToggle(v, quiet) {
+  bigOn = v == null ? !bigOn : v;
+  try { localStorage.setItem("rpws-big", bigOn ? "on" : "off"); } catch (e) {}
+  document.body.classList.toggle("big", bigOn); bigReset(); bigApply();
+  if (!quiet) { const j = $("#jump"); j.textContent = "큰 글씨 · " + (bigOn ? "켬" : "끔"); j.classList.add("on"); clearTimeout(toneTimer); toneTimer = setTimeout(() => j.classList.remove("on"), 1400); }
+}
+addEventListener("storage", e => { if (e.key === "rpws-big") { const v = e.newValue === "on"; if (v !== bigOn) bigToggle(v, true); } });
+if (bigOn) setTimeout(() => bigToggle(true, true), 350);
 
 /* ---------- 키보드 · 버튼 ---------- */
 let jumpBuf = "", jumpTimer = null;
@@ -2710,6 +2740,7 @@ addEventListener("keydown", e => {
   else if (k === "p" || k === "P") openPresenter();
   else if ((k === "s" || k === "S") && MODE_SIM) $("#simp").classList.toggle("on");
   else if (k === "l" || k === "L") toneSwitch();
+  else if (k === "t" || k === "T") bigToggle();
   else if (k === "r" || k === "R") { refreshStatus(); if (curId() === "board-photos") renderTeam(true); if (curId() === "board-wall" || curId() === "board-summary") { wallKey = ""; refreshPledges(); } }
   else if (k === "Escape") { $("#zoom").classList.remove("on"); closeSpot(); toggleGrid(false); $("#notes").classList.remove("on"); }
 });
