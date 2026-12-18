@@ -18,28 +18,6 @@ body{font-family:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun 
 .sl{position:absolute;inset:0;display:none}
 .sl.on{display:block}
 .sl>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;line-height:1.3}
-/* 1일차(보코 LED 3072×768): 가운데 3:1(2304×768) 무대 · 아직 16:9인 장은 높이에 맞춰 가운데, 3:1로 다시 짠 장(.w31)은 꽉 채움 */
-body.wide .stage{width:3072px;height:768px;background:#000}
-body.wide .sl{left:384px;right:384px;overflow:hidden}
-body.wide .sl>section{width:3000px;height:1000px;transform:scale(.768);transform-origin:0 0;left:0}
-body.wide .sl>section.w31{transform:none;left:0;width:2304px;height:768px}
-
-/* 1일차 3:1 조별 토의 장: 질문 카드 가로, 남은 시간은 오른쪽 큰 칸 */
-.cs.w31.brk{padding:56px 96px 56px;justify-content:flex-start;gap:24px}
-.cs.w31 .vbar{height:768px}
-.cs.w31.brk h1{font-size:58px!important}
-.cs.w31.brk h1+p{font-size:28px!important;margin-top:8px!important}
-.cs.w31.brk .wk,.cs.w31.brk .brkrow{margin-right:452px}
-.cs.w31.brk .wk{flex:1}
-.cs.w31.brk .wk>div{padding:24px 30px}
-.cs.w31.brk .wk p{font-size:30px}
-.cs.w31.brk .brkrow>div:first-child{padding:18px 30px;gap:4px}
-.cs.w31.brk .brkrow .wksteps{font-size:28px}
-.cs.w31.brk .wknote,.cs.w31.brk .brkrow p.wknote{font-size:22px;margin-top:4px}
-.cs.w31.brk .cd{position:absolute;right:96px;top:150px;bottom:56px;width:420px;align-items:center;justify-content:center;gap:16px}
-.cs.w31.brk .cd b{font-size:120px}
-.cs.w31.brk .cd .brkin{font-size:96px}
-.cs.w31.brk .cd .ba-bar{width:300px}
 .sl section *{box-sizing:border-box}
 .sl section p,.sl section h1,.sl section h2,.sl section h3{margin:0}
 .sl section ul,.sl section ol{margin:0;padding-left:1.2em}
@@ -284,7 +262,6 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 #opening .op-logo{width:300px;height:52px;object-fit:contain;object-position:center;display:block}
 #opening .op-wall span{position:absolute;transform:translate(-50%,-50%);font-size:34px;font-weight:700;color:rgba(247,246,243,.22);white-space:nowrap}
 #opening .op-wall span.h{color:#FFA500}
-#opening .op-names span.h{color:#FFA500;font-weight:700}
 /* 3장 · 14개 지역 77명 */
 #region .rg .b{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:18px;height:52px;font-size:28px;font-weight:700}
 #region .rg .b i{display:block;height:26px;background:#FFA500;border-radius:4px}#region .rg .b b{text-align:right;font-weight:900}#region .rg .b span{color:#5A5A55}
@@ -496,12 +473,14 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 </section>
 </div>
 <div class="sl " data-id="opening">
-<section id="opening" class="w31" style="background:#1E1E1C;color:#F7F6F3;display:grid;grid-template-columns:860px 1fr;">
-<div style="padding:72px 0 72px 96px;display:flex;flex-direction:column;justify-content:center;gap:24px;border-right:2px solid #FFA500">
-<img src="logo.svg" alt="GoodRich" style="width:240px;height:42px;object-fit:contain;object-position:left"><div style="font-size:24px;font-weight:700;color:#FFA500;letter-spacing:1px">2027 RP 주임단 워크숍</div>
-<div style="font-size:84px;font-weight:700;line-height:1.15">오늘, <span style="color:#FFA500">77명</span>이<br>함께합니다</div>
-<div style="font-size:26px;color:#C9C5BC;line-height:1.6">1일차 1/8(금) · 보코 연회장<br>2일차 1/9(토) · 본사 4층 교육장</div><div style="font-size:22px;color:#8A877F"><span style="color:#FFA500;font-weight:700">주황색 이름</span> · 오늘 함께하지 못한 동료 4명도 마음으로 함께합니다</div></div>
-<div style="padding:56px 72px;display:grid;grid-template-columns:repeat(9,1fr);align-content:center;row-gap:20px;font-size:26px;color:#8A877F;text-align:center" class="op-names"><span class="">박유경</span><span class="">전겸서</span><span class="">하보영</span><span class="">오윤숙</span><span class="">나여림</span><span class="">박유리</span><span class="">최윤서</span><span class="h">조수진</span><span class="">김지미</span><span class="">임희진</span><span class="">정채은</span><span class="">곽민성</span><span class="">권수진</span><span class="">김미경</span><span class="">김삼숙</span><span class="">유민지</span><span class="">박주례</span><span class="">백보배</span><span class="">장경미</span><span class="">박진희</span><span class="">양재숙</span><span class="">이세현</span><span class="">이주희</span><span class="">조정숙</span><span class="">김경순</span><span class="">오혜정</span><span class="">주은정</span><span class="">김서연</span><span class="">이주연</span><span class="">이혜정</span><span class="h">김유리</span><span class="">조미애</span><span class="">조수인</span><span class="">최지수</span><span class="">최지나</span><span class="">신은경</span><span class="">박은혜</span><span class="">이현영</span><span class="">김민경</span><span class="">박해경</span><span class="">조대연</span><span class="">김나연</span><span class="">이수현</span><span class="">이수경</span><span class="">박은정</span><span class="">백지연</span><span class="">유지선</span><span class="">김선희</span><span class="">김은주</span><span class="">이미애</span><span class="">김나영</span><span class="">이주경</span><span class="h">권수정</span><span class="">남지은</span><span class="">안경희</span><span class="">김미영</span><span class="">정지영</span><span class="">정혜숙</span><span class="">김정연</span><span class="">김은진</span><span class="">이현정</span><span class="">고승현</span><span class="">정현아</span><span class="">김혜선</span><span class="">조미정</span><span class="">박채원</span><span class="">박희주</span><span class="">유지숙</span><span class="">홍고운</span><span class="">김하은</span><span class="h">이상희</span><span class="">임옥현</span><span class="">김은영</span><span class="">최서연</span><span class="">김영미</span><span class="">김지혜</span><span class="">김해숙</span><span class="">김민지</span><span class="">이명진</span><span class="">김수연</span><span class="">박유빈</span></div>
+<section id="opening" style="background:#1E1E1C;color:#F7F6F3">
+<div class="op-wall"><span style="left:74px;top:60px">박유경</span><span style="left:222px;top:60px">전겸서</span><span style="left:369px;top:60px">하보영</span><span style="left:517px;top:60px">오윤숙</span><span style="left:665px;top:60px">나여림</span><span style="left:812px;top:60px">박유리</span><span style="left:960px;top:60px">최윤서</span><span style="left:1108px;top:60px">김지미</span><span style="left:517px;top:1020px">임희진</span><span style="left:1551px;top:660px">정채은</span><span style="left:1551px;top:60px">곽민성</span><span style="left:1698px;top:60px">권수진</span><span style="left:1846px;top:60px">김미경</span><span style="left:74px;top:180px">김삼숙</span><span style="left:222px;top:180px">유민지</span><span style="left:369px;top:180px">박주례</span><span style="left:517px;top:180px">백보배</span><span style="left:665px;top:180px">장경미</span><span style="left:812px;top:180px">박진희</span><span style="left:960px;top:180px">양재숙</span><span style="left:1108px;top:180px">이세현</span><span style="left:1255px;top:180px">이주희</span><span style="left:1403px;top:180px">조정숙</span><span style="left:1551px;top:180px">김경순</span><span style="left:1698px;top:180px">오혜정</span><span style="left:1846px;top:180px">주은정</span><span style="left:74px;top:300px">김서연</span><span style="left:369px;top:300px">이주연</span><span style="left:1551px;top:300px">이혜정</span><span style="left:1698px;top:300px">조미애</span><span style="left:1846px;top:300px">조수인</span><span style="left:74px;top:420px">최지수</span><span style="left:222px;top:420px">최지나</span><span style="left:369px;top:420px">신은경</span><span style="left:1551px;top:420px">박은혜</span><span style="left:1698px;top:420px">이현영</span><span style="left:74px;top:540px">김민경</span><span style="left:222px;top:540px">박해경</span><span style="left:369px;top:540px">조대연</span><span style="left:1551px;top:540px">김나연</span><span style="left:1698px;top:540px">이수현</span><span style="left:1846px;top:540px">이수경</span><span style="left:74px;top:660px">박은정</span><span style="left:222px;top:660px">백지연</span><span style="left:1846px;top:420px">유지선</span><span style="left:1698px;top:660px">김선희</span><span style="left:1846px;top:660px">김은주</span><span style="left:222px;top:780px">이미애</span><span style="left:369px;top:780px">김나영</span><span style="left:1551px;top:780px">이주경</span><span style="left:1698px;top:780px">남지은</span><span style="left:1846px;top:780px">안경희</span><span style="left:74px;top:900px">김미영</span><span style="left:222px;top:900px">정지영</span><span style="left:369px;top:900px">정혜숙</span><span style="left:517px;top:900px">김정연</span><span style="left:665px;top:900px">김은진</span><span style="left:812px;top:900px">이현정</span><span style="left:960px;top:900px">고승현</span><span style="left:1108px;top:900px">정현아</span><span style="left:1255px;top:900px">김혜선</span><span style="left:1403px;top:900px">조미정</span><span style="left:1551px;top:900px">박채원</span><span style="left:369px;top:660px">박희주</span><span style="left:1846px;top:900px">유지숙</span><span style="left:74px;top:1020px">홍고운</span><span style="left:222px;top:1020px">김하은</span><span style="left:369px;top:1020px">임옥현</span><span style="left:1255px;top:60px">김은영</span><span style="left:665px;top:1020px">최서연</span><span style="left:812px;top:1020px">김영미</span><span style="left:960px;top:1020px">김지혜</span><span style="left:1108px;top:1020px">김해숙</span><span style="left:1255px;top:1020px">김민지</span><span style="left:1403px;top:1020px">이명진</span><span style="left:1551px;top:1020px">김수연</span><span style="left:1698px;top:1020px">박유빈</span><span style="left:1846px;top:1020px">굿리치</span><span style="left:222px;top:300px" class=h>조수진</span><span style="left:74px;top:780px" class=h>김유리</span><span style="left:1698px;top:900px" class=h>권수정</span><span style="left:1403px;top:60px" class=h>이상희</span></div>
+<div style="position:absolute;left:470px;right:470px;top:50%;transform:translateY(-50%);background:rgba(30,30,28,.92);border:2px solid #FFA500;border-radius:26px;padding:46px 40px;text-align:center;box-sizing:border-box" id="op-card">
+<img class="op-logo" src="logo.svg" style="object-position:center;margin:0 auto;width:307px;height:53px">
+<p style="font-size:35px;font-weight:700;color:#FFA500;margin-top:32px">2027 RP 주임단 워크숍</p>
+<h1 style="font-size:110px;font-weight:900;letter-spacing:-3px;line-height:1.12;margin-top:16px">오늘, <span class="o">77명</span>이<br>함께합니다</h1>
+<div style="display:flex;justify-content:center;gap:29px;margin-top:30px;font-size:27.5px;color:#C9C5BC;white-space:nowrap"><p><b style="color:#F7F6F3">1일차</b> 1/8(금) · 보코 연회장</p><p style="color:#5A5A55">|</p><p><b style="color:#F7F6F3">2일차</b> 1/9(토) · 본사 4층 교육장</p></div>
+<p style="margin-top:20px;font-size:22px;color:#8A8780"><span style="color:#FFA500;font-weight:700">주황색 이름</span> · 오늘 함께하지 못한 동료 4명도 마음으로 함께합니다</p></div>
 </section>
 </div>
 <div class="sl " data-id="region">
@@ -591,10 +570,11 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <div></div>
 </section>
 </div>
-<div class="sl " data-id="plan"><section id="plan" class="w31" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:72px 96px 64px;display:flex;flex-direction:column;gap:40px">
-<div><div style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">워크숍 목표</div><div style="font-size:64px;font-weight:700;margin-top:10px">그래서 이틀 동안, 우리가 할 세 가지</div></div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;flex:1"><div style="background:#FDFCFA;border:1px solid #E4E1DA;border-top:6px solid #FFA500;border-radius:18px;padding:40px 44px;display:flex;flex-direction:column;gap:18px"><div style="font-size:44px;font-weight:700;color:#9A5B00">01</div><div style="font-size:44px;font-weight:700">지역을 넘어 연결됩니다</div><div style="font-size:30px;line-height:1.45;color:#45443F">14개 지역 주임단, 본사 임직원과 서로의 얼굴과 이야기를 나눕니다</div></div><div style="background:#FDFCFA;border:1px solid #E4E1DA;border-top:6px solid #FFA500;border-radius:18px;padding:40px 44px;display:flex;flex-direction:column;gap:18px"><div style="font-size:44px;font-weight:700;color:#9A5B00">02</div><div style="font-size:44px;font-weight:700">함께 찾고, 바꿉니다</div><div style="font-size:30px;line-height:1.45;color:#45443F">현장의 문제를 함께 꺼내고 바꿀 방법을 직접 찾습니다</div></div><div style="background:#FDFCFA;border:1px solid #E4E1DA;border-top:6px solid #FFA500;border-radius:18px;padding:40px 44px;display:flex;flex-direction:column;gap:18px"><div style="font-size:44px;font-weight:700;color:#9A5B00">03</div><div style="font-size:44px;font-weight:700">반복 업무를 덜어냅니다</div><div style="font-size:30px;line-height:1.45;color:#45443F">동료의 우수 사례와 AI 활용으로 월요일부터 쓸 방법을 가져갑니다</div></div></div>
-<div style="font-size:24px;color:#5A5A55">오늘 나온 의견이 어떻게 이어지는지는 <b style="color:#1E1E1C">2일차 마지막</b>에 말씀드리겠습니다.</div>
+<div class="sl " data-id="plan"><section id="plan" class="ot" style="background:#1E1E1C;color:#F7F6F3">
+<p class="ot-eb" style="color:#FFA500">워크숍 목표</p>
+<h1 class="ot-h">그래서 이틀 동안, <span>우리가 할 세 가지</span></h1>
+<div class="wy-g"><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">01</b><h3 style="font-size:40px;margin-top:10px">지역을 넘어 연결됩니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">14개 지역 주임단, 본사 임직원과<br>서로의 얼굴과 이야기를 나눕니다</p></div><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">02</b><h3 style="font-size:40px;margin-top:10px">함께 찾고, 바꿉니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">현장의 문제를 함께 꺼내고<br>바꿀 방법을 직접 찾습니다</p></div><div class="wy-c" style="min-height:250px"><b style="font-size:30px;color:#FFA500">03</b><h3 style="font-size:40px;margin-top:10px">반복 업무를 덜어냅니다</h3><p style="font-size:25px;color:#C9C5BC;margin-top:14px;line-height:1.6">동료의 우수 사례와 AI 활용으로<br>월요일부터 쓸 방법을 가져갑니다</p></div></div>
+<p class="wy-ft">오늘 나온 의견이 어떻게 이어지는지는 <b style="color:#F7F6F3">2일차 마지막</b>에 말씀드리겠습니다.</p>
 </section></div>
 <div class="sl " data-id="cover">
 <section id="cover" data-transition="fade" style="background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
@@ -738,13 +718,37 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 </section>
 </div>
 <div class="sl " data-id="perception">
-<section id="perception" class="w31" data-section="주임단과 영업관리자가 서로를 보는 방식" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;display:grid;grid-template-columns:700px 1fr;">
-<div style="padding:72px 48px 64px 96px;display:flex;flex-direction:column;gap:28px;border-right:1px solid #E4E1DA">
-<div style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로를 어떻게 느끼나</div><div style="font-size:56px;font-weight:700;line-height:1.2">가장 큰 차이는<br>요청의 시간 여유입니다</div>
-<div style="display:flex;gap:28px;font-size:26px"><span><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:#FFA500"></span> 주임단</span><span><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:#475569"></span> 영업관리자</span></div>
-<div style="margin-top:auto;font-size:24px;color:#5A5A55;line-height:1.5">주임단 설문 6번 vs 영업관리자 설문 5번<br>5점 척도 평균 · 차이 큰 순</div></div>
-<div style="padding:60px 48px 60px 40px;display:flex;flex-direction:column;justify-content:center;gap:6px"><div style="display:grid;grid-template-columns:430px 900px 110px;padding:0 16px;font-size:24px;color:#5A5A55"><div></div><div style="display:flex;justify-content:space-between"><span>1 전혀 아니다</span><span>3</span><span>매우 그렇다 5</span></div><div style="text-align:right">차이</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;background:#FBE9C8;border-radius:8px;padding:0 16px"><div style="font-size:30px;font-weight:700;">요청·처리의 시간 여유</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:337.5px;width:337.5px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:325.5px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:663.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:307.5px;top:0;width:60px;text-align:center;font-size:24px">2.5</div><div style="position:absolute;left:645.0px;top:0;width:60px;text-align:center;font-size:24px">4.0</div></div><div style="font-size:34px;font-weight:700;text-align:right">1.5</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;border-radius:8px;padding:0 16px"><div style="font-size:30px;">상대가 내 역할을 이해한다</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:495.00000000000006px;width:224.99999999999994px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:483.00000000000006px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:708.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:465.00000000000006px;top:0;width:60px;text-align:center;font-size:24px">3.2</div><div style="position:absolute;left:690.0px;top:0;width:60px;text-align:center;font-size:24px">4.2</div></div><div style="font-size:34px;font-weight:700;text-align:right">1.0</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;border-radius:8px;padding:0 16px"><div style="font-size:30px;">서류·정보가 충분하고 정확하다</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:495.00000000000006px;width:202.49999999999983px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:483.00000000000006px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:685.4999999999999px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:465.00000000000006px;top:0;width:60px;text-align:center;font-size:24px">3.2</div><div style="position:absolute;left:667.4999999999999px;top:0;width:60px;text-align:center;font-size:24px">4.1</div></div><div style="font-size:34px;font-weight:700;text-align:right">0.9</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;border-radius:8px;padding:0 16px"><div style="font-size:30px;">소통이 원활하다</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:585.0px;width:135.0px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:573.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:708.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:555.0px;top:0;width:60px;text-align:center;font-size:24px">3.6</div><div style="position:absolute;left:690.0px;top:0;width:60px;text-align:center;font-size:24px">4.2</div></div><div style="font-size:34px;font-weight:700;text-align:right">0.6</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;border-radius:8px;padding:0 16px"><div style="font-size:30px;">서로 존중하며 소통한다</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:607.5px;width:112.5px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:595.5px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:708.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:577.5px;top:0;width:60px;text-align:center;font-size:24px">3.7</div><div style="position:absolute;left:690.0px;top:0;width:60px;text-align:center;font-size:24px">4.2</div></div><div style="font-size:34px;font-weight:700;text-align:right">0.5</div></div><div style="display:grid;grid-template-columns:430px 900px 110px;align-items:center;height:72px;border-radius:8px;padding:0 16px"><div style="font-size:30px;">나는 상대의 업무를 이해한다</div><div style="position:relative;height:72px"><div style="position:absolute;left:0;right:0;top:44px;height:2px;background:#E4E1DA"></div><div style="position:absolute;left:675.0px;width:45.0px;top:42px;height:6px;background:#C9C5BC"></div><div style="position:absolute;left:663.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#FFA500"></div><div style="position:absolute;left:708.0px;top:33px;width:24px;height:24px;border-radius:50%;background:#475569"></div><div style="position:absolute;left:645.0px;top:0;width:60px;text-align:center;font-size:24px">4.0</div><div style="position:absolute;left:690.0px;top:0;width:60px;text-align:center;font-size:24px">4.2</div></div><div style="font-size:34px;font-weight:700;text-align:right">0.2</div></div></div>
+<section id="perception" data-section="주임단과 영업관리자가 서로를 보는 방식" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로를 어떻게 느끼나</p>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">가장 큰 차이는 요청의 시간 여유입니다</h2>
+</div>
+<div style="display:flex;align-items:center">
+<div style="width:600px;display:flex;gap:28px;align-items:center">
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#FFA500;border-radius:50%"></div><p style="font-size:24px;font-weight:600">주임단</p></div>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="font-size:24px;font-weight:600">영업관리자</p></div>
+</div>
+<div style="position:relative;width:920px;height:32px">
+<p style="position:absolute;left:0;top:0;width:200px;font-size:24px;color:#5A5A55">1 전혀 아니다</p>
+<p style="position:absolute;left:440px;top:0;width:80px;font-size:24px;color:#5A5A55;text-align:center">3</p>
+<p style="position:absolute;left:720px;top:0;width:200px;font-size:24px;color:#5A5A55;text-align:right">매우 그렇다 5</p>
+</div>
+<p style="width:144px;font-size:24px;color:#5A5A55;text-align:right">차이</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;background:#FBEBCB;border-radius:8px"><p style="width:600px;font-size:28px;font-weight:700">요청·처리의 시간 여유</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:354px;top:45px;width:340px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:342px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:682px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:322px;top:0;width:64px;font-size:24px;text-align:center">2.5</p><p style="position:absolute;left:662px;top:0;width:64px;font-size:24px;text-align:center">4.0</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">1.5</p></div>
+<div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">상대가 내 역할을 이해한다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:517px;top:45px;width:215px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:505px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:720px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:485px;top:0;width:64px;font-size:24px;text-align:center">3.2</p><p style="position:absolute;left:700px;top:0;width:64px;font-size:24px;text-align:center">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">1.0</p></div>
+<div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">서류·정보가 충분하고 정확하다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:513px;top:45px;width:190px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:501px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:691px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:481px;top:0;width:64px;font-size:24px;text-align:center">3.2</p><p style="position:absolute;left:671px;top:0;width:64px;font-size:24px;text-align:center">4.1</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.9</p></div>
+<div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">소통이 원활하다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:609px;top:45px;width:138px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:597px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:735px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:577px;top:0;width:64px;font-size:24px;text-align:center">3.6</p><p style="position:absolute;left:715px;top:0;width:64px;font-size:24px;text-align:center">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.6</p></div>
+<div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">서로 존중하며 소통한다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:626px;top:45px;width:111px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:614px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:725px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:594px;top:0;width:64px;font-size:24px;text-align:center">3.7</p><p style="position:absolute;left:705px;top:0;width:64px;font-size:24px;text-align:center">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.5</p></div>
+<div style="display:flex;align-items:center;"><p style="width:600px;font-size:28px;">나는 상대의 업무를 이해한다</p><div style="position:relative;width:920px;height:64px"><div style="position:absolute;left:0;top:47px;width:920px;height:2px;background:#DAD5CB"></div><div style="position:absolute;left:683px;top:45px;width:47px;height:6px;background:#CFC8BA"></div><div style="position:absolute;left:671px;top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:718px;top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:631px;top:0;width:64px;font-size:24px;text-align:right">4.0</p><p style="position:absolute;left:718px;top:0;width:64px;font-size:24px;text-align:left">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.2</p></div>
+</div>
+<p style="font-size:24px;color:#5A5A55">주임단 설문 6번 vs 영업관리자 설문 5번 · 5점 척도 평균 · 차이 큰 순</p>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
+<p></p>
+</div>
 <aside>같은 질문을 양쪽에 물은 결과. 점 사이 거리가 멀수록 서로 다르게 느낀다는 뜻입니다. 위의 세 항목이 조별 토의 주제 후보입니다.</aside>
+
 </section>
 </div>
 <div class="sl " data-id="understand">
@@ -1320,7 +1324,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1218-1346</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1218-1348</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1369,20 +1373,10 @@ const API_GET = q => MODE_SIM ? Sim.get(q) : apiGet(q);
 function fit() {
   const st = $("#stage");
   const W = PRESENTER ? innerWidth * 0.66 - 24 : innerWidth, H = PRESENTER ? innerHeight - 24 : innerHeight;
-  const SW = document.body.classList.contains("wide") ? 3072 : 1920, SH = SW === 3072 ? 768 : 1080;
-  const s = Math.min(W / SW, H / SH);
+  const s = Math.min(W / 1920, H / 1080);
   st.style.transform = "scale(" + s + ")";
-  st.style.left = (PRESENTER ? 12 : (innerWidth - SW * s) / 2) + "px";
-  st.style.top = (PRESENTER ? 12 : (innerHeight - SH * s) / 2) + "px";
-}
-/* 1일차는 3:1 무대(2일차 대기화면 앞까지), 2일차부터 16:9 */
-function isWide(i) { const k = DECK.findIndex(d => d.id === "day2wait"); return k > 0 && i < k; }
-function stageBg() {
-  slides.forEach(el => { if (el.style.background) el.style.background = ""; });
-  const sl = slides[S.i], el = sl && sl.querySelector("section");
-  if (!document.body.classList.contains("wide") || !el || el.classList.contains("w31")) return;
-  const c = getComputedStyle(el).backgroundColor;
-  if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") sl.style.background = c;
+  st.style.left = (PRESENTER ? 12 : (innerWidth - 1920 * s) / 2) + "px";
+  st.style.top = (PRESENTER ? 12 : (innerHeight - 1080 * s) / 2) + "px";
 }
 addEventListener("resize", fit); fit();
 
@@ -1591,12 +1585,11 @@ function workSlide(beforeId, id, o) {
     '',
     { title: o.title, section: "조별 토의와 발표", time: "1일차 " + o.from + " ~ " + o.to, brkDur: min * 60, brkDone: "시간 종료", kind: "work", notes: o.notes, wkMin: min, wkSteps: o.steps });
   const sl = document.querySelector('.sl[data-id="' + id + '"]'); if (sl) sl.classList.add("brkslide");
-  if (sl && o.w31) sl.querySelector("section").classList.add("w31");
 }
 function buildExtras() {
   breakSlide("cover", "break1", "1일차", "14:30", "14:50", "설문 결과 공유 · 업무개선 워크숍", "세션 도입");
   breakSlide("break1", "lunch1", "1일차", "11:30", "13:00", "굿리치 Value CODE", "1일차 오전 · 과정 안내", { eb: "점심", head: "점심시간", sub: "식사 맛있게 하시고, 가볍게 산책을 다녀오셔도 좋습니다", walk: [["남대문 시장", "5min"], ["남산 백범광장", "10min"], ["신세계백화점", "10min"]] });
-  workSlide("solve", "define-work", { w31: 1, noteHtml: '<b>해결책은 아직 말하지 않습니다</b> · 떠오르면 문제 정의서의 아이디어 주차장에 메모해 두세요', eb: "④ 문제 정의 · 조별 토의", from: "15:15", to: "15:40", head: "질문 카드로 우리 조 문제를 찾아 주세요",
+  workSlide("solve", "define-work", { noteHtml: '<b>해결책은 아직 말하지 않습니다</b> · 떠오르면 문제 정의서의 아이디어 주차장에 메모해 두세요', eb: "④ 문제 정의 · 조별 토의", from: "15:15", to: "15:40", head: "질문 카드로 우리 조 문제를 찾아 주세요",
     stepsLabel: "정의 순서", steps: ["문제 찾기 10분", "사례로 구체화 5분", "원인 찾기 10분"],
     title: "조별 토의 · 문제 정의", notes: "토의하는 동안 띄워 두는 장입니다. 앞 장의 토의 주제 세 가지가 그대로 보여 문제를 잊지 않고 토의할 수 있습니다. 설명이 끝나면 '남은 시간'을 눌러 남은 만큼(27·28P 설명 뒤 약 22:00)을 입력하고 Enter. 10분·15분 지점에서 다음 순서로 넘어가도록 안내하고, 1분 남으면 숫자가 주황색으로 바뀝니다." });
   workSlide("upload", "solve-work", { eb: "⑤-1 개선방향 도출 · 조별 토의", from: "15:40", to: "16:20", head: "정의한 문제에서 해결책을 찾아 주세요",
@@ -2158,7 +2151,6 @@ function show(i, quiet) {
   const prevI = S.i;
   S.i = i;
   slides.forEach((el, k) => el.classList.toggle("on", k === i));
-  if (document.body.classList.contains("wide") !== isWide(i)) { document.body.classList.toggle("wide", isWide(i)); fit(); }
   $("#pos").textContent = posTxt(i);
   history.replaceState(null, "", location.pathname + location.search + "#s=" + (i + 1));
   const id = curId();
@@ -2185,7 +2177,6 @@ function show(i, quiet) {
   if (MODE_SIM && !quiet && prevI !== i) simOnEnter(id);
   if (toneI) setTimeout(() => toneApply(slides[i]), 0);
   if (bigLv) setTimeout(() => { bigReset(); bigApply(slides[i]); }, 0);
-  setTimeout(stageBg, 10);
 }
 /* 본편은 마무리 장(thanks)까지, 그 뒤는 OX 연장 장 */
 const mainN = () => { const k = DECK.findIndex(d => d.id === "thanks"); return k < 0 ? DECK.length : k + 1; };
@@ -2701,7 +2692,7 @@ let toneTimer;
 function toneSwitch(n, quiet) {
   toneI = (n == null ? toneI + 1 : n) % TONES.length;
   try { localStorage.setItem("rpws-tone", String(toneI)); } catch (e) {}
-  toneReset(); toneApply(); setTimeout(stageBg, 10);
+  toneReset(); toneApply();
   if (TONES[toneI].orFill) document.documentElement.style.setProperty("--or", TONES[toneI].orFill); else document.documentElement.style.removeProperty("--or");
   if (!quiet) { const j = $("#jump"); j.textContent = "화면 톤 · " + TONES[toneI].n; j.classList.add("on"); clearTimeout(toneTimer); toneTimer = setTimeout(() => j.classList.remove("on"), 1400); }
 }
