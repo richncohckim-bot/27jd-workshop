@@ -1324,7 +1324,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1217-1746</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1218-1141</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2627,9 +2627,9 @@ function renderSummary() {
 /* ---------- 화면 톤 (L 키: 현재 → 1 → 2 → 3) — LED 눈부심 대응 ---------- */
 const TONES = [
   { n: "현재" },
+  { n: "3", bg: "#E2DED5", card: "#EFECE6", line: "#ADA697", fill: "#D0CABE", tx: 4, orFill: "#FBA300", orTxt: "#F69D00" },
   { n: "5", bg: "#D8D4CB", card: "#E8E5DF", line: "#A29B8C", fill: "#C4BEB2", tx: 9, orFill: "#F7A000", orTxt: "#EE9600" },
-  { n: "6", bg: "#D3CFC6", card: "#E5E2DC", line: "#9D9687", fill: "#BEB8AC", tx: 14, orFill: "#F29D00", orTxt: "#E68F00" },
-  { n: "7", bg: "#CECAC1", card: "#E2DFD9", line: "#989182", fill: "#B8B2A6", tx: 19, orFill: "#ED9900", orTxt: "#DD8800" }
+  { n: "6", bg: "#D3CFC6", card: "#E5E2DC", line: "#9D9687", fill: "#BEB8AC", tx: 14, orFill: "#F29D00", orTxt: "#E68F00" }
 ];
 const TONE_TXT = { "90,90,85": "#45443F", "107,104,98": "#55524C", "138,135,128": "#625F59", "138,134,126": "#625F59", "143,139,131": "#625F59", "163,158,148": "#6B6862", "119,115,107": "#55524C", "182,178,170": "#8A8780", "207,203,194": "#8F8B83" };
 const TONE_BG = { "247,246,243": "bg", "239,237,231": "bg", "253,252,250": "card", "255,255,255": "card", "236,233,226": "fill", "227,224,216": "fill" };
