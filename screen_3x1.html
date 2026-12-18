@@ -274,26 +274,28 @@ body.presenter .side{display:flex;flex-direction:column;gap:14px;position:fixed;
 
 
 /* 자리배치도: 이름을 누르면 내 자리 표시 */
-/* 고마운 점 · 바라는 점 (3:1, 2304×768): 제목 왼쪽, 표 오른쪽 (가로=주제, 세로=주임단/영업관리자) */
-#voices{display:flex;gap:40px;padding:40px 40px 32px}
-#voices .vc-left{flex:0 0 400px;display:flex;flex-direction:column;gap:20px}
-#voices .vc-eb{font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px}
-#voices h2{font-size:54px;font-weight:700;line-height:1.2;margin-top:10px}
-#voices .vc-cap{font-size:24px;color:#6B6A66;line-height:1.4;min-height:136px;margin-top:6px}
-#voices .vc-base{margin-top:auto;background:#E4E1DA;border-radius:12px;padding:14px 20px;display:flex;flex-direction:column;gap:4px}
-#voices .vc-base .b1{font-size:22px;font-weight:700;color:#5A5A55}#voices .vc-base .b2{font-size:27px;font-weight:700}#voices .vc-base .b3{font-size:22px;color:#5A5A55}
-#voices .vc-grid{flex:1;display:grid;grid-template-columns:250px 470px repeat(3,1fr);grid-template-rows:44px 1fr 56px 1fr;gap:12px 16px;min-width:0}
-#voices .vc-h{font-size:30px;font-weight:700;display:flex;align-items:center;gap:14px}#voices .vc-h i{width:40px;height:4px;background:#FFA500;display:block}
-#voices .vc-lab{font-size:28px;font-weight:700;line-height:1.35;align-self:center}
-#voices .vc-thx{display:flex;flex-direction:column;gap:8px;justify-content:center}
-#voices .vc-chip{border-radius:10px;padding:7px 14px;font-size:26px;font-weight:600;line-height:1.25}
-#voices .vc-q{border-radius:12px;padding:12px 16px;font-size:26px;line-height:1.35}
-#voices .vc-card{border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
-#voices .vc-card.vl{background:#EFE6D3}#voices .vc-card.vr{background:#DDE3E9}
-#voices .vc-card .vt{font-size:31px;font-weight:700;line-height:1.25}#voices .vc-card .vd{font-size:27px;color:#4A4944;line-height:1.35}
-#voices .vc-m{cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+/* 고마운 점 · 바라는 점 (3:1, 2304×768): 16:9와 같은 상하 구조, 크기·간격만 3:1에 맞춤. 여백 좌우 120 · 상하 48 */
+#voices{padding:40px 40px 32px;display:flex;flex-direction:column;gap:12px}
+#voices .vc-eb{font-size:22px;font-weight:700;color:#9A5B00;letter-spacing:1px;line-height:1.2}
+#voices h2{font-size:46px;font-weight:700;line-height:1.15;margin-top:4px}
+#voices .vc-grid{flex:1;display:grid;grid-template-columns:1fr 140px 1fr;column-gap:0;row-gap:7px;align-content:space-between;min-height:0}
+#voices .vc-grid>*{min-width:0}
+#voices .vc-h{font-size:26px;font-weight:700;line-height:1.2}
+#voices .vc-sec{grid-column:1 / span 3;display:flex;align-items:center;gap:16px}#voices .vc-sec i{width:40px;height:4px;background:#FFA500;display:block}#voices .vc-sec span{font-size:26px;font-weight:700}
+#voices .vc-chips{display:flex;gap:10px}
+#voices .vc-chip{flex:1;border-radius:10px;padding:6px 12px;font-size:22px;font-weight:600;line-height:1.25;text-align:left}
+#voices .vc-chip.cl{background:#F6DDAE}#voices .vc-chip.cr{background:#D0D8E0}
+#voices .vc-q{border-radius:12px;padding:8px 24px;font-size:24px;line-height:1.3}
+#voices .vc-card{border-radius:12px;padding:6px 24px;display:flex;flex-direction:column;justify-content:center;gap:0}
+#voices .vc-card.vl{grid-column:1;background:#EFE6D3}#voices .vc-card.vr{grid-column:3;background:#DDE3E9}
+#voices .vc-card .vt{font-size:28px;font-weight:700;line-height:1.2}#voices .vc-card .vd{font-size:24px;color:#4A4944;line-height:1.25}
+#voices .vc-m{grid-column:2;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
 #voices .vc-line{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px}
 #voices .vc-circ{position:relative;width:56px;height:56px;border-radius:50%;background:#CFCCC4;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid #EFEDE7}
+#voices .vc-base{grid-column:1 / span 3;display:flex;align-items:center;gap:20px;background:#E4E1DA;border-radius:12px;padding:8px 28px}
+#voices .vc-base .b1{font-size:22px;font-weight:700;color:#5A5A55;white-space:nowrap}#voices .vc-base .b2{font-size:24px;font-weight:700}#voices .vc-base .b3{font-size:22px;color:#5A5A55}
+#voices .vc-cap{grid-column:1 / span 3;font-size:22px;color:#6B6A66;display:flex;align-items:center}
+#voices{display:flex;gap:40px;padding:40px 40px 32px}
 /* 조별 사진 보드 (3:1, 2304×768): 제목·조 탭은 왼쪽 칸, 사진은 오른쪽 전체 높이 */
 .sl[data-id="board-photos"] .board{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto 1fr auto;gap:0 40px;padding:40px 40px 32px}
 .sl[data-id="board-photos"] .bhead{grid-area:1/1;flex-direction:column;align-items:flex-start;gap:26px}
@@ -877,18 +879,18 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 </section></div>
 <div class="sl " data-id="voices">
 <section id="voices" style="font-family:'IBM Plex Sans KR', Arial, sans-serif;background:#EFEDE7;color:#1E1E1C">
-<div class="vc-left"><div><p class="vc-eb">서로에게</p><h2>고마운 점과 바라는 점을 함께 전합니다</h2></div>
-<p id="voicesCap" class="vc-cap">같은 번호는 서로 이어지는 주제입니다 · 다음 장에서 함께 풀어 봅니다</p>
-<div class="vc-base"><span class="b1">바탕</span><span class="b2">존중하는 말투 ↔ 친절한 응대</span><span class="b3">양쪽 모두 바라는 것 · 모든 토의의 바탕</span></div></div>
+<div class="vc-top"><p class="vc-eb">서로에게</p><h2>고마운 점과 바라는 점을 함께 전합니다</h2></div>
 <div class="vc-grid">
-<span></span><div class="vc-h" style="grid-column:2"><i></i>고마운 점</div><div class="vc-h" style="grid-column:3 / span 3"><i></i>바라는 점</div>
-<p class="vc-lab" style="color:#9A5B00">주임단이<br>영업관리자·RP에게</p>
-<div class="vc-thx"><div class="vc-chip" style="background:#F6DDAE">격려·인사 한마디</div><div class="vc-chip" style="background:#F6DDAE">이해하고 기다려 줌</div><div class="vc-chip" style="background:#F6DDAE">존중하며 대함</div><div class="vc-q" style="background:#FBEBCB">바쁠 때 건네 주시는 따뜻한 말 한마디가 큰 힘이 됩니다.</div></div>
-<div data-d="1" data-s="L" class="vc-card vl"><span class="vt">여유 있는 요청</span><span class="vd">요청과 서류는 시간 여유를 두고 주세요.</span></div><div data-d="2" data-s="L" class="vc-card vl"><span class="vt">본인 일은 직접</span><span class="vd">본인이 해야 할 일은 직접 해 주세요.</span></div><div data-d="3" data-s="L" class="vc-card vl"><span class="vt">확인 후 전달</span><span class="vd">서류는 확인하고, 안내는 끝까지 읽어 주세요.</span></div>
-<span></span><span></span><div data-d="1" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#FFA500"></span><span data-circ="1" class="vc-circ">1</span></div><div data-d="2" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#3F5468"></span><span data-circ="1" class="vc-circ">2</span></div><div data-d="3" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#9A4F00"></span><span data-circ="1" class="vc-circ">3</span></div>
-<p class="vc-lab" style="color:#3F5468">영업관리자가<br>주임단에게</p>
-<div class="vc-thx"><div class="vc-chip" style="background:#D0D8E0">빠른 처리</div><div class="vc-chip" style="background:#D0D8E0">정확·꼼꼼</div><div class="vc-chip" style="background:#D0D8E0">소통·협조</div><div class="vc-q" style="background:#EEF1F4;color:#5A6B7B">↑ 앞서 목소리로 전해 드린 마음입니다</div></div>
-<div data-d="1" data-s="R" class="vc-card vr"><span class="vt">마감 때도 차분하게</span><span class="vd">시간이 촉박할 때도 차분히 응대해 주세요.</span></div><div data-d="2" data-s="R" class="vc-card vr"><span class="vt">범위와 기준을 분명히</span><span class="vd">업무 범위·매뉴얼을 분명히 해 주세요.</span></div><div data-d="3" data-s="R" class="vc-card vr"><span class="vt">정확한 전달·진행 공유</span><span class="vd">보완·진행 상황을 챙겨 정확히 알려 주세요.</span></div>
+<p class="vc-h" style="grid-column:1;color:#9A5B00">주임단이 영업관리자·RP에게</p><span style="grid-column:2"></span><p class="vc-h" style="grid-column:3;color:#3F5468">영업관리자가 주임단에게</p>
+<div class="vc-sec"><i></i><span>고마운 점</span></div>
+<div class="vc-chips" style="grid-column:1"><div class="vc-chip cl">격려·인사 한마디</div><div class="vc-chip cl">이해하고 기다려 줌</div><div class="vc-chip cl">존중하며 대함</div></div><span style="grid-column:2"></span><div class="vc-chips" style="grid-column:3"><div class="vc-chip cr">빠른 처리</div><div class="vc-chip cr">정확·꼼꼼</div><div class="vc-chip cr">소통·협조</div></div>
+<div style="grid-column:1"><div class="vc-q" style="background:#FBEBCB">바쁠 때 건네 주시는 따뜻한 말 한마디가 큰 힘이 됩니다.</div></div><span style="grid-column:2"></span><div style="grid-column:3"><div class="vc-q" style="background:#EEF1F4;color:#5A6B7B">↑ 앞서 목소리로 전해 드린 마음입니다</div></div>
+<div class="vc-sec"><i></i><span>바라는 점</span></div>
+<div data-d="1" data-s="L" class="vc-card vl"><span class="vt">여유 있는 요청</span><span class="vd">요청과 서류는 시간 여유를 두고 주세요.</span></div><div data-d="1" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#FFA500"></span><span data-circ="1" class="vc-circ">1</span></div><div data-d="1" data-s="R" class="vc-card vr"><span class="vt">마감 때도 차분하게</span><span class="vd">시간이 촉박할 때도 차분히 응대해 주세요.</span></div>
+<div data-d="2" data-s="L" class="vc-card vl"><span class="vt">본인 일은 직접</span><span class="vd">본인이 해야 할 일은 직접 해 주세요.</span></div><div data-d="2" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#3F5468"></span><span data-circ="1" class="vc-circ">2</span></div><div data-d="2" data-s="R" class="vc-card vr"><span class="vt">범위와 기준을 분명히</span><span class="vd">업무 범위·매뉴얼을 분명히 해 주세요.</span></div>
+<div data-d="3" data-s="L" class="vc-card vl"><span class="vt">확인 후 전달</span><span class="vd">서류는 확인하고, 안내는 끝까지 읽어 주세요.</span></div><div data-d="3" data-s="M" class="vc-m"><span data-line="1" class="vc-line" style="background:#9A4F00"></span><span data-circ="1" class="vc-circ">3</span></div><div data-d="3" data-s="R" class="vc-card vr"><span class="vt">정확한 전달·진행 공유</span><span class="vd">보완·진행 상황을 챙겨 정확히 알려 주세요.</span></div>
+<div class="vc-base"><span class="b1">바탕</span><span class="b2">존중하는 말투 ↔ 친절한 응대</span><span class="b3">양쪽 모두 바라는 것 · 모든 토의의 바탕</span></div>
+<p id="voicesCap" class="vc-cap">같은 번호는 서로 이어지는 주제입니다 · 다음 장에서 함께 풀어 봅니다</p>
 </div>
 <aside>고마운 점 위, 바라는 점 아래. 처음엔 ①②③ 번호만 보이고 클리커(→)로 주임단 → 영업관리자 순서로 한 줄씩 나타납니다.</aside>
 </section>
