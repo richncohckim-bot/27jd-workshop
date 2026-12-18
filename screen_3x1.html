@@ -1225,7 +1225,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <section id="requests" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">범위 밖 요청, 얼마나 자주?</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">주 1회 이상 요청, 주임단 30% · 영업관리자 31%로 비슷합니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">주 1회 이상 요청,<br>주임단 30% ·<br>영업관리자 31%로<br>비슷합니다</h2>
 </div>
 <div class="ew">
 <div style="display:flex;gap:28px;align-items:center">
@@ -1359,7 +1359,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <section id="issues" data-section="현장이 꼽은 문제와 서로에게 바라는 점" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">현장이 꼽은 문제</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">업무 기준의 일관성과 교육·성장 기회가 가장 낮게 나왔습니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">업무 기준의 일관성과<br>교육·성장 기회가<br>가장 낮게 나왔습니다</h2>
 </div>
 <div class="ew">
 <div style="display:flex;gap:64px;flex:1">
@@ -1903,7 +1903,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1218-2048</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1218-2106</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3473,6 +3473,57 @@ refreshStatus();
 show(m ? parseInt(m[1], 10) - 1 : 0, true);
 setInterval(() => { refreshStatus(); if (curId() === "board-wall" || curId() === "board-summary") refreshPledges(); }, MODE_SIM ? 1500 : 5000);
 if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 리허설 모드로 열었습니다");
+</script>
+<style id="w31-fix-1218">
+/* 3:1 레이아웃 정리 (12/18) — 줄바꿈·카드 정렬·배치·작은 글씨 */
+/* ② 직접 끊은 줄 + 자동 줄바꿈 → 직접 줄바꿈을 빼고 균형 줄바꿈 */
+.sl.wide #bingo-all .ba-c p, .sl.wide #bingo-ask .ba-c p, .sl.wide #leader .lt p,
+.sl.wide #gallery h2{word-break:keep-all;text-wrap:balance}
+.sl.wide #leader .lt{padding:22px 18px !important}
+.sl.wide #bingo-ask .ba-c .ba-t{font-size:22px !important;text-wrap:balance;word-break:keep-all}
+
+/* 12P: 확정 시안대로 제목 위 · 카드 셋 전체 폭 */
+.sl.wide > section#plan{grid-template-columns:1fr !important;grid-template-rows:auto auto auto auto !important;align-content:center !important;row-gap:0 !important;padding:56px 160px 48px !important}
+.sl.wide #plan .ot-eb{grid-area:1/1 !important;align-self:start !important}
+.sl.wide #plan .ot-h{grid-area:2/1 !important;font-size:64px !important;margin-top:14px !important}
+.sl.wide #plan .ot-h span{display:inline}
+.sl.wide #plan .wy-g{grid-area:3/1 !important;margin-top:36px !important;gap:32px !important}
+.sl.wide #plan .wy-c{min-height:0 !important;padding:36px 44px !important;justify-content:flex-start !important}
+.sl.wide #plan .wy-c h3{min-height:0 !important;font-size:44px !important;margin-top:14px !important}
+.sl.wide #plan .wy-c p{font-size:30px !important;margin-top:16px !important}
+.sl.wide #plan .wy-ft{grid-area:4/1 !important;margin-top:28px !important}
+
+/* ③ 어색한 끊김 */
+.sl.wide #whose .ew > div:first-child, .sl.wide #whose .ew > div:first-child *{white-space:nowrap}
+.sl.wide[data-id="define-work"] .wk small{text-wrap:balance;word-break:keep-all;min-height:62px;display:block}
+
+/* ④ 나란한 카드 윗선 맞춤 */
+.sl.wide[data-id="define-work"] .wk > div{justify-content:flex-start !important;padding-top:48px !important}
+.sl.wide[data-id="n-xreveal"] section > div:nth-of-type(4) h3{min-height:88px}
+.sl.wide #solve p, .sl.wide[data-id="solve-work"] p, .sl.wide #day1end h3{text-wrap:balance;word-break:keep-all}
+
+/* ⑥ 한쪽 쏠림 */
+.sl.wide[data-id="n-bg"] > section > div:nth-child(3){left:160px !important;right:160px !important;align-items:center !important;text-align:center}
+.sl.wide[data-id="n-night"] > section > div:nth-child(3){bottom:40px !important}
+.sl.wide[data-id="n-night"] > section > div:nth-child(4){left:auto !important;right:160px !important;top:40px !important;bottom:40px !important;flex-direction:column !important;justify-content:center !important;gap:48px !important;padding-left:64px;border-left:2px solid #3A3A36}
+
+/* ⑦ 작은 글씨 */
+.sl.wide #seat .seat-nt{font-size:24px !important}
+.sl.wide #seat .seat-cd li em{font-size:19px !important}
+.sl.wide #op-card > p:last-child, .sl.wide #op-card > p:last-child span{font-size:24px !important}
+</style>
+
+<script id="w31-fix-1218-js">
+/* 3:1 전용: 16:9용 직접 줄바꿈을 띄어쓰기로 바꾸고, 필요한 곳만 3:1에 맞춰 다시 끊음 */
+(function () {
+  function sp(sel) { document.querySelectorAll(sel).forEach(e => e.querySelectorAll("br").forEach(b => b.replaceWith(" "))); }
+  function fix() {
+    sp('.sl[data-id="bingo-all"] .ba-c p, .sl[data-id="bingo-ask"] .ba-c p, .sl[data-id="leader"] .lt p, .sl[data-id="gallery"] h2, .sl[data-id="cover"] h1, .sl[data-id="plan"] .ot-h');
+    document.querySelectorAll('.sl[data-id="n-seat"] section div').forEach(d => { if (!d.children.length || [...d.children].every(c => c.tagName === "BR" || c.tagName === "B")) { if (d.textContent.indexOf("아침과 같은 조") === 0) d.querySelectorAll("br").forEach(b => b.replaceWith(" ")); } });
+    document.querySelectorAll('.sl[data-id="define-work"] .wk small').forEach(m => { if (m.textContent.indexOf("차이 1.0 · 기준 차이 46%") > 0 && !m.querySelector("br")) m.innerHTML = m.innerHTML.replace("차이 1.0 · 기준 차이 46%", "차이 1.0 ·<br>기준 차이 46%"); });
+  }
+  if (document.readyState === "complete") fix(); else addEventListener("load", () => setTimeout(fix, 0));
+})();
 </script>
 </body>
 </html>
