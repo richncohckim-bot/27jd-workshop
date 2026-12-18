@@ -12,7 +12,7 @@
 <style>
 :root{--orange:#FFA500;--orange-ink:#9A5B00;--ink:#1E1E1C;--paper:#F7F6F3;--paper2:#EFEDE7;--card:#FDFCFA;--line:#E4E1DA;--muted:#5A5A55;--faint:#8A8780;--soft:#C9C5BC;--navy:#3F5468}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0d0d0c;overflow:hidden}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
 body{font-family:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:var(--ink)}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
 .sl{position:absolute;inset:0;display:none}
@@ -1419,9 +1419,10 @@ function fit() {
   const st = $("#stage");
   const W = PRESENTER ? innerWidth * 0.66 - 24 : innerWidth, H = PRESENTER ? innerHeight - 24 : innerHeight;
   const wide = st.classList.contains("wide"), SW = wide ? 2304 : 1920, SH = wide ? 768 : 1080;
-  const s = Math.min(W / SW, H / SH);
+  /* 3:1 장은 4:1(3072×768) 틀 기준으로 배율을 정함 → 어떤 창에서도 좌우 384px(틀 기준) 검정이 남음 */
+  const s = wide ? Math.min(W / 3072, H / 768) : Math.min(W / SW, H / SH);
   st.style.transform = "scale(" + s + ")";
-  st.style.left = (PRESENTER ? 12 : (innerWidth - SW * s) / 2) + "px";
+  st.style.left = (PRESENTER ? 12 + (wide ? 384 * s : 0) : (innerWidth - SW * s) / 2) + "px";
   st.style.top = (PRESENTER ? 12 : (innerHeight - SH * s) / 2) + "px";
 }
 addEventListener("resize", fit); fit();
