@@ -1903,7 +1903,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1132</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1135</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3584,8 +3584,8 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
 .sl.wide #vote{padding-top:56px !important;padding-bottom:56px !important;gap:40px !important}
 .sl.wide #vote .vin label{padding-top:18px !important;font-size:34px !important;gap:14px}
 .sl.wide #vote .vin input{height:170px !important;font-size:120px !important}
-/* 13P 다음 순서·타이머 상자: 가로 80% (오른쪽 끝 고정) */
-.sl.wide[data-id="lunch1"] > section{grid-template-columns:1fr 608px !important}
+/* 13P·14P 다음 순서·타이머 상자: 가로 80% (오른쪽 끝 고정) */
+.sl.wide[data-id="lunch1"] > section, .sl.wide[data-id="break1"] > section{grid-template-columns:1fr 608px !important}
 /* 36P 단계 제목 */
 .sl.wide #day1end h3{font-size:36px !important}
 /* 13P 점심: 안내 두 줄·크게, 산책 목록 함께 왼쪽으로 */
