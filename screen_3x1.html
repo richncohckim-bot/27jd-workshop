@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1140</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1141</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2304,10 +2304,10 @@ function buildExtras() {
   const NSEAT = (() => {   // 아침 자리배치도와 같은 조 테이블 10개 + 교류 테이블 A·B·C · 테이블당 8석
     const T = [[267.95, 369.4], [410.3, 369.4], [552.65, 369.4], [195.8, 513.7], [340.1, 513.7], [480.5, 513.7], [624.8, 513.7], [267.95, 658], [410.3, 658], [552.65, 658]];
     const XT = [[267.95, 822, 6], [410.3, 822, 6], [552.65, 822, 5]];
-    const Sc = 0.8, ox = 2304 - 160 - 593 * Sc, oy = 40, X = x => ox + (x - 110) * Sc, Y = y => oy + (y - 190) * Sc;
-    let g = '<rect x="' + X(110) + '" y="' + Y(190) + '" width="' + 593 * Sc + '" height="' + 811 * Sc + '" fill="#fff" stroke="#1E1E1C" stroke-width="3"/>'
-      + '<rect x="' + X(254.3) + '" y="' + Y(203.65) + '" width="' + 312 * Sc + '" height="' + 43 * Sc + '" rx="6" fill="#1E1E1C"/><text x="' + X(410.3) + '" y="' + Y(232.9) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">스크린</text>'
-      + '<rect x="' + X(348) + '" y="' + Y(995) + '" width="' + 62 * Sc + '" height="12" fill="#fff" stroke="#1E1E1C" stroke-width="2"/><text x="' + X(379) + '" y="' + (Y(995) + 44) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#6B6862">▲ 입구</text>';
+    const Sc = 0.8, Sx = 1.35, ox = 2304 - 160 - 593 * Sx, oy = 40, X = x => ox + (x - 110) * Sx, Y = y => oy + (y - 190) * Sc;   // 3:1: 가로만 늘려 테이블 간격 확보(테이블·좌석 크기는 그대로)
+    let g = '<rect x="' + X(110) + '" y="' + Y(190) + '" width="' + 593 * Sx + '" height="' + 811 * Sc + '" fill="#fff" stroke="#1E1E1C" stroke-width="3"/>'
+      + '<rect x="' + X(254.3) + '" y="' + Y(203.65) + '" width="' + 312 * Sx + '" height="' + 43 * Sc + '" rx="6" fill="#1E1E1C"/><text x="' + X(410.3) + '" y="' + Y(232.9) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">스크린</text>'
+      + '<rect x="' + X(348) + '" y="' + Y(995) + '" width="' + 62 * Sx + '" height="12" fill="#fff" stroke="#1E1E1C" stroke-width="2"/><text x="' + X(379) + '" y="' + (Y(995) + 44) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#6B6862">▲ 입구</text>';
     const R = 35.1 * Sc, dot = (cx, cy, k, kind) => { const a = -Math.PI / 2 + k * Math.PI / 4, sx = cx + (R + 17) * Math.cos(a), sy = cy + (R + 17) * Math.sin(a);
       return kind === "e" ? '<circle cx="' + sx + '" cy="' + sy + '" r="8.5" fill="#fff" stroke="#6B6862" stroke-width="2" stroke-dasharray="4 3"/>' : '<circle cx="' + sx + '" cy="' + sy + '" r="8.5" fill="#FFA500"/>'; };
     T.forEach(([x, y], i) => {
