@@ -962,6 +962,8 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(2){left:160px!important;top:120px!important;font-size:150px!important}
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(3){left:160px!important;top:490px!important;font-size:34px!important;gap:16px!important}
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(4){left:800px!important;top:494px!important;width:700px!important;font-size:30px!important}
+.sl.wide[data-id="n-seat"] .nsec>div:nth-child(3){top:500px!important;flex-direction:row!important;gap:64px!important;white-space:nowrap}
+.sl.wide[data-id="n-seat"] .nsec>div:nth-child(4){left:160px!important;top:584px!important;width:1100px!important}
 /* 42P n-intro */
 .sl.wide[data-id="n-intro"] #nDept{left:160px!important;top:280px!important;font-size:44px!important}
 .sl.wide[data-id="n-intro"] #nName{left:160px!important;top:350px!important;font-size:140px!important;white-space:nowrap}
@@ -1903,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1135</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1219-1140</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3519,7 +3521,6 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
   function sp(sel) { document.querySelectorAll(sel).forEach(e => e.querySelectorAll("br").forEach(b => b.replaceWith(" "))); }
   function fix() {
     sp('.sl[data-id="bingo-all"] .ba-c p, .sl[data-id="bingo-ask"] .ba-c p, .sl[data-id="leader"] .lt p, .sl[data-id="gallery"] h2, .sl[data-id="cover"] h1, .sl[data-id="plan"] .ot-h');
-    document.querySelectorAll('.sl[data-id="n-seat"] section div').forEach(d => { if (!d.children.length || [...d.children].every(c => c.tagName === "BR" || c.tagName === "B")) { if (d.textContent.indexOf("아침과 같은 조") === 0) d.querySelectorAll("br").forEach(b => b.replaceWith(" ")); } });
     document.querySelectorAll('.sl[data-id="lunch1"] p').forEach(q => { if (q.textContent.trim() === "식사 맛있게 하시고, 가볍게 산책을 다녀오셔도 좋습니다") q.innerHTML = "식사 맛있게 하시고,<br>가볍게 산책을 다녀오셔도 좋습니다."; });
     document.querySelectorAll('.sl[data-id="define-work"] .wk small, .sl[data-id="solve-work"] .wk small').forEach(m => { if (m.textContent.indexOf("차이 1.0 · 기준 차이 46%") > 0 && !m.querySelector("br")) m.innerHTML = m.innerHTML.replace("차이 1.0 · 기준 차이 46%", "차이 1.0 ·<br>기준 차이 46%"); });
   }
