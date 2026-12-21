@@ -1324,7 +1324,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1353</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1359</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1855,7 +1855,8 @@ function buildExtras() {
       const old = NSTAFF.map(p => p.name);
       NSTAFF.length = 0; r.items.forEach(x => NSTAFF.push({ dept: x.dept, name: x.name, rank: x.rank, say: x.say }));
       const d = nDraft();   // 이미 한 지명은 이름으로 다시 맞추고(명단에서 빠진 사람은 제외), 자동 배치는 새 명단으로 다시
-      if (d.picks.length || d.auto.length) { const at = n => NSTAFF.findIndex(p => p.name === n); d.picks = d.picks.map(x => Object.assign({}, x, { s: at(old[x.s]) })).filter(x => x.s >= 0); d.auto = d.picks.length >= 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
+      const same = old.length === NSTAFF.length && old.every((n, k) => n === NSTAFF[k].name);   // 명단이 그대로면 지명·자동 배치를 건드리지 않음
+      if (!same && (d.picks.length || d.auto.length)) { const at = n => NSTAFF.findIndex(p => p.name === n); d.picks = d.picks.map(x => Object.assign({}, x, { s: at(old[x.s]) })).filter(x => x.s >= 0); d.auto = d.picks.length >= 5 ? nAuto(d) : []; const js = JSON.stringify(d); if (store("rpws-draft") !== js) store("rpws-draft", js); }
       $$(".nStaffN").forEach(el => el.textContent = NSTAFF.length); $$(".nEmp").forEach(el => el.textContent = NSTAFF.length);
       const id = curId(); if (id === "n-intro") renderIntro(); if (id === "n-draft") renderDraft(); if (id === "n-oxstart") renderOxs();
     }).catch(() => {});
@@ -1903,11 +1904,11 @@ function buildExtras() {
     while (more) { more = false; ts.forEach(t => { if (cap[t] > 0) { slots.push(t); cap[t]--; more = true; } }); }
     return pool.map((s, k) => ({ s, t: slots[k] })).filter(x => x.t);
   }
-  window.renderDraft = function () {
+  window.renderDraft = function (fromOther) {
     if (!$("#nCards")) return; const d = nDraft();
     // 예전 방식(여러 라운드 지명)으로 저장된 기록이 남아 있으면 앞의 5명만 남기고, 자동 배치가 빈자리 수와 안 맞으면 다시 배치
     const seats = NTB().map(NCAP).reduce((a, b) => a + b, 0);
-    if (d.picks.length > 5 || (d.picks.length === 5 && d.picks.length + d.auto.length !== Math.min(seats, NSTAFF.length))) { d.picks = d.picks.slice(0, 5); d.auto = d.picks.length === 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
+    if (!fromOther && (d.picks.length > 5 || (d.picks.length === 5 && d.picks.length + d.auto.length !== Math.min(seats, NSTAFF.length)))) { d.picks = d.picks.slice(0, 5); d.auto = d.picks.length === 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
     const ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
     $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁" : "") + '</i></div>').join("");
     $("#nTurn").innerHTML = done ? "<b>선물 지명 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 지명 " + (d.picks.length + 1) + "/5";
@@ -1947,7 +1948,7 @@ function buildExtras() {
       const fin = ok => { if (done) return; done = true; if (ok) { const a = (inp.value.match(/\d+/g) || []).map(Number).filter(t => t >= 1 && t <= TEAMS); const u = [...new Set(a)]; if (u.length) Array.from({ length: TEAMS }, (_, k) => k + 1).forEach(t => { if (!u.includes(t)) u.push(t); }); store("rpws-draft", JSON.stringify({ order: u, picks: [], auto: [] })); } inp.replaceWith(box); renderDraft(); };
       inp.onkeydown = ev => { ev.stopPropagation(); if (ev.key === "Enter") fin(true); if (ev.key === "Escape") fin(false); }; inp.onblur = () => fin(true); }
   }, true);
-  addEventListener("storage", e => { if (e.key && e.key.endsWith("rpws-draft")) { renderDraft(); if ($("#oxsCheer")) renderOxs(); } });
+  addEventListener("storage", e => { if (e.key && e.key.endsWith("rpws-draft")) { renderDraft(true); if ($("#oxsCheer")) renderOxs(); } });
 
   const vp = document.getElementById("vplay");
   if (vp) vp.onclick = () => {
@@ -2899,6 +2900,7 @@ $$("[data-sim]").forEach(b => b.onclick = () => ({ photos: () => simPhotos(), pl
 const m = location.hash.match(/s=(\d+)/);
 refreshStatus();
 show(m ? parseInt(m[1], 10) - 1 : 0, true);
+if (typeof loadStaff === "function") loadStaff();   // 진행 화면·발표자 창 모두 처음에 본사 명단을 읽어 같은 명단으로 맞춤
 setInterval(() => { refreshStatus(); if (curId() === "board-wall" || curId() === "board-summary") refreshPledges(); }, MODE_SIM ? 1500 : 5000);
 if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 리허설 모드로 열었습니다");
 </script>
