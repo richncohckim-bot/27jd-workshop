@@ -2451,7 +2451,7 @@ function buildExtras() {
   };
   window.renderIntro = function () {
     const k = Math.max(0, Math.min(NSTAFF.length - 1, S.step)), p = NSTAFF[k];
-    $("#nPos").textContent = k + 1; $("#nDept").textContent = "본사 " + p.dept; $("#nName").textContent = p.name; $("#nSay").textContent = "“" + p.say + "”";
+    $("#nPos").textContent = k + 1; $("#nDept").textContent = p.dept; $("#nName").innerHTML = String(p.name).replace(/</g,"&lt;") + (p.rank ? '<small style="font-size:.4em;font-weight:700;color:#6B6862;margin-left:.3em">' + String(p.rank).replace(/</g,"&lt;") + '</small>' : ""); $("#nSay").textContent = "“" + p.say + "”";
     $("#nBar").style.width = ((k + 1) / NSTAFF.length * 100) + "%";
   };
   window.renderOX = function () { const sl = $(".sl.on"); if (!sl || !/^n-ox\d/.test(sl.dataset.id)) return; const k = +sl.dataset.id.slice(4) - 1, rev = S.step > 0, a = OXQ[k].ans;
@@ -3646,6 +3646,10 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
 .sl.wide #seat .find label{margin-bottom:4px}
 .sl.wide #seat .seat-cd h3{text-align:center}
 .sl.wide #seat .seat-cd ol{width:max-content;margin:0 auto}
+</style>
+<style id="w31-fix-1221e">
+/* 42P 한마디 카드 왼쪽으로 확장(1040→860) */
+.sl.wide[data-id="n-intro"] .nsec>div:nth-of-type(4){left:860px!important}
 </style>
 </body>
 </html>
