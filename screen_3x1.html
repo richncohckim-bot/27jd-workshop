@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1328</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1335</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2345,7 +2345,7 @@ function buildExtras() {
       + '<div style="font-size:84px;font-weight:900;line-height:1.2;margin-top:24px">오늘 이 자리의 본사 임직원은<br><span style="color:#FFA500">여러분이 직접 꼽은 분들</span>입니다</div>'
       + '<div style="font-size:32px;color:#6B6862;margin-top:34px">사전 설문 22번 「저녁에 함께하고 싶은 본사 직원·팀」</div></div></section>',
       { title: "오늘 저녁, 저와 함께해요", section: "1일차 저녁", time: "1일차 18:10", notes: "본사 임직원이 설문 22번에서 주임단이 꼽은 분들이라는 것을 알립니다. 이어서 임직원 자기소개(게임)를 소개: 부서·이름·한마디, 한마디로 지명받으면 선물." }],
-    ["n-intro", '<section class="nsec">' + NHD("오늘 저녁, 저와 함께해요", '자기소개 <b id="nPos" style="color:#C77700">1</b> / ' + NSTAFF.length)
+    ["n-intro", '<section class="nsec">' + NHD("오늘 저녁, 저와 함께해요", '자기소개 <b id="nPos" style="color:#C77700">1</b> / <span class="nStaffN">' + NSTAFF.length + '</span>')
       + ''
       + '<div id="nDept" style="position:absolute;left:110px;top:300px;font-size:38px;color:#6B6862"></div><div id="nName" style="position:absolute;left:110px;top:350px;font-size:110px;font-weight:900"></div>'
       + '<div style="position:absolute;left:110px;right:110px;top:560px;background:#fff;border-left:12px solid #FFA500;border-radius:16px;padding:46px 56px;box-shadow:0 6px 20px rgba(0,0,0,.06)"><div style="font-size:26px;color:#C77700;font-weight:800;margin-bottom:14px">한마디</div><div id="nSay" style="font-size:66px;font-weight:800;line-height:1.3"></div></div>'
@@ -2419,7 +2419,7 @@ function buildExtras() {
     NEXT_SL.forEach(([id, html, e]) => { const d = document.createElement("div"); d.className = "sl"; d.dataset.id = id; d.innerHTML = html; last.after(d); last = d; DECK.push(Object.assign({ id }, e)); });
     const snow = Array.from({ length: 140 }, () => { const r = 3 + Math.random() * 6; return '<i style="position:absolute;left:' + (Math.random() * 2290) + 'px;top:' + (Math.random() * 758) + 'px;width:' + r + 'px;height:' + r + 'px;border-radius:50%;background:rgba(255,255,255,' + (.15 + Math.random() * .35).toFixed(2) + ')"></i>'; }).join("");
     $$(".nsnow").forEach(el => el.innerHTML = snow);
-    $$(".nMem").forEach(el => el.textContent = NMEM()); $$(".nEmp").forEach(el => el.textContent = 100 - NMEM());
+    $$(".nMem").forEach(el => el.textContent = NMEM()); $$(".nEmp").forEach(el => el.textContent = NSTAFF.length);
     if ($("#nTop")) $("#nTop").innerHTML = NTOP.map(([t, n]) => '<span style="font-size:30px;font-weight:700;background:#fff;border:2px solid #E2DED6;border-radius:40px;padding:12px 30px">' + esc(t) + (n ? ' <b style="color:#FFA500">' + n + '</b>' : '') + '</span>').join("");
   })();
   const nGo = id => { const k = DECK.findIndex(d => d.id === id); if (k >= 0) { S.step = 0; show(k); } };
@@ -2430,6 +2430,15 @@ function buildExtras() {
   window.loadRooms = function () {
     return API_GET({ type: "rooms" }).then(r => { if (r && r.ok && r.items && r.items.length) { NROOMS.length = 0; r.items.forEach(x => NROOMS.push({ no: x.no, a: nNm(x.a), b: nNm(x.b) })); }
       renderRooms($("#nRoomQ") ? $("#nRoomQ").value : ""); }).catch(() => {});
+  };
+  /* 본사참석: 참석여부 시트 '본사참석' 탭(참석 X 제외)에서 읽어 옴 — 저녁 장(39P·자기소개·지명)에 들어올 때마다 새로 읽고, 지명이 시작된 뒤에는 명단을 바꾸지 않음 */
+  window.loadStaff = function () {
+    return API_GET({ type: "staff" }).then(r => {
+      if (!(r && r.ok && r.items && r.items.length) || nDraft().picks.length) return;
+      NSTAFF.length = 0; r.items.forEach(x => NSTAFF.push({ dept: x.dept, name: x.name, rank: x.rank, say: x.say }));
+      $$(".nStaffN").forEach(el => el.textContent = NSTAFF.length); $$(".nEmp").forEach(el => el.textContent = NSTAFF.length);
+      const id = curId(); if (id === "n-intro") renderIntro(); if (id === "n-draft") renderDraft(); if (id === "n-oxstart") renderOxs();
+    }).catch(() => {});
   };
   window.renderRooms = function (q) {
     const box = $("#nRooms"); if (!box) return; q = (q || "").trim();
@@ -2736,7 +2745,8 @@ function show(i, quiet) {
   if (id === "board-photos") { if (!seq().includes(S.team)) S.team = seq()[0]; renderTeam(); }
   if (id === "vote") renderVote();
   if (id === "day2wait") renderWait();
-  if (id === "n-intro") { if (!quiet && prevI !== i) S.step = prevI > i ? 22 : 0; renderIntro(); }
+  if (id === "n-intro") { if (!quiet && prevI !== i) S.step = prevI > i ? NSTAFF.length - 1 : 0; renderIntro(); }
+  if (["n-seat", "n-intro", "n-draft"].includes(id) && prevI !== i) loadStaff();
   if (/^n-ox\d/.test(id)) { if (!quiet && prevI !== i) S.step = 0; renderOX(); }
   if (id === "n-draft") renderDraft();
   if (id === "n-oxstart") { if (!quiet && prevI !== i) S.step = prevI > i ? 1 : 0; renderOxs(); if (prevI !== i && S.step === 0) { const a = $(".sl[data-id=\"n-oxstart\"] .oxs-a"); if (a) { a.classList.remove("go"); void a.offsetWidth; a.classList.add("go"); } if (typeof playEnd === "function") playEnd(); } }
