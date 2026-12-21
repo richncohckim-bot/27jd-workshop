@@ -1324,7 +1324,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1359</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1403</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1926,8 +1926,8 @@ function buildExtras() {
       $("#nCards").style.gridTemplateColumns = "repeat(5,1fr)";
       $("#nCards").innerHTML = NTB().map(t => { const ex = typeof t === "string";
         const g = d.picks.slice(0, 5).filter(p => p.t === t).map(p => '<span style="color:#C77700;font-weight:800">' + esc(NSTAFF[p.s].name) + ' 🎁</span>');
-        const r = auto.filter(x => x.t === t).map(x => esc(NSTAFF[x.s].name) + ' <small style="color:#6B6862">' + esc(NSTAFF[x.s].dept) + '</small>');
-        return '<div style="background:' + (ex ? "#FFF8EA" : "#fff") + ';border:2px ' + (ex ? "dashed #C77700" : "solid #E2DED6") + ';border-radius:12px;padding:10px 14px;min-height:' + (ex ? 110 : 150) + 'px"><b style="font-size:24px' + (ex ? ";color:#C77700" : "") + '">' + (ex ? "교류 " + t : t + "조") + '</b> <small style="color:#A39E94">' + (g.length + r.length) + '/' + NCAP(t) + '</small><div style="font-size:21px;line-height:1.5;margin-top:4px">' + g.concat(r).join("<br>") + '</div></div>'; }).join("");
+        const r = auto.filter(x => x.t === t).map(x => esc(NSTAFF[x.s].name));   // 조 배치: 팀 빼고 이름만 크게
+        return '<div style="background:' + (ex ? "#FFF8EA" : "#fff") + ';border:2px ' + (ex ? "dashed #C77700" : "solid #E2DED6") + ';border-radius:12px;padding:10px 14px;min-height:' + (ex ? 110 : 150) + 'px"><b style="font-size:24px' + (ex ? ";color:#C77700" : "") + '">' + (ex ? "교류 " + t : t + "조") + '</b> <small style="color:#A39E94">' + (g.length + r.length) + '/' + NCAP(t) + '</small><div style="font-size:30px;font-weight:800;line-height:1.4;margin-top:6px">' + g.concat(r).join("<br>") + '</div></div>'; }).join("");
     }
   };
   document.addEventListener("click", e => {
