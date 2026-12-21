@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1016</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1028</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3615,6 +3615,12 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(2){top:160px!important;font-size:84px!important}
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(3){top:400px!important}
 .sl.wide[data-id="n-seat"] .nsec>div:nth-child(4){top:484px!important}
+</style>
+<style id="w31-fix-1221b">
+/* OX 정답 상자: O 칸(1360) 앞 48px에서 끝나게 */
+/* 연장 3번: 문제 문장이 O 칸에 붙어 58px */
+.sl.wide[data-id="n-ox12"][class][data-id] section > div:nth-of-type(4){font-size:58px!important}
+.sl.wide[data-id^="n-ox"] .nans{box-sizing:border-box;width:1152px!important;max-width:1152px!important;right:auto!important}
 </style>
 </body>
 </html>
