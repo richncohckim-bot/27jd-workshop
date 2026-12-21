@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1048</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1050</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3627,16 +3627,12 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
 .sl.wide[data-id^="n-ox"] .nans{top:428px!important}
 </style>
 <style id="w31-fix-1221d">
-/* 1P: 내 자리 찾기 오른쪽 끝 정렬(결과 문구는 입력칸 아래로), 조별 카드 안 명단 가운데·조금 크게 */
+/* 1P: 내 자리 찾기 오른쪽 끝 정렬(결과 문구는 입력칸 아래로), 조별 카드 안 명단 가운데(글자 크기는 기존 22px) */
 .sl.wide #seat .find{position:relative}
 .sl.wide #seat .find span{position:absolute;right:0;top:calc(100% + 26px);width:auto;font-size:20px;text-align:right}
 .sl.wide #seat .seat-nt{line-height:1.35!important}
-.sl.wide #seat .seat-cd{padding:6px 14px 8px}
 .sl.wide #seat .seat-cd h3{text-align:center}
-.sl.wide #seat .seat-cd ol{width:max-content;margin:0 auto;gap:1px}
-.sl.wide #seat .seat-cd li{font-size:24px;height:25px}
-.sl.wide #seat .seat-cd li b{flex:0 0 24px;height:24px;font-size:16px}
-.sl.wide #seat .seat-cd li em{font-size:18px}
+.sl.wide #seat .seat-cd ol{width:max-content;margin:0 auto}
 </style>
 </body>
 </html>
