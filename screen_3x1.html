@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1222-1626</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1222-1712</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3292,6 +3292,16 @@ function toneSwitch(n, quiet) {
 }
 addEventListener("storage", e => { if (e.key === "rpws-tone") { const n = parseInt(e.newValue || "0", 10) || 0; if (n !== toneI) toneSwitch(n, true); } });
 if (toneI) setTimeout(() => toneSwitch(toneI, true), 300);
+/* 장 안의 내용을 다시 그리는 함수(자리·자기소개·조 배치·OX 등) 뒤에도 현재 톤·글씨 크기를 다시 입힘 — 새로 그린 카드가 원래 색으로 돌아가지 않게 */
+["renderWait", "renderRooms", "renderOxs", "renderIntro", "renderOX", "renderDraft"].forEach(n => {
+  const f = window[n]; if (typeof f !== "function") return;
+  window[n] = function () {
+    const r = f.apply(this, arguments);
+    const re = () => setTimeout(() => { try { const sl = slides[S.i]; if (!sl) return; if (toneI) toneApply(sl); if (bigLv) { bigReset(sl); bigApply(sl); } } catch (e) {} }, 0);
+    if (r && typeof r.then === "function") r.then(re, re); else re();
+    return r;
+  };
+});
 /* 큰 글씨(T): 끔 → 1단(본문 ×1.1) → 2단(본문 ×1.15) → 최대(장마다 ×1.4까지 맞는 만큼). 작은 글씨(18~23px)는 최소 24px, 48px 이상 큰 글씨·제목은 그대로.
    장을 띄울 때마다 넘침·새 줄바꿈을 재고, 깨지면 그 장만 한 단계씩 낮춤(×1.15 → ×1.1 → ×1.05 → 작은 글씨만). 이름 찾는 장과 44P는 제외 */
 const BIG_SKIP = new Set(["seat", "n-rooms", "n-seat", "n-draft"]);
