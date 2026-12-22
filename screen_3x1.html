@@ -1905,7 +1905,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1221-1854</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1222-1626</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2462,6 +2462,7 @@ function buildExtras() {
     $$(".oxsN").forEach(el => el.textContent = NSTAFF.length - g.length);
     $("#oxsCheer").innerHTML = (g.length ? g : Array.from({ length: 5 }, () => null)).map(p => '<div style="display:flex;gap:12px;align-items:center;font-size:28px;padding:8px 0;border-bottom:1px solid #E2DED6"><b style="color:#C77700;width:64px">' + (p ? p.t + "조" : "") + '</b><span style="font-weight:800">' + (p ? esc(NSTAFF[p.s].name) : '<span style="color:#C9C5BC">[지명 전]</span>') + '</span><span style="margin-left:auto">🎁</span></div>').join("");
   };
+  window.nStaffCount = () => NSTAFF.length;
   window.renderIntro = function () {
     const k = Math.max(0, Math.min(NSTAFF.length - 1, S.step)), p = NSTAFF[k];
     $("#nPos").textContent = k + 1; $("#nDept").textContent = p.dept; $("#nName").innerHTML = String(p.name).replace(/</g,"&lt;") + (p.rank ? '<small style="font-size:.4em;font-weight:700;color:#6B6862;margin-left:.3em">' + String(p.rank).replace(/</g,"&lt;") + '</small>' : ""); $("#nSay").textContent = "“" + p.say + "”";
@@ -2784,7 +2785,7 @@ function next() {
   if (id === "voices" && S.step < 6) { S.step++; renderVoices(); broadcast(); renderSide(); return; }
   if (id === "thx-voice") { if (THX.st === "idle") { thxStart(); return; } }
   if (id === "n-oxstart" && S.step < 1) { S.step = 1; renderOxs(); broadcast(); renderSide(); return; }
-  if (id === "n-intro" && S.step < 22) { S.step++; renderIntro(); broadcast(); renderSide(); return; }
+  if (id === "n-intro" && S.step < window.nStaffCount() - 1) { S.step++; renderIntro(); broadcast(); renderSide(); return; }
   if (/^n-ox\d/.test(id) && S.step < 1) { S.step = 1; renderOX(); broadcast(); renderSide(); return; }
   if (id === "n-ox" + window.OXN) { goId("n-ox" + (window.OXN + 1)); return; }
   if (id === "n-ox" + window.OXLEN) { goId("n-oxend"); return; }
