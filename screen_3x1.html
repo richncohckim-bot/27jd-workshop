@@ -925,14 +925,19 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 .sl.wide #timetable .tt-r p{font-size:28px}
 .sl.wide #timetable .tt-r em{font-size:22px}
 /* 20P perception */
-.sl.wide #perception{padding:40px 160px!important;gap:20px!important;--s:1.4;--lw:560px;--dw:144px}
-.sl.wide #perception>div:first-child{gap:6px!important}
+/* 20P: 19·21P와 같은 좌우 배치(왼쪽 제목 600, 오른쪽 내용 1336) */
+.sl.wide #perception{padding:40px 160px!important;display:grid!important;grid-template-columns:600px 1fr!important;grid-template-rows:1fr auto!important;column-gap:44px!important;row-gap:0!important;--s:.87;--lw:404px}
+.sl.wide #perception>div:first-child{grid-column:1;grid-row:1;align-self:center;gap:12px!important;margin-bottom:32px}
+.sl.wide #perception>div:first-child p{font-size:22px!important}
 .sl.wide #perception>div:first-child h2{font-size:56px!important}
-.sl.wide #perception>div:first-child p{font-size:24px!important}
-.sl.wide #perception>div:nth-child(2) p{font-size:24px!important}
-.sl.wide #perception>div:nth-child(3){gap:8px!important}
-.sl.wide #perception>div:nth-child(3)>div>p:first-child{font-size:28px!important}
-.sl.wide #perception>p{font-size:22px!important}
+.sl.wide #perception>p{grid-column:1;grid-row:2;font-size:22px!important}
+.sl.wide #perception .ew{grid-column:2;grid-row:1/3;align-self:center;display:flex;flex-direction:column;gap:24px}
+.sl.wide #perception .ew>div:first-child,.sl.wide #perception .ew>div:nth-child(2)>div{padding:0 20px;justify-content:space-between}
+.sl.wide #perception .ew>div:first-child p{font-size:24px!important}
+.sl.wide #perception .ew>div:nth-child(2){gap:16px!important}
+.sl.wide #perception .ew>div:nth-child(2)>div{padding-top:4px;padding-bottom:4px}
+.sl.wide #perception .ew>div:nth-child(2)>div>p:first-child{font-size:28px!important;white-space:nowrap}
+.sl.wide #perception .ew>div>p:last-child,.sl.wide #perception .ew>div:nth-child(2)>div>p:last-child{width:64px!important}
 /* 31P upload */
 .sl.wide #upload{padding:40px 160px!important;justify-content:space-between!important}
 .sl.wide #upload>div:nth-child(2){flex:none!important;width:1280px;gap:18px!important}
@@ -1276,8 +1281,9 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <section id="perception" data-section="주임단과 영업관리자가 서로를 보는 방식" style="background:#F7F6F3;color:#1E1E1C;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:700;color:#9A5B00;letter-spacing:1px">서로를 어떻게 느끼나</p>
-<h2 style="font-size:64px;font-weight:700;line-height:1.15">가장 큰 차이는 요청의 시간 여유입니다</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15">가장 큰 차이는<br>요청의 시간 여유입니다</h2>
 </div>
+<div class="ew">
 <div style="display:flex;align-items:center">
 <div style="width:var(--lw,600px);display:flex;gap:28px;align-items:center">
 <div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#FFA500;border-radius:50%"></div><p style="font-size:24px;font-weight:600">주임단</p></div>
@@ -1297,6 +1303,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <div style="display:flex;align-items:center;"><p style="width:var(--lw,600px);font-size:28px;">소통이 원활하다</p><div style="position:relative;width:calc(920px*var(--s,1));height:64px"><div style="position:absolute;left:0;top:47px;width:calc(920px*var(--s,1));height:2px;background:#DAD5CB"></div><div style="position:absolute;left:calc(609px*var(--s,1));top:45px;width:calc(138px*var(--s,1));height:6px;background:#CFC8BA"></div><div style="position:absolute;left:calc((597px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:calc((735px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:calc((577px + 32px)*var(--s,1) - 32px);top:0;width:64px;font-size:24px;text-align:center">3.6</p><p style="position:absolute;left:calc((715px + 32px)*var(--s,1) - 32px);top:0;width:64px;font-size:24px;text-align:center">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.6</p></div>
 <div style="display:flex;align-items:center;"><p style="width:var(--lw,600px);font-size:28px;">서로 존중하며 소통한다</p><div style="position:relative;width:calc(920px*var(--s,1));height:64px"><div style="position:absolute;left:0;top:47px;width:calc(920px*var(--s,1));height:2px;background:#DAD5CB"></div><div style="position:absolute;left:calc(626px*var(--s,1));top:45px;width:calc(111px*var(--s,1));height:6px;background:#CFC8BA"></div><div style="position:absolute;left:calc((614px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:calc((725px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:calc((594px + 32px)*var(--s,1) - 32px);top:0;width:64px;font-size:24px;text-align:center">3.7</p><p style="position:absolute;left:calc((705px + 32px)*var(--s,1) - 32px);top:0;width:64px;font-size:24px;text-align:center">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.5</p></div>
 <div style="display:flex;align-items:center;"><p style="width:var(--lw,600px);font-size:28px;">나는 상대의 업무를 이해한다</p><div style="position:relative;width:calc(920px*var(--s,1));height:64px"><div style="position:absolute;left:0;top:47px;width:calc(920px*var(--s,1));height:2px;background:#DAD5CB"></div><div style="position:absolute;left:calc(683px*var(--s,1));top:45px;width:calc(47px*var(--s,1));height:6px;background:#CFC8BA"></div><div style="position:absolute;left:calc((671px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#FFA500;border-radius:50%"></div><div style="position:absolute;left:calc((718px + 12px)*var(--s,1) - 12px);top:36px;width:24px;height:24px;background:#3F5468;border-radius:50%"></div><p style="position:absolute;left:calc((671px + 12px)*var(--s,1) - 12px - 40px);top:0;width:64px;font-size:24px;text-align:right">4.0</p><p style="position:absolute;left:calc((718px + 12px)*var(--s,1) - 12px);top:0;width:64px;font-size:24px;text-align:left">4.2</p></div><p style="width:144px;font-size:30px;font-weight:700;text-align:right">0.2</p></div>
+</div>
 </div>
 <p style="font-size:24px;color:#5A5A55">주임단 설문 6번 vs 영업관리자 설문 5번 · 5점 척도 평균 · 차이 큰 순</p>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;justify-content:space-between;align-items:center">
@@ -1912,7 +1919,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1228-0941</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1229-0939</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -3643,7 +3650,6 @@ if (MODE_SIM) slog(SIM ? "리허설 모드 시작" : "ENDPOINT가 비어 있어 
 </style>
 <style id="w31-fix-1219c">
 /* 20P 출처: 다른 설문 장처럼 왼쪽 아래 바닥선에 */
-.sl.wide #perception>p{margin-top:auto!important}
 /* 23P 출처 글씨 22px (다른 설문 장과 동일) */
 .sl.wide[data-id="issues"] p[style*="font-size:24px;color:#5A5A55"]{font-size:22px!important}
 </style>
