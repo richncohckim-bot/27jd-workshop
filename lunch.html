@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>1일차 점심 메뉴 선택 · RP 주임단 워크숍</title>
+<link rel="preload" href="fonts/IBMPlexSansKR-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<style>
+.opts.menu{gap:10px}
+.opts.menu label{padding:18px 16px;font-size:18px;font-weight:600}
+.opts.rank{flex-direction:row}
+.opts.rank label{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="logo.svg" alt="GoodRich"><span>전략HR팀</span></div>
+
+  <div class="hero">
+    <div class="eyebrow">1일차 · 1/8(금) 점심</div>
+    <h1>점심 메뉴를<br>골라 주세요</h1>
+    <p>골라 주신 메뉴로 미리 준비하겠습니다.</p>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <form id="form">
+    <div class="card">
+      <h2><label for="name">이름</label><span class="req">필수</span></h2>
+      <input type="text" id="name" maxlength="12" autocomplete="name" placeholder="예) 김굿리">
+      <div id="rankBox" hidden>
+        <p class="hint" style="margin-top:14px">이름이 같은 분이 있습니다. 직급을 골라 주세요.</p>
+        <div class="opts rank" id="ranks"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="mh">점심 메뉴<span class="req">필수</span></h2>
+      <div class="opts menu" id="menus" role="radiogroup" aria-labelledby="mh" style="margin-top:12px"></div>
+    </div>
+
+    <button class="btn orange" id="send" disabled>메뉴 보내기</button>
+    <div class="status" id="status" role="status"></div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="mark">✓</div>
+    <h2 id="mine"></h2>
+    <p id="who"></p>
+    <button class="btn ghost" id="edit">메뉴 바꾸기</button>
+  </div>
+
+  <div class="foot">문의: 전략HR팀 김현철 차장 02-6410-7245</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const MENUS = ["계절나물비빔밥", "토마토 돼지고기 김치 뚝배기"];   // Code_현장.gs의 LUNCH_MENUS와 같게
+const KEY = "rpws-lunch";
+setupNotice();
+$("#menus").innerHTML = MENUS.map(m => '<label><input type="radio" name="menu" value="' + esc(m) + '">' + esc(m) + "</label>").join("");
+
+const picked = n => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; };
+const cleanName = () => $("#name").value.replace(/\s/g, "");
+function say(t, err) { $("#status").className = "status" + (err ? " err" : ""); $("#status").textContent = t; }
+function check() { $("#send").disabled = cleanName().length < 2 || !picked("menu") || (!$("#rankBox").hidden && !picked("rank")); }
+function askRank(list) {
+  $("#ranks").innerHTML = list.map(r => '<label><input type="radio" name="rank" value="' + esc(r) + '">' + esc(r) + "</label>").join("");
+  $("#rankBox").hidden = false;
+}
+function showDone(d) {
+  $("#mine").textContent = d.menu;
+  $("#who").textContent = d.name + (d.rank ? " " + d.rank : "") + "님, 메뉴 선택이 끝났습니다.";
+  $("#form").hidden = true; $("#done").hidden = false;
+}
+
+/* 리허설(?sim=1): 저장하지 않고 화면 흐름만 확인 */
+async function send(p) {
+  if (!SIM) return api(p);
+  await new Promise(r => setTimeout(r, 400));
+  if (p.name === "김나영" && !p.rank) return { ok: false, error: "rank", ranks: ["주임", "과장"] };
+  if (p.name === "없는이름") return { ok: false, error: "notfound" };
+  return { ok: true, name: p.name, rank: p.rank || "주임", menu: p.menu };
+}
+
+$("#name").addEventListener("input", () => { $("#rankBox").hidden = true; $("#ranks").innerHTML = ""; say(""); check(); });
+$("#form").addEventListener("change", check);
+
+$("#form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if ($("#send").disabled) return;
+  $("#send").disabled = true;
+  say("보내는 중…");
+  try {
+    const r = await send({ kind: "lunch", name: cleanName(), rank: picked("rank"), menu: picked("menu") });
+    if (r.ok) {
+      const d = { name: r.name, rank: r.rank, menu: r.menu };
+      store(KEY, JSON.stringify(d));
+      say(""); showDone(d);
+      return;
+    }
+    if (r.error === "rank") { askRank(r.ranks); say("직급을 고른 뒤 다시 보내 주세요.", true); check(); return; }
+    if (r.error === "notfound") say("참석 명단에서 이름을 찾지 못했습니다. 이름을 다시 확인해 주세요.", true);
+    else if (r.error === "closed") say("메뉴 선택이 마감되었습니다. 바꾸실 분은 아래 문의처로 연락해 주세요.", true);
+    else throw new Error(r.error);
+  } catch (e) {
+    say("보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.", true);
+  }
+  check();
+});
+
+$("#edit").addEventListener("click", () => {
+  $("#done").hidden = true; $("#form").hidden = false;
+  say("다시 보내면 이전 선택을 대신합니다."); check();
+});
+
+try {
+  const d = JSON.parse(store(KEY) || "null");
+  if (d && MENUS.includes(d.menu)) {
+    $("#name").value = d.name;
+    document.querySelectorAll('input[name="menu"]').forEach(e => { e.checked = e.value === d.menu; });
+    showDone(d);
+  }
+} catch (e) {}
+check();
+</script>
+</body>
+</html>

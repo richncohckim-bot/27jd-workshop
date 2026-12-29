@@ -4,6 +4,7 @@
  * - 한줄다짐(pledge.html)      → "한줄다짐" 탭
  * - 만족도 조사(feedback.html) → "만족도" 탭
  * - 우수 사례 제출(submit.html) → "우수사례" 탭 + 구글 드라이브 폴더(제출자별)
+ * - 1일차 점심 메뉴(lunch.html) → "점심메뉴" 탭 (명단에 있는 이름의 줄에 메뉴·응답시각을 채움)
  * - 진행 화면(screen.html)이 GET으로 현황·사진·다짐·방배정을 읽어 갑니다.
  *   (방배정·본사참석은 '주임단 WS 참석여부' 시트의 '방배정'·'본사참석' 탭 — ROOM_SHEET_ID)
  *
@@ -22,6 +23,10 @@ const ROOM_SHEET_ID = '1Kw_JbB9QD0XMuxfo2zxcnVhANd8S8dqdyuVWAi_EdOQ';
 const ROOM_TAB = '방배정';
 // 본사참석: 같은 시트의 '본사참석' 탭 (No | 부서 | 이름 | 직급 | 한마디 | 참석) — 참석이 X가 아닌 줄만 진행 화면에 나옴
 const STAFF_TAB = '본사참석';
+// 점심메뉴 탭: No | 조 | 이름 | 직급 | 메뉴 | 응답시각 (명단은 시트에서 직접 관리, I2가 N이면 마감)
+const LUNCH_TAB = '점심메뉴';
+const LUNCH_OPEN = 'I2';
+const LUNCH_MENUS = ['계절나물비빔밥', '토마토 돼지고기 김치 뚝배기'];   // lunch.html의 MENUS와 같게
 const CASE_HEADERS = ['응답ID', '제출시각', '지점명', '이름', '담당 업무/근무 기간', '발표 제목',
   '1. 힘들었던 점', '2. 해 본 것', '3. 달라진 점', '4. 동료에게 한마디', '첨부 파일', '첨부 폴더'];
 
@@ -35,6 +40,7 @@ function doPost(e) {
     if (p.kind === 'pledge') return json_(savePledge_(p));
     if (p.kind === 'survey') return json_(saveSurvey_(p));
     if (p.kind === 'case') return json_(saveCase_(p));
+    if (p.kind === 'lunch') return json_(saveLunch_(p));
     if (p.kind === 'cleanup') return json_(cleanupTests_());
     return json_({ ok: false, error: 'unknown kind' });
   } catch (err) {
@@ -133,6 +139,30 @@ function saveCase_(p) {
   sh.appendRow([String(p.id || '').slice(0, 64), new Date(), s('branch', 40), s('name', 20), s('role', 100), s('title', 100),
     s('q1'), s('q2'), s('q3'), s('q4'), links.join('\n'), folderUrl]);
   return { ok: true };
+}
+
+/* 점심 메뉴: 명단에서 이름을 찾아 그 줄에 적습니다. 다시 보내면 덮어씁니다. 이름이 같으면 직급으로 구분합니다. */
+function saveLunch_(p) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LUNCH_TAB);
+  if (!sh || sh.getLastRow() < 2) return { ok: false, error: 'no list' };
+  if (String(sh.getRange(LUNCH_OPEN).getValue()).trim().toUpperCase() === 'N') return { ok: false, error: 'closed' };
+  const menu = String(p.menu || '');
+  if (LUNCH_MENUS.indexOf(menu) === -1) return { ok: false, error: 'bad menu' };
+  const norm = v => String(v || '').replace(/[\s\d]/g, '');   // '김민지2'처럼 뒤에 붙은 숫자는 무시
+  const name = norm(p.name);
+  const rank = String(p.rank || '').trim();
+  if (!name) return { ok: false, error: 'notfound' };
+  let hit = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues()
+    .map((r, i) => ({ row: i + 2, name: norm(r[2]), rank: String(r[3]).trim() }))
+    .filter(r => r.name === name);
+  if (!hit.length) return { ok: false, error: 'notfound' };
+  if (hit.length > 1) {
+    const ranks = hit.map(r => r.rank);
+    hit = hit.filter(r => r.rank === rank);
+    if (hit.length !== 1) return { ok: false, error: 'rank', ranks: ranks };
+  }
+  sh.getRange(hit[0].row, 5, 1, 2).setValues([[menu, new Date()]]);
+  return { ok: true, name: hit[0].name, rank: hit[0].rank, menu: menu };
 }
 
 /* ---------------- 조회 (GET) ---------------- */
