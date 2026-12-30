@@ -18,12 +18,12 @@ const EDU = (function () {
   "<h1>빈칸 채우기 완료</h1><ul id=\"ed-end\"></ul><img src=\"edu/owl-check.png\" alt=\"\">"
 ];
   /* 목차: 이름, 시간(분), 시작 화면, 끝 화면 */
-  const T = [["오프닝", 4, 2, 3], ["GoodRich One", 10, 4, 4], ["보이는 ARS", 12, 5, 6], ["필수 3종", 15, 7, 9], ["올치가이드 주임단 메뉴", 5, 10, 10], ["정리·질문", 4, 11, 11]];
+  const T = [["오프닝", 3, 2, 3], ["GoodRich One", 8, 4, 4], ["보이는 ARS", 8, 5, 6], ["필수 3종", 15, 7, 9], ["올치가이드 주임단 메뉴", 3, 10, 10], ["정리·질문", 3, 11, 11]];
   const STEP = [["필수3종서류<br>신규생성", "edu/step-1.jpg"], ["청약상품 검색<br>비교상품 자동 입력", "edu/step-2.jpg"], ["계피 동일 표시<br>계약자 정보 입력·저장", "edu/step-3.jpg"], ["문자 전송 또는<br>확인서 다운로드", "edu/step-4.jpg"]];
   const TITLES = ["빈칸을 채우는 50분", "오프닝 · 같은 우유, 새로운 마시는 법", "오프닝 · 무슨 맛 우유?", "GoodRich One 모바일 위촉", "고객용 보이는 ARS", "RP용 보이는 ARS", "우유의 빈칸, 필수 3종의 빈칸", "청약확정 전 필수 3종", "필수 3종 만들기", "올치가이드 주임단 업무 메뉴", "빈칸 채우기 완료 · 질문"];
-  const TIMES = ["09:55", "09:55 ~ 09:59", "09:55 ~ 09:59", "09:59 ~ 10:09", "10:09 ~ 10:21", "10:09 ~ 10:21", "10:21 ~ 10:36", "10:21 ~ 10:36", "10:21 ~ 10:36", "10:36 ~ 10:41", "10:41 ~ 10:45"];
+  const TIMES = ["09:55", "09:55 ~ 09:58", "09:55 ~ 09:58", "09:58 ~ 10:06", "10:06 ~ 10:14", "10:06 ~ 10:14", "10:14 ~ 10:29", "10:14 ~ 10:29", "10:14 ~ 10:29", "10:29 ~ 10:32", "10:32 ~ 10:35"];
   const NOTES = [
-    "② 빈칸을 채우는 50분 시작. 교육 담당자를 소개하고 마이크를 넘깁니다. 오른쪽 목차를 누르면 그 순서로 바로 갑니다. 순서: 오프닝 4분 → GoodRich One 10분 → 보이는 ARS 12분 → 필수 3종 15분 → 올치가이드 주임단 메뉴 5분 → 정리·질문 4분.",
+    "② 빈칸을 채우는 50분 시작. 교육 담당자를 소개하고 마이크를 넘깁니다. 오른쪽 목차를 누르면 그 순서로 바로 갑니다. 순서(40분): 오프닝 3분 → GoodRich One 8분 → 보이는 ARS 8분 → 필수 3종 15분 → 올치가이드 주임단 메뉴 3분 → 정리·질문 3분. 이어서 10:35에 소비자보호팀 민원처리 10분.",
     "클리커(→) 한 번: 영상 재생(약 1분) · 한 번 더: 다음 장. 영상이 나오지 않으면 화면의 재생 단추를 누릅니다.",
     "빈칸에 참석자가 부르는 이름을 적으면(4글자까지) 우유에 바로 나타납니다. 클리커(→) 한 번: 사람들이 채운 빈칸 사진 · 한 번 더: 다음 장.",
     "GoodRich One 모바일 위촉 8단계 (2026. 12. 11 오픈).",
@@ -33,7 +33,7 @@ const EDU = (function () {
     "서류를 하나씩 누르면 빈칸이 채워지고, 셋이 모두 채워지면 아래 띠가 '필수 3종 완료, 청약확정 진행'으로 바뀝니다. 클리커(→)는 바로 다음 장으로 갑니다.",
     "클리커(→)를 누를 때마다 만들기 4단계가 차례로 나오고, 네 번째 다음에 다음 장으로 갑니다. 그림을 누르면 크게 보입니다.",
     "올치가이드 주임단 업무 메뉴.",
-    "정리와 질문 4분. 10:45에 '어제 우리가 찾은 것'으로 이어집니다. 끝나면 담당자께 감사 인사를 드리고 마이크를 받습니다."];
+    "정리와 질문 3분. 끝나면 담당자께 감사 인사를 드리고, 10:35에 소비자보호팀 '민원처리 프로세스'로 이어 갑니다."];
   const N = SECS.length, q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
   const num = id => { const m = /^edu(\d+)$/.exec(id || ""); return m ? +m[1] : 0; };
   const max = id => ({ 2: 1, 3: 1, 9: STEP.length - 1 })[num(id)] || 0;
@@ -53,7 +53,7 @@ const EDU = (function () {
       return { id: "edu" + (k + 1), title: TITLES[k], section: "2일차 ② 빈칸을 채우는 50분", time: "2일차 " + TIMES[k], notes: NOTES[k] };
     });
     DECK.splice(at, 0, ...add);
-    q("#ed-toc").innerHTML = T.map(t => '<button data-ed="' + t[2] + '"><span class="sq"></span>' + t[0] + "<b>" + t[1] + "분</b></button>").join("");
+    q("#ed-toc").innerHTML = T.map(t => '<button data-ed="' + t[2] + '"><span class="sq"></span>' + t[0] + "<b>" + t[1] + "분</b></button>").join("") + '<button data-go="claim1"><span class="sq"></span>민원처리<b>10분</b></button>';
     q("#ed-end").innerHTML = T.slice(1, 5).map(t => '<li><span class="sq"></span>' + t[0] + "</li>").join("");
     q("#ed-st").innerHTML = STEP.map((s, i) => '<button data-i="' + i + '">' + s[0] + "</button>").join("");
     qa(".ed-bar").forEach((b, k) => b.querySelectorAll(".ed-jump button").forEach((x, i) => x.classList.toggle("on", k + 2 >= T[i][2] && k + 2 <= T[i][3])));
@@ -61,7 +61,7 @@ const EDU = (function () {
   }
   function wire() {
     vid = q("#ed-vid");
-    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".ed button"); if (!b) return; if (b.dataset.ed) goId("edu" + b.dataset.ed); b.blur(); });
+    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".ed button"); if (!b) return; if (b.dataset.ed) goId("edu" + b.dataset.ed); if (b.dataset.go) goId(b.dataset.go); b.blur(); });
     q("#ed-st").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.step = +b.dataset.i; refresh(); } });
     q("#ed-sti").onclick = () => { const on = !q("#ed-sti").classList.contains("big"); big(on); send({ big: on }); };
     q("#ed-show").onclick = () => { S.step = 1; refresh(); };
@@ -118,7 +118,7 @@ const EDU = (function () {
       if (n === 8 && prevI < i) { qa("#ed8 .doc .sq").forEach(x => x.classList.remove("f")); docs(); }
     }
     far = Math.max(far, n);
-    qa("#ed-toc .sq").forEach((x, k) => x.classList.toggle("f", far > T[k][3] || far === N));
+    qa("#ed-toc [data-ed] .sq").forEach((x, k) => x.classList.toggle("f", far > T[k][3] || far === N));
     draw(id);
   }
   const step = (id, d) => { const k = S.step + d; if (!num(id) || k < 0 || k > max(id) || (num(id) === 2 && d < 0)) return false; S.step = k; refresh(); return true; };
