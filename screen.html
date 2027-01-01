@@ -825,7 +825,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 <h3 style="font-size:30px;font-weight:700">주관식에서 반복된 주제</h3>
 <div style="display:flex;justify-content:space-between;align-items:center;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:12px;padding:20px 28px"><p style="font-size:28px;font-weight:600">배서·수납 등 계약변경 요청</p><p style="font-size:26px;font-weight:700;color:#9A5B00">18명</p></div>
 <div style="display:flex;justify-content:space-between;align-items:center;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:12px;padding:20px 28px"><p style="font-size:28px;font-weight:600">저업적·유예 공문</p><p style="font-size:26px;font-weight:700;color:#9A5B00">16명</p></div>
-<div style="display:flex;justify-content:space-between;align-items:center;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:12px;padding:20px 28px"><p style="font-size:28px;font-weight:600">설계사가 직접 할 업무까지 요청</p><p style="font-size:26px;font-weight:700;color:#9A5B00">11명</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:12px;padding:20px 28px"><p style="font-size:28px;font-weight:600">RP가 직접 할 업무까지 요청</p><p style="font-size:26px;font-weight:700;color:#9A5B00">11명</p></div>
 <div style="display:flex;justify-content:space-between;align-items:center;background:#FDFCFA;border:1px solid #E4E1DA;border-radius:12px;padding:20px 28px"><p style="font-size:28px;font-weight:600">지원금·본사 안내가 주임단에게만</p><p style="font-size:26px;font-weight:700;color:#9A5B00">10명</p></div>
 <p style="font-size:24px;color:#5A5A55">주임단 설문 4·14·15번 주관식을 키워드로 1차 분류 · 언급한 응답자 수</p>
 </div>
@@ -1337,7 +1337,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v0101-1456</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v0101-1633</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -1700,10 +1700,10 @@ function buildExtras() {
     { q: "주임단 절반 이상은<br>초과근무 없이 정시에 퇴근한다", ans: "O", src: "사전 설문 5번", fact: "초과근무 ‘없음’ 55% · 65명 중 36명" },
     { q: "주임단이 꼽은 ‘함께 일할 때 어려운 점’<br>1위는 ‘촉박한 요청’이다", ans: "O", src: "사전 설문 7번", fact: "1위 촉박한 요청 · 65명 중 31명" },
     { q: "주임단 절반 이상은<br>“내 역할과 업무 범위가 분명하다”고 느낀다", ans: "X", src: "사전 설문 10번", fact: "그렇다(4~5점) 40% · 65명 중 26명" },
-    { q: "주임단 절반 이상은 영업관리자·설계사와<br>서로 존중하며 소통한다고 느낀다", ans: "O", src: "사전 설문 6-6번", fact: "그렇다(4~5점) 60% · 65명 중 39명" },
+    { q: "주임단 절반 이상은 영업관리자·RP와<br>서로 존중하며 소통한다고 느낀다", ans: "O", src: "사전 설문 6-6번", fact: "그렇다(4~5점) 60% · 65명 중 39명" },
     { q: "생성형 AI를 “써본 적 없다”고 답한<br>주임단이 가장 많다", ans: "X", src: "사전 설문 16번", fact: "1위는 ‘개인적으로만 사용’ 55% · 써본 적 없음 22%" },
     { q: "주임단 절반 이상은<br>연차를 필요할 때 쓸 수 있다고 느낀다", ans: "X", src: "사전 설문 11-5번", fact: "그렇다(4~5점) 49% · 65명 중 32명" },
-    { q: "주임단 절반 이상은 설계사 30명 이상인<br>사무실에서 일한다", ans: "O", src: "사전 설문 2번", fact: "30명 이상 사무실 77% · 65명 중 50명" },
+    { q: "주임단 절반 이상은 RP 30명 이상인<br>사무실에서 일한다", ans: "O", src: "사전 설문 2번", fact: "30명 이상 사무실 77% · 65명 중 50명" },
     /* 연장 3문제: 9번 뒤에도 3명 이상 남았을 때 */
     { q: "주임단이 가장 필요하다고 꼽은 지원<br>1위는 ‘자기계발·교육비’다", ans: "X", src: "사전 설문 12번", fact: "1위는 식대·교통비 · 65명 중 34명", ext: 1 },
     { q: "주임단이 가장 필요하다고 꼽은 지원<br>2위는 ‘휴가·휴식 지원’이다", ans: "O", src: "사전 설문 12번", fact: "2위 휴가·휴식 지원 25명 · 3위 대체 인력 지원 24명", ext: 1 },
@@ -1735,9 +1735,8 @@ function buildExtras() {
 </style>`);
   const NHD = (t, r) => '<div class="nhd"><div class="l"><img src="logo.svg" alt="GoodRich"><b>' + t + '</b></div><span>' + (r || "1/8(금) · 보코 서울 명동 연회장") + '</span></div>';
   const NX = ["A", "B", "C"];   // 교류 테이블 (17~18시 3개 추가 · 빙고 4번 칸 주인공 + 1~6조 1명씩 = 16명 · 전략HR팀 5석 A1·B1·C3 · 본사 게스트 1석 C)
-  const NSEAT = (() => {   // 아침 자리배치도와 같은 조 테이블 10개 + 교류 테이블 A·B·C · 테이블당 8석
+  const NSEAT = (() => {   // 아침 자리배치도와 같은 조 테이블 10개 · 테이블당 8석
     const T = [[267.95, 369.4], [410.3, 369.4], [552.65, 369.4], [195.8, 513.7], [340.1, 513.7], [480.5, 513.7], [624.8, 513.7], [267.95, 658], [410.3, 658], [552.65, 658]];
-    const XT = [[267.95, 822, "mmmm-hmm"], [410.3, 822, "mmmm-hmm"], [552.65, 822, "mmmmehhh"]];   // 자리 0~7: m 주임단 · h 전략HR · e 본사 게스트(C 1석) · - 빈자리
     const Sc = 1.12, ox = 1920 - 110 - 593 * Sc, oy = 1080 - 80 - 811 * Sc, X = x => ox + (x - 110) * Sc, Y = y => oy + (y - 190) * Sc;
     let g = '<rect x="' + X(110) + '" y="' + Y(190) + '" width="' + 593 * Sc + '" height="' + 811 * Sc + '" fill="#fff" stroke="#1E1E1C" stroke-width="3"/>'
       + '<rect x="' + X(254.3) + '" y="' + Y(203.65) + '" width="' + 312 * Sc + '" height="' + 43 * Sc + '" rx="6" fill="#1E1E1C"/><text x="' + X(410.3) + '" y="' + Y(232.9) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">스크린</text>'
@@ -1745,14 +1744,9 @@ function buildExtras() {
     const R = 35.1 * Sc, dot = (cx, cy, k, kind) => { const a = -Math.PI / 2 + k * Math.PI / 4, sx = cx + (R + 22) * Math.cos(a), sy = cy + (R + 22) * Math.sin(a);
       return kind === "-" ? "" : kind === "e" ? '<circle cx="' + sx + '" cy="' + sy + '" r="10.5" fill="#fff" stroke="#6B6862" stroke-width="2" stroke-dasharray="4 3"/>' : kind === "h" ? '<circle cx="' + sx + '" cy="' + sy + '" r="10.5" fill="#8F8B83"/>' : '<circle cx="' + sx + '" cy="' + sy + '" r="10.5" fill="#FFA500"/>'; };
     T.forEach(([x, y], i) => {
-      const cx = X(x), cy = Y(y);
+      const cx = X(x), cy = Y(y + 80);
       g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="#1E1E1C" stroke-width="2.5"/><text x="' + cx + '" y="' + (cy + 9) + '" text-anchor="middle" font-size="26" font-weight="900">' + (i + 1) + '<tspan font-size="15">조</tspan></text>';
-      for (let k = 0; k < 8; k++) g += dot(cx, cy, k, k === 2 || k === 6 || (i >= 8 && k === 4) ? "e" : "m");   // 1~8조 본사 2석 · 9·10조 3석
-    });
-    XT.forEach(([x, y, m], i) => {
-      const cx = X(x), cy = Y(y);
-      g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#FFF1D6" stroke="#1E1E1C" stroke-width="3" stroke-dasharray="7 5"/><text x="' + cx + '" y="' + (cy + 9) + '" text-anchor="middle" font-size="26" font-weight="900" fill="#C77700">' + NX[i] + '</text>';
-      for (let k = 0; k < 8; k++) g += dot(cx, cy, k, m[k]);
+      for (let k = 0; k < 8; k++) g += dot(cx, cy, k, (i >= 6 && k === 4) || (i >= 8 && k === 0) ? "-" : "m");   // 입장 때 모습: 1~6조 8명 · 7·8조 7명 · 9·10조 6명 = 74명 (교류 테이블은 40P에서 공개)
     });
     return g;
   })();
@@ -1768,8 +1762,8 @@ function buildExtras() {
       { title: "객실 배정", section: "1일차 저녁", time: "1일차 17:00", notes: "누가 누구와 같은 방을 쓰는지 보여 주는 장. 이름을 입력하면 그 방이 표시됩니다. 객실 명단은 ‘주임단 WS 참석여부’ 시트의 ‘방배정’ 탭(이름1·이름2)에서 이 장에 들어올 때마다 새로 읽어 옴(시트를 고치면 이 장에 다시 들어올 때 반영). 같은 내용을 A4 출력물로도 준비." }],
     ["n-seat", '<section class="nsec">' + '<div style="position:absolute;left:110px;top:64px;display:flex;align-items:baseline;gap:22px"><img src="logo.svg" alt="GoodRich" style="height:42px"><b style="font-size:28px;color:#C77700">' + NNAME + '</b><span style="font-size:24px;color:#6B6862">1/8(금) · 보코 서울 명동 연회장</span></div>'
       + '<div style="position:absolute;left:110px;top:230px;font-size:128px;font-weight:900;line-height:1.12;letter-spacing:-3px">오늘 저녁,<br><span style="color:#FFA500">우리 조 자리</span></div>'
-      + '<div style="position:absolute;left:110px;top:560px;display:flex;flex-direction:column;gap:16px;font-size:34px"><span><b style="color:#FFA500">●</b>&nbsp; 주임단 <span class="nMem">74</span></span><span><b style="color:#6B6862">◌</b>&nbsp; 본사 임직원석 <span class="nEmp">24</span></span><span><b style="color:#8F8B83">●</b>&nbsp; 전략HR팀 5</span><span><b style="display:inline-block;width:30px;height:30px;border-radius:50%;border:3px dashed #1E1E1C;background:#FFF1D6;vertical-align:-4px"></b>&nbsp; 교류 테이블 A · B · C</span></div>'
-      + '<div style="position:absolute;left:110px;top:800px;width:880px;font-size:28px;line-height:1.55;color:#6B6862">아침과 같은 조, 같은 테이블에 앉아 주세요.<br>빈자리는 잠시 뒤 <b style="color:#1E1E1C">‘오늘 저녁, 저와 함께해요’</b> 초대로 채워집니다.</div>'
+      + '<div style="position:absolute;left:110px;top:560px;display:flex;flex-direction:column;gap:16px;font-size:34px"><span><b style="color:#FFA500">●</b>&nbsp; 주임단 <span class="nMem">74</span></span></div>'
+      + '<div style="position:absolute;left:110px;top:800px;width:880px;font-size:28px;line-height:1.55;color:#6B6862">아침과 같은 조, 같은 테이블에 앉아 주세요.<br>잠시 뒤 <b style="color:#1E1E1C">‘오늘 저녁, 저와 함께해요’</b>에서 본사 임직원을 만납니다.</div>'
       + '<svg width="1920" height="1080" style="position:absolute;left:0;top:0" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif">' + NSEAT + '</svg></section>',
       { title: NNAME + " 대기화면", section: "1일차 저녁", time: "1일차 18:00 · 입장", notes: "입장하는 동안 띄워 두는 장. 테이블당 8석. 입장 때는 모두 아침과 같은 조 테이블에 앉고(교류 테이블 설명은 하지 않음), 다음 장 '저녁 교류 테이블 발표' 뒤 4번 칸 주인공 등 16명이 A·B·C(호텔이 17~18시에 3개 추가 세팅)로 이동합니다. 화면의 빈자리(점선)는 이동 후 본사 임직원석: 1~8조 2석, 9·10조 3석(9조 장희연·10조 홍고운 석식 불참), C 1석. 회색 점은 전략HR팀 자리(A·B 1석, C 3석). 주임단 74 + 본사 23 + 전략HR 5 = 102명(13테이블 104석, A·B에 한 자리씩 여유). 임직원은 입구 쪽 대기석에서 기다립니다. 배경음악이 낮게 흐릅니다(화면 한 번 클릭 필요)." }],
     ["n-xreveal", "<section style=\"background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:space-between\"><div style=\"position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500\"></div><div style=\"display:flex;flex-direction:column;gap:20px\"><p style=\"font-size:28px;font-weight:700;color:#FFA500;letter-spacing:1px\">저녁 교류 테이블</p><h1 style=\"font-size:96px;font-weight:700;line-height:1.15\">주임단 공감 빙고 <span style=\"color:#FFA500\">4번 칸</span>을 기억해 주세요</h1></div><div style=\"display:flex;align-items:center;gap:40px;background:#2C2C29;border-radius:20px;padding:36px 44px\"><div style=\"flex:0 0 96px;height:96px;border-radius:50%;background:#FFA500;color:#1E1E1C;display:grid;place-items:center;font-size:52px;font-weight:900\">4</div><p style=\"flex:1;font-size:44px;font-weight:700\">오늘 처음 만난 조원이 5명 이상이다</p><p style=\"font-size:32px;font-weight:700;color:#FFA500;border:3px dashed #FFA500;border-radius:14px;padding:14px 32px\">○○○</p></div><div style=\"display:flex;gap:28px\"><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">01</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">4번 칸 주인공은<br>교류 테이블로</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\"><b style=\"color:#FFA500\">A</b> 1~3조 · <b style=\"color:#FFA500\">B</b> 4~6조 · <b style=\"color:#FFA500\">C</b> 7~10조</p></div><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">02</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">1~6조 두 분, 7~10조 한 분</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\">1~6조는 4번에 해당하는 조원 한 분이 함께 갑니다</p></div><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">03</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">조장은 우리 조 테이블의 호스트</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\">우리 조에 오시는 본사 손님을 맞이합니다</p></div></div><div style=\"position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;align-items:center\"><p style=\"font-size:24px;color:#8F8B83\">4번 칸이 비었거나 조장이면, 4번에 해당하는 다른 조원이 갑니다</p></div></section>",
