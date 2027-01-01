@@ -1922,7 +1922,7 @@ body.big #bingo-ask .ba-c{justify-content:flex-start;padding-top:84px}
 
 <div class="hud" id="hud">
   <button id="bPrev" title="이전 (←)">◀</button>
-  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v1231-2144</span>
+  <span class="pos" id="pos"></span><span class="frogchip" id="frogChip" style="display:none">개구리 끔</span><span style="color:#77736b;font-size:12px;padding:0 6px">v0101-1351</span>
   <button id="bNext" title="다음 (→)">▶</button>
   <button id="bGrid" title="G">목록 G</button>
   <button id="bNotes" title="N">메모 N</button>
@@ -2275,11 +2275,11 @@ function buildExtras() {
   }, 4000);
   /* ============================================================
      1일차 저녁 · 소통의 시간 (18:00~20:00, 보코 연회장)
-     자리배치도(10석) → 오늘 저녁, 저와 함께해요(설문 22번) → 임직원 자기소개(게임) → 조별 지명
+     자리배치도(10석) → 오늘 저녁, 저와 함께해요(설문 22번) → 임직원 자기소개(게임) → 조별 초대
      → 식사 배경화면 → 본사 OX 퀴즈 9문제(+연장 3문제·숫자 맞히기는 덱 맨 뒤) → 게임 끝 → 잘 알G 됐으니(테이블 이야깃거리) → Good Night
      ▼ 당일 전까지 채울 것: NSTAFF(임직원 23명 부서·이름·한마디), NTOP(설문 22번 많이 꼽힌 팀), OXQ 정답(입력 완료 12/11)
      ============================================================ */
-  const NSTAFF = Array.from({ length: 23 }, (_, k) => ({ dept: "[부서]", name: "[이름 " + (k + 1) + "]", say: "[한마디: 지명받을 수 있는 한 줄]" }));
+  const NSTAFF = Array.from({ length: 23 }, (_, k) => ({ dept: "[부서]", name: "[이름 " + (k + 1) + "]", say: "[한마디: 초대받을 수 있는 한 줄]" }));
   const NTOP = [["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0], ["[팀명]", 0]];
   const OXQ = [
     { q: "오늘 함께한 주임단은<br>전국 14개 지역에서 왔다", ans: "O", src: "참석 명단", fact: "참석 명단 기준 14개 지역" },
@@ -2356,7 +2356,7 @@ function buildExtras() {
     ["n-seat", '<section class="nsec">' + '<div style="position:absolute;left:110px;top:64px;display:flex;align-items:baseline;gap:22px"><img src="logo.svg" alt="GoodRich" style="height:42px"><b style="font-size:28px;color:#C77700">' + NNAME + '</b><span style="font-size:24px;color:#6B6862">1/8(금) · 보코 서울 명동 연회장</span></div>'
       + '<div style="position:absolute;left:110px;top:230px;font-size:128px;font-weight:900;line-height:1.12;letter-spacing:-3px">오늘 저녁,<br><span style="color:#FFA500">우리 조 자리</span></div>'
       + '<div style="position:absolute;left:110px;top:560px;display:flex;flex-direction:column;gap:16px;font-size:34px"><span><b style="color:#FFA500">●</b>&nbsp; 주임단 <span class="nMem">74</span></span><span><b style="color:#6B6862">◌</b>&nbsp; 본사 임직원석 <span class="nEmp">24</span></span><span><b style="color:#8F8B83">●</b>&nbsp; 전략HR팀 5</span><span><b style="display:inline-block;width:30px;height:30px;border-radius:50%;border:3px dashed #1E1E1C;background:#FFF1D6;vertical-align:-4px"></b>&nbsp; 교류 테이블 A · B · C</span></div>'
-      + '<div style="position:absolute;left:110px;top:800px;width:880px;font-size:28px;line-height:1.55;color:#6B6862">아침과 같은 조, 같은 테이블에 앉아 주세요.<br>빈자리는 잠시 뒤 <b style="color:#1E1E1C">‘오늘 저녁, 저와 함께해요’</b> 지명으로 채워집니다.</div>'
+      + '<div style="position:absolute;left:110px;top:800px;width:880px;font-size:28px;line-height:1.55;color:#6B6862">아침과 같은 조, 같은 테이블에 앉아 주세요.<br>빈자리는 잠시 뒤 <b style="color:#1E1E1C">‘오늘 저녁, 저와 함께해요’</b> 초대로 채워집니다.</div>'
       + '<svg width="2304" height="768" style="position:absolute;left:0;top:0" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif">' + NSEAT + '</svg></section>',
       { title: NNAME + " 대기화면", section: "1일차 저녁", time: "1일차 18:00 · 입장", notes: "입장하는 동안 띄워 두는 장. 테이블당 8석. 입장 때는 모두 아침과 같은 조 테이블에 앉고(교류 테이블 설명은 하지 않음), 다음 장 '저녁 교류 테이블 발표' 뒤 4번 칸 주인공 등 17명이 A·B·C(호텔이 17~18시에 3개 추가 세팅)로 이동합니다. 화면의 빈자리(점선)는 이동 후 본사 임직원석: 1~7조 2석, 8~10조 3석(9조 장희연·10조 홍고운 석식 불참, 8조는 2명이 교류 테이블로). 회색 점은 전략HR팀 자리(A·B 1석, C 3석). 주임단 74 + 본사 23 + 전략HR 5 = 102명(13테이블 104석, A·B에 한 자리씩 여유). 임직원은 입구 쪽 대기석에서 기다립니다. 배경음악이 낮게 흐릅니다(화면 한 번 클릭 필요)." }],
     ["n-xreveal", "<section style=\"background:#1E1E1C;color:#F7F6F3;font-family:'IBM Plex Sans KR', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:space-between\"><div style=\"position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500\"></div><div style=\"display:flex;flex-direction:column;gap:20px\"><p style=\"font-size:28px;font-weight:700;color:#FFA500;letter-spacing:1px\">저녁 교류 테이블</p><h1 style=\"font-size:96px;font-weight:700;line-height:1.15\">주임단 공감 빙고 <span style=\"color:#FFA500\">4번 칸</span>을 기억해 주세요</h1></div><div style=\"display:flex;align-items:center;gap:40px;background:#2C2C29;border-radius:20px;padding:36px 44px\"><div style=\"flex:0 0 96px;height:96px;border-radius:50%;background:#FFA500;color:#1E1E1C;display:grid;place-items:center;font-size:52px;font-weight:900\">4</div><p style=\"flex:1;font-size:44px;font-weight:700\">오늘 처음 만난 조원이 5명 이상이다</p><p style=\"font-size:32px;font-weight:700;color:#FFA500;border:3px dashed #FFA500;border-radius:14px;padding:14px 32px\">○○○</p></div><div style=\"display:flex;gap:28px\"><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">01</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">4번 칸 주인공은<br>교류 테이블로</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\"><b style=\"color:#FFA500\">A</b> 1~3조 · <b style=\"color:#FFA500\">B</b> 4~6조 · <b style=\"color:#FFA500\">C</b> 7~10조</p></div><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">02</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">1~6조와 8조는 한 명 더</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\">4번 문장에 해당하는 조원 1명이 함께 갑니다</p></div><div style=\"flex:1;display:flex;flex-direction:column;gap:12px;border-top:4px solid #FFA500;padding-top:24px\"><p style=\"font-size:26px;font-weight:700;color:#FFA500\">03</p><h3 style=\"font-size:36px;font-weight:700;line-height:1.3\">조장은 우리 조 테이블의 호스트</h3><p style=\"font-size:26px;color:#C9C5BC;line-height:1.5\">우리 조에 오시는 본사 손님을 맞이합니다</p></div></div><div style=\"position:absolute;left:128px;right:128px;bottom:64px;height:36px;display:flex;align-items:center\"><p style=\"font-size:24px;color:#8F8B83\">4번 칸이 비었거나 조장이면, 4번에 해당하는 다른 조원이 갑니다</p></div></section>",
@@ -2364,20 +2364,20 @@ function buildExtras() {
     ["n-invite", '<section class="nsec">' + NHD(NNAME) + '<div style="position:absolute;left:110px;top:230px;width:1700px"><div style="font-size:30px;font-weight:800;color:#FFA500">오늘 저녁, 저와 함께해요</div>'
       + '<div style="font-size:84px;font-weight:900;line-height:1.2;margin-top:24px">오늘 이 자리의 본사 임직원은<br><span style="color:#FFA500">여러분이 직접 꼽은 분들</span>입니다</div>'
       + '<div style="font-size:32px;color:#6B6862;margin-top:34px">사전 설문 22번 「저녁에 함께하고 싶은 본사 직원·팀」</div></div></section>',
-      { title: "오늘 저녁, 저와 함께해요", section: "1일차 저녁", time: "1일차 18:10", notes: "본사 임직원이 설문 22번에서 주임단이 꼽은 분들이라는 것을 알립니다. 이어서 임직원 자기소개(게임)를 소개: 부서·이름·한마디, 한마디로 지명받으면 선물." }],
+      { title: "오늘 저녁, 저와 함께해요", section: "1일차 저녁", time: "1일차 18:10", notes: "본사 임직원이 설문 22번에서 주임단이 꼽은 분들이라는 것을 알립니다. 이어서 임직원 자기소개(게임)를 소개: 부서·이름·한마디, 한마디로 초대받으면 선물." }],
     ["n-intro", '<section class="nsec">' + NHD("오늘 저녁, 저와 함께해요", '자기소개 <b id="nPos" style="color:#C77700">1</b> / <span class="nStaffN">' + NSTAFF.length + '</span>')
       + ''
       + '<div id="nDept" style="position:absolute;left:110px;top:300px;font-size:38px;color:#6B6862"></div><div id="nName" style="position:absolute;left:110px;top:350px;font-size:110px;font-weight:900"></div>'
       + '<div style="position:absolute;left:110px;right:110px;top:560px;background:#fff;border-left:12px solid #FFA500;border-radius:16px;padding:46px 56px;box-shadow:0 6px 20px rgba(0,0,0,.06)"><div style="font-size:26px;color:#C77700;font-weight:800;margin-bottom:14px">한마디</div><div id="nSay" style="font-size:66px;font-weight:800;line-height:1.3"></div></div>'
       + '<div style="position:absolute;left:110px;right:110px;bottom:70px;height:10px;background:#E8E4DC;border-radius:6px"><div id="nBar" style="width:0;height:100%;background:#FFA500;border-radius:6px;transition:width .3s"></div></div></section>',
-      { title: "임직원 자기소개", section: "1일차 저녁", time: "1일차 18:10 ~ 18:20", notes: "클리커 한 번에 다음 사람. 1인 20초 안팎(부서·이름·한마디). 마지막 사람 다음은 조별 지명으로 넘어갑니다." }],
-    ["n-draft", '<section class="nsec">' + NHD("조별 지명", "발표 조 먼저, 이어서 스티커 많은 순 · 1~5순위 지명 = 선물")
-      + '<div style="position:absolute;left:110px;top:170px;width:300px"><div id="nOrdEd" style="height:40px;display:flex;align-items:center;font-size:24px;font-weight:800;color:#6B6862;margin-bottom:10px;cursor:pointer" title="갤러리 워크 스티커가 많은 순서로 자동 설정 · 눌러서 직접 바꿀 수도 있음">지명 순서 · 발표 조 → 스티커 순 ✎</div><div class="nord" id="nOrd"></div>'
+      { title: "임직원 자기소개", section: "1일차 저녁", time: "1일차 18:10 ~ 18:20", notes: "클리커 한 번에 다음 사람. 1인 20초 안팎(부서·이름·한마디). 마지막 사람 다음은 조별 초대로 넘어갑니다." }],
+    ["n-draft", '<section class="nsec">' + NHD("조별 초대", "발표 조 먼저, 이어서 스티커 많은 순 · 1~5순위 초대 = 선물")
+      + '<div style="position:absolute;left:110px;top:170px;width:300px"><div id="nOrdEd" style="height:40px;display:flex;align-items:center;font-size:24px;font-weight:800;color:#6B6862;margin-bottom:10px;cursor:pointer" title="갤러리 워크 스티커가 많은 순서로 자동 설정 · 눌러서 직접 바꿀 수도 있음">초대 순서 · 발표 조 → 스티커 순 ✎</div><div class="nord" id="nOrd"></div>'
       + '<div id="nTurn" style="margin-top:14px;font-size:22px;color:#6B6862;line-height:1.5"></div><div id="nReset" style="margin-top:10px;font-size:18px;color:#A39E94;cursor:pointer" title="두 번 눌러 처음부터">↺ 처음부터(두 번 클릭)</div></div>'
-      + '<div style="position:absolute;left:450px;top:170px;width:350px"><div style="height:40px;display:flex;align-items:center;font-size:24px;font-weight:800;color:#C77700;margin-bottom:10px">선물 지명 5명</div><div id="nGift" style="display:flex;flex-direction:column;gap:12px"></div></div>'
+      + '<div style="position:absolute;left:450px;top:170px;width:350px"><div style="height:40px;display:flex;align-items:center;font-size:24px;font-weight:800;color:#C77700;margin-bottom:10px">선물 초대 5명</div><div id="nGift" style="display:flex;flex-direction:column;gap:12px"></div></div>'
       + '<div id="nHead" style="position:absolute;left:840px;right:110px;top:170px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;color:#6B6862"></div>'
       + '<div id="nCards" style="position:absolute;left:840px;right:110px;top:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div></section>',
-      { title: "조별 지명", section: "1일차 저녁", time: "1일차 18:20 ~ 18:30", notes: "지명 순서는 오후 투표를 불러와 발표 조(주제별로 가장 많은 공감)를 먼저, 나머지는 스티커 많은 순(동점은 조 번호 순, ✎로 직접 변경 가능). 스티커 1~5위 조가 차례로 임직원 카드를 눌러 1명씩 지명 → 가운데 ‘선물 지명 5명’에 쌓입니다(마지막 지명을 다시 누르면 되돌림). 5명이 차면 나머지 18명은 남은 빈자리에 자동 배치(부서가 고르게 섞이게). 어색하면 ‘다시 섞기’." }],
+      { title: "조별 초대", section: "1일차 저녁", time: "1일차 18:20 ~ 18:30", notes: "초대 순서는 오후 투표를 불러와 발표 조(주제별로 가장 많은 공감)를 먼저, 나머지는 스티커 많은 순(동점은 조 번호 순, ✎로 직접 변경 가능). 스티커 1~5위 조가 차례로 임직원 카드를 눌러 1명씩 초대 → 가운데 ‘선물 초대 5명’에 쌓입니다(마지막 초대를 다시 누르면 되돌림). 5명이 차면 나머지 18명은 남은 빈자리에 자동 배치(부서가 고르게 섞이게). 어색하면 ‘다시 섞기’." }],
     ["n-bg", '<section class="nsec" style="background:#1E1E1C;color:#F7F6F3"><div class="nsnow"></div><div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#FFA500"></div>'
       + '<div style="position:absolute;left:150px;top:330px"><img src="logo.svg" alt="GoodRich" style="height:60px"><div style="font-size:110px;font-weight:900;margin-top:30px;line-height:1.25;letter-spacing:-2px">오늘 함께한 사람과,<br>한 테이블에서 <span style="font-size:84px;color:#FFA500">: ' + NNAME + '</span></div></div>'
       + '<button class="nbtn" data-go="n-night" style="position:absolute;right:120px;bottom:70px;background:transparent;color:#8A867E;border-color:#4A4844;font-size:22px;padding:10px 22px">마무리 ›</button></section>',
@@ -2389,12 +2389,12 @@ function buildExtras() {
     + '<div style="position:absolute;left:150px;bottom:90px;font-size:30px;color:#fff;opacity:.85">마지막까지 남은 2명에게 선물을 드립니다</div><div class="oxh" style="left:1440px;height:650px;--r:5deg;--d:0.25s;z-index:1"><div style="position:absolute;left:137px;top:0;width:6px;height:430px;background:#fff;border-radius:6px;box-shadow:0 0 2px rgba(0,0,0,.15)"></div><div style="position:absolute;left:0;top:400px;width:280px;height:250px;border-radius:24px;background:#fff;border:6px solid #1E1E1C;box-shadow:0 18px 36px rgba(0,0,0,.2)"><div style="position:absolute;left:50%;top:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#EDE9E1;border:5px solid #B9B3A6;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;font-weight:900;color:#1E1E1C;padding-top:14px">X</div></div></div><div class="oxh" style="left:1230px;height:810px;--r:-4deg;--d:0s;z-index:2"><div style="position:absolute;left:137px;top:0;width:6px;height:590px;background:#fff;border-radius:6px;box-shadow:0 0 2px rgba(0,0,0,.15)"></div><div style="position:absolute;left:0;top:560px;width:280px;height:250px;border-radius:24px;background:#fff;border:6px solid #FFF;box-shadow:0 18px 36px rgba(0,0,0,.2)"><div style="position:absolute;left:50%;top:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#EDE9E1;border:5px solid #B9B3A6;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;font-weight:900;color:#FFA500;padding-top:14px">O</div></div></div></div>'
     + NHD("내가 잘 알<span style=\"color:#FFA500\">G</span> · 주임단 편", "규칙 안내")
     + '<div style="position:absolute;left:110px;top:180px;width:1080px">'
-    + [["01", '본사 임직원 <span class="oxsN">18</span>명, 자리에서 일어나 주세요', "조별 지명으로 선물을 받은 5분은 앉아 계시면 됩니다"], ["02", "맞으면 O, 아니면 X", "O는 손을 머리 위로 동그랗게 · X는 팔을 가슴 앞에 엇갈리게"], ["03", "틀리면 자리에 앉습니다", "문제는 모두 주임단 이야기입니다"], ["04", "주임단은 힌트 금지!", "같은 테이블의 본사 임직원을 응원만 해 주세요"]]
+    + [["01", '본사 임직원 <span class="oxsN">18</span>명, 자리에서 일어나 주세요', "조별 초대로 선물을 받은 5분은 앉아 계시면 됩니다"], ["02", "맞으면 O, 아니면 X", "O는 손을 머리 위로 동그랗게 · X는 팔을 가슴 앞에 엇갈리게"], ["03", "틀리면 자리에 앉습니다", "문제는 모두 주임단 이야기입니다"], ["04", "주임단은 힌트 금지!", "같은 테이블의 본사 임직원을 응원만 해 주세요"]]
       .map(r => '<div style="display:flex;gap:26px;align-items:flex-start;padding:22px 0;border-top:2px solid #E2DED6"><b style="font-size:40px;color:#FFA500;width:60px">' + r[0] + '</b><div><div style="font-size:44px;font-weight:900">' + r[1] + '</div><div style="font-size:28px;color:#6B6862;margin-top:6px">' + r[2] + '</div></div></div>').join("") + '</div>'
-    + '<div style="position:absolute;right:110px;top:190px;width:500px;background:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 6px 20px rgba(0,0,0,.05)"><div style="font-size:26px;font-weight:800;color:#C77700;margin-bottom:8px">조별 지명 선물 받은 5분</div><div id="oxsCheer"></div></div>'
+    + '<div style="position:absolute;right:110px;top:190px;width:500px;background:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 6px 20px rgba(0,0,0,.05)"><div style="font-size:26px;font-weight:800;color:#C77700;margin-bottom:8px">조별 초대 선물 받은 5분</div><div id="oxsCheer"></div></div>'
     + '<div style="position:absolute;left:110px;right:110px;bottom:60px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:40px;font-weight:900">마지막까지 남은 <span style="color:#FFA500">2명</span>에게 선물을 드립니다</div><button class="nbtn p" data-go="n-ox1">문제 시작 ›</button></div></section>',
-    { title: "내가 잘 알G 시작", section: "1일차 저녁", time: "1일차 19:30", notes: "식사 흐름을 끊고 퀴즈 ‘내가 잘 알G’(“내가 잘 알지!”로 읽기)를 시작하는 장. 들어오면 종소리가 한 번 울리고 주황 화면 ‘잠시 주목해 주세요’, 오른쪽에 O·X 카드가 실에 매달려 떨어진 뒤 흔들림. 마이크로 주목시킨 뒤 클리커(→)로 규칙 안내: 임직원 일어서기, O·X 동작, 틀리면 앉기, 주임단 힌트 금지. 오른쪽 명단은 조별 지명에서 선물 받은 5명(자동). 이 5명은 일어나지 않고 앉아 있음. 한 번 더 →(또는 ‘문제 시작 ›’)로 1번 문제." }]);
-  const OXRULE = "임직원 19명(지명 선물 5명 제외)이 일어서서 O·X를 몸으로 표시. 클리커 한 번에 정답 공개, 한 번 더에 다음 문제. 2명이 남으면 오른쪽 위 ✕로 게임 끝. 남은 사람이 모두 틀리면 그 문제는 무효로 모두 살립니다. 한 문제에서 한꺼번에 떨어져 1명만 남으면 그 1명은 확정, 방금 떨어진 분들끼리 ‘숫자 맞히기’ 버튼으로 1명을 더 뽑습니다. 9번 뒤에도 3명 이상이면 클리커로 연장 3문제(맨 뒤 장), 그래도 남으면 숫자 맞히기.";
+    { title: "내가 잘 알G 시작", section: "1일차 저녁", time: "1일차 19:30", notes: "식사 흐름을 끊고 퀴즈 ‘내가 잘 알G’(“내가 잘 알지!”로 읽기)를 시작하는 장. 들어오면 종소리가 한 번 울리고 주황 화면 ‘잠시 주목해 주세요’, 오른쪽에 O·X 카드가 실에 매달려 떨어진 뒤 흔들림. 마이크로 주목시킨 뒤 클리커(→)로 규칙 안내: 임직원 일어서기, O·X 동작, 틀리면 앉기, 주임단 힌트 금지. 오른쪽 명단은 조별 초대에서 선물 받은 5명(자동). 이 5명은 일어나지 않고 앉아 있음. 한 번 더 →(또는 ‘문제 시작 ›’)로 1번 문제." }]);
+  const OXRULE = "임직원 19명(초대 선물 5명 제외)이 일어서서 O·X를 몸으로 표시. 클리커 한 번에 정답 공개, 한 번 더에 다음 문제. 2명이 남으면 오른쪽 위 ✕로 게임 끝. 남은 사람이 모두 틀리면 그 문제는 무효로 모두 살립니다. 한 문제에서 한꺼번에 떨어져 1명만 남으면 그 1명은 확정, 방금 떨어진 분들끼리 ‘숫자 맞히기’ 버튼으로 1명을 더 뽑습니다. 9번 뒤에도 3명 이상이면 클리커로 연장 3문제(맨 뒤 장), 그래도 남으면 숫자 맞히기.";
   const oxSlide = (o, k) => {
     const n = k + 1, lab = o.num ? "마지막 한 문제 · 숫자 맞히기" : o.ext ? "연장 문제 " + (n - OXN) + " / " + OXE : "문제 " + n + " / " + OXN;
     const go = o.num ? ["n-oxend", "게임 끝 ›"] : n === OXN ? ["n-ox" + (n + 1), "연장 문제 ›"] : n === OXN + OXE ? ["n-ox" + (n + 1), "숫자 맞히기 ›"] : ["n-ox" + (n + 1), "다음 문제 ›"];
@@ -2407,7 +2407,7 @@ function buildExtras() {
       : '<div class="nhint" style="position:absolute;left:160px;top:428px;font-size:32px;color:#6B6862;line-height:1.6">맞다고 생각하면 <b style="color:#FFA500">O</b> — 손을 머리 위로 동그랗게<br>아니라고 생각하면 <b>X</b> — 팔을 가슴 앞에 엇갈리게</div>')
     + '<div class="nans" style="display:none;position:absolute;left:160px;right:' + (o.num ? 160 : 882) + 'px;top:384px;background:#fff;border-radius:18px;padding:0 40px;border-left:10px solid #FFA500"><div style="font-size:28px;color:#C77700;font-weight:800">' + (o.num ? "정답" : "정답 " + o.ans) + ' · ' + o.src + '</div><div style="font-size:44px;font-weight:800;margin-top:10px;line-height:1.4">' + o.fact + '</div></div>'
     + '<div style="position:absolute;right:160px;bottom:40px;display:flex;gap:16px">' + (o.num || n === OXN + OXE ? "" : '<button class="nbtn" data-go="n-ox' + OXQ.length + '">숫자 맞히기</button>') + '<button class="nbtn p" data-go="' + go[0] + '">' + go[1] + '</button></div>'
-    + '<div style="position:absolute;left:160px;bottom:48px;font-size:22px;color:#6B6862">' + (o.num ? "클리커(→) 한 번: 정답 공개 · 한 번 더: 게임 끝" : o.ext ? "클리커(→) 한 번: 정답 공개 · 한 번 더: 다음 문제 · 지명으로 선물 받은 5명은 빠짐" : "지명으로 선물 받은 5명은 빠짐") + '</div></section>',
+    + '<div style="position:absolute;left:160px;bottom:48px;font-size:22px;color:#6B6862">' + (o.num ? "클리커(→) 한 번: 정답 공개 · 한 번 더: 게임 끝" : o.ext ? "클리커(→) 한 번: 정답 공개 · 한 번 더: 다음 문제 · 초대로 선물 받은 5명은 빠짐" : "초대로 선물 받은 5명은 빠짐") + '</div></section>',
     { title: o.num ? "내가 잘 알G 숫자 맞히기" : o.ext ? "내가 잘 알G 연장 " + (n - OXN) : "내가 잘 알G " + n, section: "1일차 저녁", time: "1일차 19:30", notes: o.num ? "연장 뒤에도 3명 이상 남았거나, 한꺼번에 떨어져 1명만 남았을 때 쓰는 마지막 문제. 남은 분이 차례로 숫자를 말하고, 클리커로 정답(76명) 공개. 가장 가까운 분이 이깁니다(같으면 가위바위보). 한 번 더 →로 게임 끝." : OXRULE }];
   };
   OXQ.forEach((o, k) => { if (!o.ext && !o.num) NSL.push(oxSlide(o, k)); });
@@ -2451,14 +2451,14 @@ function buildExtras() {
     return API_GET({ type: "rooms" }).then(r => { if (r && r.ok && r.items && r.items.length) { NROOMS.length = 0; r.items.forEach(x => NROOMS.push({ no: x.no, a: nNm(x.a), b: nNm(x.b) })); }
       renderRooms($("#nRoomQ") ? $("#nRoomQ").value : ""); }).catch(() => {});
   };
-  /* 본사참석: 참석여부 시트 '본사참석' 탭(참석 X 제외)에서 읽어 옴 — 저녁 장(39P·자기소개·지명)에 들어올 때마다 새로 읽고, 이미 한 지명은 이름 기준으로 유지 */
+  /* 본사참석: 참석여부 시트 '본사참석' 탭(참석 X 제외)에서 읽어 옴 — 저녁 장(39P·자기소개·초대)에 들어올 때마다 새로 읽고, 이미 한 초대는 이름 기준으로 유지 */
   window.loadStaff = function () {
     return API_GET({ type: "staff" }).then(r => {
       if (!(r && r.ok && r.items && r.items.length)) return;
       const old = NSTAFF.map(p => p.name);
       NSTAFF.length = 0; r.items.forEach(x => NSTAFF.push({ dept: x.dept, name: x.name, rank: x.rank, say: x.say }));
-      const d = nDraft();   // 이미 한 지명은 이름으로 다시 맞추고(명단에서 빠진 사람은 제외), 자동 배치는 새 명단으로 다시
-      const same = old.length === NSTAFF.length && old.every((n, k) => n === NSTAFF[k].name);   // 명단이 그대로면 지명·자동 배치를 건드리지 않음
+      const d = nDraft();   // 이미 한 초대는 이름으로 다시 맞추고(명단에서 빠진 사람은 제외), 자동 배치는 새 명단으로 다시
+      const same = old.length === NSTAFF.length && old.every((n, k) => n === NSTAFF[k].name);   // 명단이 그대로면 초대·자동 배치를 건드리지 않음
       if (!same && (d.picks.length || d.auto.length)) { const at = n => NSTAFF.findIndex(p => p.name === n); d.picks = d.picks.map(x => Object.assign({}, x, { s: at(old[x.s]) })).filter(x => x.s >= 0); d.auto = d.picks.length >= 5 ? nAuto(d) : []; const js = JSON.stringify(d); if (store("rpws-draft") !== js) store("rpws-draft", js); }
       $$(".nStaffN").forEach(el => el.textContent = NSTAFF.length); $$(".nEmp").forEach(el => el.textContent = NSTAFF.length);
       const id = curId(); if (id === "n-intro") renderIntro(); if (id === "n-draft") renderDraft(); if (id === "n-oxstart") renderOxs();
@@ -2480,7 +2480,7 @@ function buildExtras() {
     sl.querySelector(".oxs-a").style.opacity = S.step > 0 ? 0 : 1; sl.querySelector(".oxs-a").style.pointerEvents = S.step > 0 ? "none" : "";
     const d = nDraft(), g = d.picks.slice(0, 5);
     $$(".oxsN").forEach(el => el.textContent = NSTAFF.length - g.length);
-    $("#oxsCheer").innerHTML = (g.length ? g : Array.from({ length: 5 }, () => null)).map(p => '<div style="display:flex;gap:12px;align-items:center;font-size:28px;padding:8px 0;border-bottom:1px solid #E2DED6"><b style="color:#C77700;width:64px">' + (p ? p.t + "조" : "") + '</b><span style="font-weight:800">' + (p ? esc(NSTAFF[p.s].name) : '<span style="color:#C9C5BC">[지명 전]</span>') + '</span><span style="margin-left:auto">🎁</span></div>').join("");
+    $("#oxsCheer").innerHTML = (g.length ? g : Array.from({ length: 5 }, () => null)).map(p => '<div style="display:flex;gap:12px;align-items:center;font-size:28px;padding:8px 0;border-bottom:1px solid #E2DED6"><b style="color:#C77700;width:64px">' + (p ? p.t + "조" : "") + '</b><span style="font-weight:800">' + (p ? esc(NSTAFF[p.s].name) : '<span style="color:#C9C5BC">[초대 전]</span>') + '</span><span style="margin-left:auto">🎁</span></div>').join("");
   };
   window.nStaffCount = () => NSTAFF.length;
   window.renderIntro = function () {
@@ -2491,7 +2491,7 @@ function buildExtras() {
   window.renderOX = function () { const sl = $(".sl.on"); if (!sl || !/^n-ox\d/.test(sl.dataset.id)) return; const k = +sl.dataset.id.slice(4) - 1, rev = S.step > 0, a = OXQ[k].ans;
     sl.querySelector(".noxw").classList.toggle("rev", rev); sl.querySelector(".nans").style.display = rev ? "" : "none"; sl.querySelector(".nhint").style.display = rev ? "none" : "";
     sl.querySelectorAll(".nox").forEach(b => { const me = b.classList.contains("o") ? "O" : "X"; b.classList.toggle("on", rev && a === me); b.classList.toggle("off", rev && !!a && a !== me); }); };
-  /* 조별 지명: 갤러리 스티커 1~5위 조가 차례로 1명씩 지명(선물) → 나머지 임직원은 남은 빈자리에 자동 배치(부서가 고르게 섞이게) */
+  /* 조별 초대: 갤러리 스티커 1~5위 조가 차례로 1명씩 초대(선물) → 나머지 임직원은 남은 빈자리에 자동 배치(부서가 고르게 섞이게) */
   const nDraft = () => { try { const d = JSON.parse(store("rpws-draft") || "null") || {}; return { order: d.order || [], picks: d.picks || [], auto: d.auto || [] }; } catch (e) { return { order: [], picks: [], auto: [] }; } };
   const nSave = d => { store("rpws-draft", JSON.stringify(d)); renderDraft(); if ($("#oxsCheer")) renderOxs(); };
   const nVoteOrd = () => Array.from({ length: TEAMS }, (_, k) => k + 1).sort((a, b) => (TOP.includes(b) ? 1 : 0) - (TOP.includes(a) ? 1 : 0) || (+VOTES[b] || 0) - (+VOTES[a] || 0) || a - b);
@@ -2513,17 +2513,17 @@ function buildExtras() {
   }
   window.renderDraft = function (fromOther) {
     if (!$("#nCards")) return; const d = nDraft();
-    // 예전 방식(여러 라운드 지명)으로 저장된 기록이 남아 있으면 앞의 5명만 남기고, 자동 배치가 빈자리 수와 안 맞으면 다시 배치
+    // 예전 방식(여러 라운드 초대)으로 저장된 기록이 남아 있으면 앞의 5명만 남기고, 자동 배치가 빈자리 수와 안 맞으면 다시 배치
     const seats = NTB().map(NCAP).reduce((a, b) => a + b, 0);
     if (!fromOther && (d.picks.length > 5 || (d.picks.length === 5 && (d.picks.length + d.auto.length !== Math.min(seats, NSTAFF.length) || NTB().some(t => d.picks.concat(d.auto).filter(x => x.t === t).length > NCAP(t)))))) { d.picks = d.picks.slice(0, 5); d.auto = d.picks.length === 5 ? nAuto(d) : []; store("rpws-draft", JSON.stringify(d)); }
     const ord = nOrd(d), top = ord.slice(0, 5), done = d.picks.length >= 5, turn = done ? null : top[d.picks.length];
     $("#nOrd").innerHTML = ord.map((t, k) => '<div class="' + (t === turn ? "cur" : "") + '"><b>' + (k + 1) + '</b><span>' + t + '조</span><i>' + (k < 5 ? "🎁" : "") + '</i></div>').join("");
-    $("#nTurn").innerHTML = done ? "<b>선물 지명 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 지명 " + (d.picks.length + 1) + "/5";
+    $("#nTurn").innerHTML = done ? "<b>선물 초대 끝</b>" : "지금 차례: <b style=\"color:#C77700\">" + turn + "조</b> · 선물 초대 " + (d.picks.length + 1) + "/5";
     $("#nGift").innerHTML = top.map((t, k) => { const p = d.picks[k]; return p
       ? '<div class="ngf" data-undo="' + k + '" style="background:#FFA500;color:#fff;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;cursor:pointer"><b style="font-size:26px;background:#fff;color:#C77700;border-radius:30px;padding:2px 14px">' + p.t + '조</b><div><div style="font-size:17px;opacity:.85">' + esc(NSTAFF[p.s].dept) + '</div><div style="font-size:32px;font-weight:900">' + esc(NSTAFF[p.s].name) + ' 🎁</div></div></div>'
-      : '<div style="border:2px dashed #D8D3C9;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;color:#A39E94;height:92px"><b style="font-size:26px;border:2px solid #D8D3C9;border-radius:30px;padding:0 14px">' + t + '조</b><span style="font-size:26px">' + (t === turn ? "지명 중…" : "") + '</span></div>'; }).join("");
+      : '<div style="border:2px dashed #D8D3C9;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:16px;color:#A39E94;height:92px"><b style="font-size:26px;border:2px solid #D8D3C9;border-radius:30px;padding:0 14px">' + t + '조</b><span style="font-size:26px">' + (t === turn ? "초대 중…" : "") + '</span></div>'; }).join("");
     if (!done) {
-      $("#nHead").innerHTML = '<span>임직원 ' + NSTAFF.length + '명 · 카드를 눌러 지명</span>';
+      $("#nHead").innerHTML = '<span>임직원 ' + NSTAFF.length + '명 · 카드를 눌러 초대</span>';
       $("#nCards").style.gridTemplateColumns = "repeat(4,1fr)";
       $("#nCards").innerHTML = NSTAFF.map((p, i) => { const k = d.picks.findIndex(x => x.s === i), pk = k > -1 ? d.picks[k] : null;
         return '<div class="ncard' + (pk ? " gf" : "") + '" data-ns="' + i + '"><div class="d">' + esc(p.dept) + '</div><div class="n">' + esc(p.name) + '</div>' + (pk ? '<span class="tg">' + pk.t + '조 · 🎁</span>' : '') + '</div>'; }).join("");
